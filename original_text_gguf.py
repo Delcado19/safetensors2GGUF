@@ -142,7 +142,10 @@ def export_original_text(source, destination, family, preset, *, overwrite=False
         writer.add_string(TENSORS_KEY, json.dumps(descriptors))
         writer.add_uint32('comfy.s2g.vision_tensor_count', sum(
             name.startswith(('model.visual.', 'visual.')) for name in descriptors))
-        with atomic_output(destination, overwrite) as temporary:
+        with atomic_output(
+            destination, overwrite,
+            max_bytes=before.st_size if preset not in {'F16', 'F32', 'BF16'} else None,
+        ) as temporary:
             progress(0.8, 'Writing GGUF file', True)
             try:
                 writer.write_header_to_file(path=temporary)

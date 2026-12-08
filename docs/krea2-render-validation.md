@@ -73,10 +73,8 @@ approval of absolute image quality**. See the controlled follow-up below.
 No black/noise-only images, shape failures or kernel crashes occurred. The matrix
 records **Visible drift**, scoped to this checkpoint/Q4_0/molbal combination.
 
-| Motif | Installed INT8 reference | Converted Q4_0 |
-| --- | --- | --- |
-| Cat | [Source](images/krea2-validation/source-cat.png) | [GGUF](images/krea2-validation/q4-cat.png) |
-| Dog | [Source](images/krea2-validation/source-dog.png) | [GGUF](images/krea2-validation/q4-dog.png) |
+The cat/dog preview images were removed during the 2026-12-08 artifact cleanup;
+the recorded observations and run IDs remain above.
 
 The installed stock city96 loader at
 `4dfc025e4be06ba9c210bd1189546f7af67f445d` was separately invoked with the exact
@@ -92,7 +90,8 @@ packed-source rejection remains in place to prevent incorrect interpretation.
 
 ## Cleanup
 
-The four small preview PNGs are retained as reviewable evidence. The owned float
+The old cat/dog and recipe-diagnostic preview PNGs were removed during the
+2026-12-08 cleanup; their written findings and run IDs remain. The owned float
 staging/GGUF files and isolated server/profile were removed after validation.
 Original models, the normal ComfyUI server and the user's earlier Downloads test
 models were preserved.
@@ -118,9 +117,8 @@ INT8 model, encoder, cat prompt and seed:
 | Qwen VAE, 512px, 52 steps, CFG 1 | `6ccdd232-d95b-48e9-b7be-cfe5b7532f36` | Sharper fur/hat/face and substantially reduced raster, with the step count as the isolated change. |
 | Qwen VAE, 1024px, 52 steps, CFG 4 | `6fc5e651-fd80-48f1-bd06-8d10b200fd1c` | Severe oversaturation/artifacts; changing several parameters together does not establish a correct Raw recipe. |
 
-[512px / 8 steps](images/krea2-validation/qwen-512-8.png),
-[512px / 52 steps](images/krea2-validation/qwen-512-52.png),
-[1024px / 8 steps](images/krea2-validation/qwen-1024-8.png).
+The corresponding three recipe-diagnostic previews were removed during the
+2026-12-08 cleanup; prompt IDs, settings and observations remain in the table.
 
 The short denoising recipe strongly contributes to the common artifact. This
 follow-up does not establish every remaining pixel pattern's mathematical cause,

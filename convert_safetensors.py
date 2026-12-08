@@ -183,6 +183,9 @@ def convert_to_safetensors(
 ):
     """Convert a model checkpoint to a quantized .safetensors file.
 
+    Quantized outputs larger than the source are rejected before publication;
+    explicit F32/F16/BF16 reconstruction remains available for float staging.
+
     Args:
         path: Source model file path.
         dst_path: Output path; auto-generated as ``<src>-<target_key>.safetensors`` when None.
@@ -332,7 +335,10 @@ def convert_to_safetensors(
     entry_idx = 0
     idx = 0
     # Preserve the previous output on cancellation, quantization errors or disk failures.
-    with atomic_output(dst_path, overwrite) as temporary:
+    with atomic_output(
+        dst_path, overwrite,
+        max_bytes=os.path.getsize(path) if target_key not in {"F32", "F16", "BF16"} else None,
+    ) as temporary:
         with open(temporary, "wb") as fh:
             _write_header(fh, header)
 
@@ -392,18 +398,5 @@ def convert_to_safetensors(
             raise RuntimeError("cancelled")
 
     _log(f"INFO:  Done -> {dst_path}")
-
-    # Quantization is supposed to shrink the file; scale/zero-point tensors
-    # added per layer can outgrow the savings on already-small or oddly-shaped
-    # models, silently producing an output that is both bigger AND lower
-    # precision than the input. Warn rather than fail the conversion.
-    src_size = os.path.getsize(path)
-    dst_size = os.path.getsize(dst_path)
-    if dst_size > src_size:
-        _log(
-            f"WARNING:  Output is larger than the input "
-            f"({dst_size / 1e6:.1f} MB > {src_size / 1e6:.1f} MB) despite quantizing to "
-            f"'{target_key}' — the precision loss bought no size reduction."
-        )
 
     return dst_path, model_arch

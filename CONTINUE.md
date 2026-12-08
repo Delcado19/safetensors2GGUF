@@ -1,321 +1,228 @@
-# Multi-model / vision-language integration
+# Project handoff
 
-## FLUX.3 and existing-model tokenizer extension (2026-10-19)
+Updated 2026-12-08. Read `AGENTS.md` for working rules and artifact locations.
+This handoff replaces the superseded chronological pause/resume/shutdown notes.
+There is no active shutdown instruction or automatic publication step.
 
-Implementation resumed after the user's reboot pause. FLUX.3 uses a separate
-complete Molbal b07c7e0 source archive; older adapters keep their frozen versions.
-The interrupted full-model run stopped at 307/359 tensors without publishing a
-GGUF. The resumed Q4_K_M run published 3,123,680,032 bytes on I: after complete
-359-tensor payload readback. Matching Molbal loading and installed ComfyUI CPU
-construction pass for all 359 logical shapes/parameters, with no missing or
-unexpected parameters. See `data/flux3-q4km-native-validation-2026-10-19.json` and
-`scripts/check_flux3_native.py`. No forward pass or render is qualified.
-The existing-model tokenizer tool covers the installed Tekken, UMT5 SentencePiece
-and shared native Qwen assets. Embedded repairs create a verified separate model;
-runtime repairs require an explicit healthy resource directory, keep the old
-directory as backup and roll back failed publication. No live resource repair was
-needed: all 14 installed text encoders were checked, 12 valid and the two retained
-raw ERNIE originals missing Tekken as expected. Their fixed copies are valid.
-Tokenizer/API/support tests pass (88 tests), and 66 schematic existing diffusion
-conversions still match native. The first full suite exposed a Windows mmap lock
-in the new fixture's file replacement; cloning before rewriting fixes it, and
-the targeted projection/application test passes. Final validation: 1125 tests pass
-in 264.29 s; Ruff and frontend build pass. The visible uv Workbench is running;
-live FLUX.3 inspection exposes the Molbal formats, a schematic API export succeeds,
-and the existing Qwen tokenizer job reports valid. See
-`data/tokenizer-flux3-app-validation-2026-10-19.json`. No installed weights or native
-tokenizer assets were changed by validation. FLUX.3 render quality remains open.
+## Current acceptance and evidence
 
-## Artifact cleanup and I: workspace (2026-10-19)
+The user's priority is image fidelity against the unquantized reference. They
+accept variations in execution when the motif remains intact. Acceptance below
+applies to the displayed pairs, not all models, prompts or precisions.
 
-The user requested cleanup and requires agent tests/conversion artifacts on I:.
-`build` is now a junction to `I:\safetensors2GGUF\build`; reference tools remain
-available at their historical logical paths and the native executable checksum
-still verifies. Large generated models were removed; installed G: models and the
-user's Pictures files were untouched. Reports/scripts were checksum-verified into
-`I:\safetensors2GGUF\archive\2026-10-19`; old I: report folders were consolidated
-there. See `data/test-artifact-cleanup-2026-10-19.json` for exact counts and bytes.
-Some old temporary directory ACLs prevent deletion. Their remaining directories are
-retained in ignored `.build-cleanup-recovery-2026-10-19` and `.pytest-tmp`; no
-project-wide permission reset was attempted. Future ad-hoc tests use
-`I:\safetensors2GGUF\tests`, conversions use `I:\safetensors2GGUF\conversions`, and
-uv uses `UV_CACHE_DIR=I:\safetensors2GGUF\uv-cache`.
-Next: expand tokenizer checks/repair for the existing model set, then integrate
-FLUX.3 from a separate pinned current Molbal snapshot. The local FLUX.3 BF16 source
-is present (359 tensors, 11,097,404,512 bytes); current detector does not support it.
+| Tested setup | Result and scope | Evidence |
+| --- | --- | --- |
+| Full Qwen3-VL-4B original versus full Q4_K_M, direct Krea 2 reference conditioning | Three matched pairs rendered with the reflective-rubber dress prompt. Vision execution, actual DeepStack injection and diffusion text-fusion consumption verified. The user accepted the displayed pairs. Third conditioning cosine is low (0.21805), so no uniform numerical-closeness claim. | `docs/qwen-vl-direct-conditioning-comparison.md` |
+| ERNIE Q4_K_M diffusion + native Ministral INT8_MIXED encoder | Three matched-seed portrait pairs rendered; user accepted the differences. No combined-route VRAM claim. | `docs/ernie-combined-image-comparison.md` |
+| SDXL CLIP-L + bigG, both original-key Q4_K_M | Three matched-seed pairs with unchanged RealVisXL diffusion/VAE; user accepted them. Known optional CLIP-L projection warning only. | `docs/sdxl-combined-image-comparison.md` |
+| Full Qwen3-VL-4B original versus full Q4_K_M, image-reference auto-prompt | Vision tower and all three DeepStack mergers executed. Three descriptions per variant then drove the same original FLUX.3 text encoder/diffusion/VAE/reference latents. Six 1024-pixel renders completed; user accepted the pairs. This does not qualify every VL conditioning role. | `docs/qwen-vl-reference-image-comparison.md` |
+| FLUX.3 Q4_K_M, independent CLIP checks, ERNIE diffusion and full-VL forward | Direct installed-ComfyUI GPU inference/finite-output evidence; conclusions limited to the recorded setup. | `docs/gpu-inference-validation-2026-12-07.md` |
+| Ministral-3-3B native INT8_MIXED Safetensors | File 6,863,603,973 -> 3,840,652,869 bytes; encoder peak allocated VRAM 6.508 -> 3.769 GiB. Whole workflow peak stayed 13.401 GiB because diffusion was unchanged. Compact INT8 storage with transient dequantization, no native INT8 compute speed claim. | `docs/ministral-int8-resource-validation.md` |
 
-## ERNIE app progress and visible terminal (2026-10-19)
+Dated JSON reports in `data/` retain settings, hashes and assertions. Repeat
+scripts/logs/images are under `I:\safetensors2GGUF\tests` in the matching
+`render-validation-2026-12-07`, `ministral-shrink-2026-12-07`,
+`ernie-combined-2026-12-07`, `sdxl-combined-2026-12-07` and
+`qwen-vl-reference-2026-12-07` folders. Outputs are under
+`I:\safetensors2GGUF\conversions`; they were not installed into normal model
+selectors by these December checks. Installed source models remain untouched.
 
-Original-key ERNIE exports now forward per-tensor progress through the shared
-application pipeline and report writing/readback phases. Initial zero-progress
-preparation remains visibly active; job logs also reach the launch terminal.
-The user explicitly requested a visible terminal. The idle Workbench was restarted
-through uv in a visible PowerShell window; ComfyUI was not restarted.
-The user's preceding app job completed successfully at
-`G:\ComfyUI-Easy-Install\ComfyUI\models\unet\BigLoveEryn1_bf16-Q4_K_M.gguf`
-(5,299,410,112 bytes). No new image render was started.
-New progress-versus-no-progress export fixtures are byte-identical; 66 schematic
-application conversions still match the pinned native reference. See
-`data/compiled-diffusion-progress-requalification-2026-10-19.json`.
-The complete progress gate passes 1100 tests in 254.26 s. The subsequent missing
-loader installation exposed a selector-extension bug: companion nodes now use
-GGUF-only folder aliases while preserving native loader filters. All 24 companion
-tests pass after that follow-up. The two standalone files are installed under
-`G:\ComfyUI-Easy-Install\ComfyUI\custom_nodes\comfyui_s2gguf`; an isolated installed
-import finds the completed ERNIE GGUF. ComfyUI itself was not restarted: a restart
-is required to register **Original Diffusion Model (S2GGUF)** in the live server.
+The additional direct-conditioning comparison is in
+`I:\safetensors2GGUF\tests\qwen-vl-direct-2026-12-08`. It uses the installed
+Krea 2 reference encode with `vlm_reference=True`, not generated captions.
+Its diffusion file is unchanged between pairs, not an unquantized diffusion
+reference. Full masked-inpaint/crop/stitch replay remains outside that test.
 
-## Tokenizer inspection and explicit repair (2026-10-19)
+For the VL comparison, pairs 0/2 are very close at the subject; pair 1 changes
+face/head, garment/body placement and framing. None is pixel-identical. Four of
+six captions miss the requested minimum 60 words; no captions were rewritten.
+OCR is unqualified. An earlier render was aborted while the game was running;
+the unchanged 1024-pixel retry completed after it closed. The exact earlier
+slowdown cause remains unproven. Preserve the aborted report as historical
+evidence; it is no longer an active blocker or a pending resolution decision.
 
-Workbench inspection and post-download results now expose missing/invalid Tekken
-blobs for ERNIE/Ministral 3 3B and Mistral Small 3.2 24B. The user supplies the
-exact repository's tokenizer.json or tekken.json; no network request or guessed
-tokenizer is used. Repair publishes a separate checkpoint only after validating
-token IDs/byte fallback and complete unchanged-weight payload readback. Existing
-files cannot be overwritten. Structural checks do not prove tokenizer provenance,
-generation quality, other families, or GGUF tokenizer compatibility.
-Validation: 1097 tests pass in 263.98 s through uv; Ruff and frontend build pass.
-Live API checks against both installed ponpoke originals report missing blobs;
-both repaired copies report valid structures. The idle Workbench was restarted
-through uv to activate the API; refresh the browser session before using it.
-See `data/tokenizer-check-validation-2026-10-19.json`. No render was started.
+The companion GGUF loaders reconstruct full floating-point weights. Their
+successful renders do not prove reduced inference memory. Native Ministral INT8
+is the separate path with measured encoder memory savings.
 
-## ERNIE complete-checkpoint construction passed (2026-10-19)
+## Implemented baseline
 
-The user supplied the complete local
-`G:\ComfyUI-Easy-Install\ComfyUI\models\diffusion_models\Ernie\BigLoveEryn1_bf16.safetensors`
-checkpoint (409 BF16 tensors, 16,067,034,480 bytes). The earlier source blocker
-below is historical; no download is needed. Complete Q4_K_M export/readback and
-native CPU BF16 source/companion construction passed: all 409 source tensors
-survive, the native 410-entry model states match in shape, both load without
-missing/unexpected weights, and actual parameters use BF16. The GGUF is
-5,299,410,112 bytes; export including internal readback/hash takes 77.144 s.
-See `data/companion-ernie-full.json` for source/output SHA256 and precise scope.
-The validation
-runner now rejects native diffusion missing/unexpected-weight warnings instead
-of checking only text warnings. The user's final commit/push/shutdown instruction
-remains active after the final test/documentation gates and verified push.
-The final ERNIE gate passes **1087 tests** in 267.50 s; Ruff, frontend build
-and the documentation check pass. The user additionally asked for Safetensors
-conversion. A separate INT8_MIXED output now passes normal native CPU Safetensors
-loading with no missing/unexpected weights: 8,221,839,352 bytes, 252 INT8 weights,
-157 protected tensors exactly preserved, all 409 source shapes retained (661
-output entries including scales). Original source SHA256 is unchanged. See
-`data/ernie-int8-mixed-safetensors-validation.json` for artifact path and hashes.
-The GGUF checkpoint was committed/pushed as `1534d42`; the next checkpoint records
-the additional Safetensors evidence and table notes. After its verified push,
-the requested shutdown can proceed. No further conversion work remains in this
-session; image/GPU inference is still not qualified.
-Original models and the installed ComfyUI remain unchanged; no renders or
-inference were started. All three requested complete-model construction points
-are now covered at one representative Q4_K_M precision per family. GPU execution,
-quality, offload and broader checkpoint/precision coverage remain open.
+- Quantized output size is checked before publication across Safetensors/GGUF
+  backends, including original-checkpoint caps through float preparation and
+  automatic repairs, and total required 5D companion size. Existing outputs
+  survive rejection. Explicit float conversion is exempt. The final focused
+  I/O/quantizer/provenance gate passes 193 tests; fresh native/text byte parity
+  and Ruff pass. A full 1138-test gate passed before the final native companion
+  extension; that extension is covered by the final focused gate, not a new
+  complete-suite run.
+  See `docs/quantized-output-size-guard.md`.
+- Unified Workbench/API routes retain native defaults and shipped/pinned tools.
+  The compiled Windows CPU K writer covers multiple diffusion families; FLUX
+  direct-spool conversion avoids an unnecessary complete F16 intermediate.
+  See `docs/compiled-kernel-package.md` and the associated `data/` reports.
+- Extended Molbal adapters verify emitted tensor names/counts/types/shapes and
+  payload checksums before atomic publication. Schematic qualification does not
+  certify complete checkpoint filtering or inference for every architecture.
+  See `docs/extended-adapter-validation.md`.
+- Original-key companion text/diffusion loaders preserve source tensor shapes
+  and buffers. Complete CLIP-L/bigG, full Qwen3-VL-4B and ERNIE construction has
+  evidence; December checks extend selected cases to GPU rendering.
+  See `docs/companion-loader-validation.md`.
+- FLUX.3 has its separate pinned Molbal b07c7e0 snapshot and a complete 359-tensor
+  Q4_K_M export/readback. Older adapters retain their own pinned versions.
+  See `data/flux3-q4km-native-validation-2026-10-19.json`.
+- Tokenizer inspection/explicit repair covers embedded Tekken, UMT5
+  SentencePiece and native Qwen assets. Repairs use explicit healthy resources,
+  separate outputs or backed-up runtime resources, with validation/rollback;
+  never guessed tokenizers or implicit network fetches. See
+  `data/tokenizer-check-validation-2026-10-19.json` and
+  `data/tokenizer-flux3-app-validation-2026-10-19.json`.
+- Latest full-suite checkpoint: 1138 tests passed on 2026-12-08 before the final
+  native 5D size-accounting extension. The final focused gate passes 193 tests;
+  see `data/output-size-guard-validation-2026-12-08.json` for the precise scope.
+  Frontend code did not change and its build was not rerun for the size guard.
 
-## Previous CLIP/VL checkpoint (2026-10-19)
+## Remaining work (planning, not automatic execution)
 
-The user requested complete CLIP-L/bigG, full-VL and ERNIE loader checks, regular
-commits/pushes, and shutdown after completion. CLIP-L/bigG extracted from the full
-RealVisXL SDXL checkpoint and the complete Huihui Qwen3-VL-4B source now pass
-Q4_K_M export, full source-key/shape readback and actual native CPU model
-construction through `S2GGUFTextEncoderLoader`. Counts are 196, 518 and 713
-respectively; the VL export retains all 315 vision and 18 DeepStack tensors.
-Only CLIP-L has a missing optional projection, identical to its native baseline.
+- **Current focused checkpoint — Krea 2 and Qwen Image 2.1 (2026-12-08):**
+  - Installed user ComfyUI has `ComfyUI-GGUF` (city96), but no directory named
+    molbal/Marduk/Krea GGUF loader was found under `custom_nodes`. This is a
+    filesystem presence check, not a loaded-node/process check. Do not tell the
+    user the Molbal loader is currently installed.
+  - Krea conversion is implemented through the project-owned pinned Molbal
+    worker `5a0a3ffa0e3eae5c6af8b0b981b660a24d5fbc04`; the ordinary city96 native
+    writer intentionally rejects Krea. The exact Krea GGUF was rejected by the
+    stock city96 loader and rendered in an isolated profile with pinned Molbal.
+    The tested source was already INT8 ConvRot and output Q4_0, compared against
+    that quantized source; common mosaic artifacts were found and the user has
+    not approved broad Krea quality. Do not present this as source-precision
+    parity or as installed-loader support. Evidence:
+    `docs/krea2-backend-preparation.md`, `docs/krea2-render-validation.md`.
+  - Installed Krea-associated Qwen3-VL-4B text encoder has an existing separate
+    original-key GGUF route and accepted direct-conditioning/image-reference
+    tests. The ordinary text-only Qwen3 family path is not a substitute for this
+    full vision encoder; companion loading reconstructs float weights and does
+    not prove low-bit inference-memory savings. See
+    `docs/companion-loader-validation.md` and Qwen comparison reports above.
+  - Qwen Image 2.1 diffusion detection and a pinned extended Molbal export route
+    exist. The 2026-10-19 evidence covers 17 schematic formats with tensor
+    readback, not a complete installed-checkpoint export. Separately, a Qwen
+    Image Edit 2511 Q4_K_M file completed one real 512px edit on the installed
+    server, but that is a different architecture/version and no source-matched
+    quality comparison. Current city96 image allowlist does not include
+    `qwen_image21`; do not infer that a GGUF emitted for that tag loads there.
+    Evidence: `docs/extended-adapter-validation.md`,
+    `data/extended-adapter-validation-2026-10-19.json`,
+    `docs/conversion-safety-validation.md`.
+  - Installed Qwen Image 2.1 text encoder `qwen3vl_8b_w4a8.safetensors` is a
+    packed INT8/ConvRot-style source and is not one of the tested Qwen Image
+    diffusion export cases. No end-to-end supported encoder route was verified
+    for this exact file. The project already rejects some packed source paths
+    pending explicit dequantization/metadata handling; inspect before attempting
+    conversion. Header inventory: `data/installed-model-policy-headers.json`.
+  - Next bounded step after reset: verify the exact installed checkpoints,
+    text-encoder files, paired loader source and current ComfyUI runtime; then
+    select one small/representative format for each exact installed pair. Do not
+    start a full conversion or GPU render until the route is confirmed and the
+    user requests the actual comparison. Compare against original at identical
+    workflow/settings/seeds if quality is the question. Preserve originals.
 
-The separately requested explicit text-only Q8_CR source conversion passes and
-has its marker plus zero retained vision tensors. The installed flat-language
-Qwen3-VL-8B repack exposed a real plain-Qwen3 routing collision; detection and
-public-path regressions now fix it. The ordinary synthetic text pipeline was
-requalified without modifying historical data. Support-table evidence now
-distinguishes CPU construction from still-unqualified inference.
+- **Krea 2 RAW comparison checkpoint (2026-12-08):** the BF16 source
+  (`f99bb0ff8e362b77342bc4994e0c50906fe7ef7074864b181b7d48d2fa6d03d7`) has
+  same-seed comparisons for Molbal GGUF Q4_0/Q5_0/Q8_0, native Safetensors
+  FP8_MIXED, and repaired plain FP8/INT8. The user reviewed the images and
+  accepted the visible differences; the intended subject/motif remains intact.
+  FP8 is closest to BF16 in the fixed FP8/INT8 pair; INT8 changes pose and
+  composition more. This is one checkpoint/seed, not a general fidelity or VRAM
+  claim. Only the BF16 reference image is retained; generated comparison images
+  were deleted at the user's request. Keep the dated reports and JSON run records:
+  `docs/krea2-raw-test-workflow-bf16-q4_0-comparison-2026-12-08.md`,
+  `docs/krea2-fp8-mixed-safetensors-render-2026-12-08.md`,
+  `docs/krea2-fixed-fp8-int8-render-comparison-2026-12-08.md` and
+  `docs/krea2-raw-bf16-q4_0-render-comparison-2026-12-08.md`.
+  The earlier 52-step simplified graph report is retained as superseded
+  diagnostic evidence. The fixed FP8/INT8 API replay matched saved workflow
+  settings but replaced two custom nodes; literal UI-graph execution remains
+  unverified. The exact Raw/Turbo provenance is also unresolved.
+- First close model-coverage gaps, not optional workflow expansion. The installed
+  baseline is recorded in `docs/installed-model-coverage-2026-12-08.md` and the
+  associated complete JSON/CSV audit snapshot: 225 files, originally 82 candidates after
+  deferring 114 LoRAs, 14 upscalers and separating 15 quarantined entries.
+  Confirmed first gaps are unknown MOSS diffusion and hybrid Qwen3.5 encoder
+  misclassification. Anima variant contracts, full
+  Wan video qualification and GGUF application inputs follow. This is static
+  evidence, not 82 working quantization routes. Matching output loaders and
+  local hardware feasibility are gates. Target consumer gaming GPUs (16 GB main
+  target, 24/32 GB tiers), with RAM offload allowed. The latest scope is image/video
+  generation models and their associated text encoders only. Exclude standalone
+  CLIP-Vision, ControlNet/model patches, PuLID, detection, segmentation, RIFE,
+  embeddings, audio and standalone LLM/projector roles. Integrated vision in
+  associated VL text encoders remains included. Defer LoRAs and upscalers,
+  and preserve existing tested paths. The earlier user scope
+  decision excludes VAE conversion/quantization, including preview decoders:
+  removed 8 VAE and 5 preview-decoder files, leaving 69 before the latest narrowing.
+  The original matrix retains its historical 82-file classification; excluded
+  auxiliary roles and VAEs are no longer implementation TODOs.
+- Broaden image fidelity only on request: other motifs/checkpoints/precisions,
+  offload and complete custom workflows. LoRA work is deferred. Current proof is direct-node
+  execution, not browser/server or clean-machine qualification.
+- Qualify other extended architectures and VL roles using representative full
+  checkpoints. Preserve the full-VL versus explicit text-only distinction.
+- Finish clean-machine/installer and non-Windows distribution/runtime checks;
+  assess full-model peak memory and comparative throughput where still unmeasured.
+- Continue unified-converter consolidation without replacing working routes.
+  Retain model-specific precision policies and explicit backend/language choices.
+  Selective consolidation or maintained forks remain alternatives to assess.
+- Krea 2 remaining checks, if broader qualification is wanted: (1) resolve the
+  checkpoint's Raw/Turbo provenance from authoritative model metadata/source;
+  (2) repeat fixed FP8/INT8 through the literal saved Testing WF with its custom
+  nodes enabled, since the current API replay substituted latent/output nodes;
+  (3) use a second seed or checkpoint only if confidence beyond the already
+  accepted one-seed comparisons is needed. The corrected BF16/GGUF comparison
+  is complete; do not repeat it by default. Stock city96 rejection and the
+  Molbal-loader requirement remain in `docs/krea2-render-validation.md`.
+- Retain the deferred ZIT portrait comparison; do not incur reconversion costs
+  without a new request. Historical still-life evidence remains valid.
+- Retained roadmap items whose completion is not established by this handoff:
+  local browser **New folder** action; optional Linux Secret Service credentials
+  with session-only fallback and no silent plaintext storage; interoperable
+  city96/Molbal loader dispatch with unique node IDs and preserved workflows.
+  Existing companion loaders do not establish universal format interoperability.
 
-See `docs/companion-loader-validation.md` and the new `data/companion-*-full.json`
-reports. At this preceding checkpoint, no complete ERNIE checkpoint had been
-found, including a header-based local architecture scan. The later user-supplied
-source resolved that blocker; see the completed ERNIE check above. No download
-authorization is needed for the supplied local source.
-No node installation files or original model files were changed, and no renders
-were started. The final full suite passes **1082 tests** in 244.67 s; Ruff,
-frontend build and the documentation gate pass. The source/converted-model
-SHA256 hashes were recorded after construction with unchanged source stats.
+## Research and historical evidence index
 
-## Resumed 2026-10-19
+Detailed measurements belong in their existing reports, not the instruction
+chain. Consult the relevant topic before relying on old performance or quality:
 
-The user explicitly resumed implementation, authorized regular commits/pushes,
-and requested shutdown after a completed larger feature. The paused snapshot
-below is historical, not the current execution instruction.
+- Consolidation/policy: `docs/converter-consolidation-inventory.md`,
+  `docs/converter-reference-analysis.md`,
+  `docs/converter-native-reference-comparison.md`,
+  `docs/converter-policy-comparison.md`.
+- Shared block math and native/full-model parity: `docs/shared-q4-pilot.md`,
+  `docs/shared-q5-pilot.md`, `docs/shared-q6-pilot.md`,
+  `docs/flux-q4m-full-model-validation.md`,
+  `docs/flux-q5-full-model-validation.md`,
+  `docs/flux-q6-full-model-validation.md`,
+  `docs/flux-compiled-kernel-full-model-validation.md`.
+- CPU performance and direct spool: `docs/q6-chunk-benchmark.md`,
+  `data/compiled-kernel-performance-validation.json`,
+  `data/compiled-kernel-direct-preparation.json`,
+  `data/flux2-q2-direct-conversion.json`. Slice speedups are not full-model
+  speedups; old sequential timings are not controlled comparisons.
+- Q2 image comparisons: `data/flux-q2-user-render-comparison.json` and
+  `data/snofs-q2-same-seed-render-comparison.json`. The same-seed Snofs follow-up
+  supersedes the earlier mixed-seed comparison; two Q2 exports were
+  pixel-identical, with shared drift against the original.
+- Dependency ownership and offline export: `docs/krea2-backend-preparation.md`,
+  `data/compiled-kernel-export-qualification.json`, `third_party/` manifests.
+- Cleanup: `data/i-drive-cleanup-2026-10-18.json` and
+  `data/test-artifact-cleanup-2026-10-19.json`. Old generated model paths may no
+  longer exist; preserved reports are not permission to repeat deletions.
 
-The BF16/Q8 empty-buffer bug is fixed without dropping buffers. Support tests
-now distinguish unqualified original-key companion routes from historical
-stock-loader failures. Workbench encoder help no longer claims normal conversion
-downloads or compiles tools. The focused export/support/API/provenance gate passes
-264 tests. Ruff and frontend build pass.
+## Working-tree boundary
 
-New immutable reports requalify the changed sources: all 66 schematic diffusion
-comparisons match the pinned native reference; the real one-layer Qwen3 export
-matches all 14 historical tensor payloads and model metadata except the random
-temporary-directory display name. Historical performance/full-model measurements
-are retained, not rerun or broadened. See the dated requalification JSON files in
-`data/`.
-
-### Completed adapter feature and shutdown checkpoint
-
-The extended Molbal worker now independently checks every emitted tensor's name,
-count, type, shape and encoded payload checksum after writing and before atomic
-publication. Architecture mismatches, duplicate/missing tensors and corrupt bytes
-fail the job. Existing output survives failed conversions. This verifies emitted
-bytes, not completeness/correctness of upstream source filtering.
-
-All 102 combinations of six extended architectures and all 17 advertised formats
-pass schematic export tests; seven readback-damage cases and an architecture
-mismatch/overwrite regression pass. The complete final suite passes **1078 tests**
-in 245.80 s. Ruff, frontend build and both documentation gates pass. See
-`data/extended-adapter-validation-2026-10-19.json` and
-`docs/extended-adapter-validation.md`. The fix checkpoint is committed/pushed as
-`d09aad8`; the following commit contains this adapter feature and checkpoint.
-
-No models were converted outside repository-local synthetic/smoke fixtures, no
-ComfyUI installation files changed and no new renders were started. Original
-model files remain unchanged. Full-checkpoint companion-loader construction and
-inference (VL/CLIP/ERNIE), package installation, clean-machine and non-Windows
-qualification remain open. Next work should use representative complete sources
-and distinguish full-VL from explicit text-only paths before claiming runtime
-support. Do not silently certify historical performance or render measurements.
-
-The requested larger adapter-validation feature is complete. Save and push this
-checkpoint before honoring the user's shutdown request; do not force-close apps
-or discard unsaved work.
-
-## Historical paused snapshot
-
-Status: **paused, unfinished WIP snapshot** on 2026-10-18.
-The user requested an immediate pause, then documentation and a push of the
-current state. That authorizes saving this intermediate branch state; it does
-not resume implementation, qualify the new backends, or authorize a release.
-Do not treat this snapshot as ready to use. Resume implementation only when the
-user requests it. The last preceding committed baseline is `8640e2f`.
-
-## Scope and files
-
-- `compiled_diffusion.py`: shared shipped CPU K writer for twelve image families.
-  The earlier 66 schematic application comparisons cover eleven native-supported
-  families. Qwen Image has fixture coverage without an old native equivalent.
-  These reports predate later routing/protection changes and their source hashes
-  no longer qualify the complete current tree.
-- `bundled_tools.py`, `text_encoder_convert.py`, `third_party/text-tools`:
-  pinned local text converter sources and a separate Windows x86_64 unpatched
-  quantizer with static MSVC runtime. Eighteen schematic Llama/T5/Qwen3 comparisons
-  and the earlier synthetic one-layer Qwen3 export succeeded. They do not prove
-  complete Qwen3-4B/8B or vision-language inference.
-- `extended_backend.py`, `models/architectures.py`: work in progress for Ideogram,
-  Qwen Image 2.1, LTXV Upscaler, MiniMax H3 and its VAE, MiniMax Music 3, and Krea
-  K/ConvRot formats. Uses the complete frozen Molbal archive at `b77b9d8`, isolated
-  in a CPU subprocess. The known-clipping upstream NumPy K encoder is replaced by
-  the verified bundled block kernel. Q2/Q3 policy extensions are project policy,
-  not independently established native presets for these architectures.
-- `original_text_gguf.py`: new original-key GGUF layout for CLIP-L/bigG, full
-  Qwen2.5-VL/Qwen3-VL, MiniMax Music text, and ERNIE diffusion. Stores original
-  shapes and non-floating buffers; it is not a stock city96/llama.cpp layout.
-- `comfyui_s2gguf/`: experimental distinct `S2GGUFTextEncoderLoader` and
-  `S2GGUFDiffusionLoader` nodes for that layout. They decode weights into CPU RAM
-  before native ComfyUI model construction. They are **not low-bit inference
-  kernels** and do not establish lower inference RAM/VRAM requirements.
-- `web_api.py`, `conversion_service.py`, `frontend/src/main.tsx`, `model_support.py`:
-  partially updated dispatch, format choices, source detection and support status.
-  Several tests and UI/docs still describe the earlier contracts.
-
-## Vision-language distinction
-
-The pinned llama.cpp sources contain Qwen2.5-VL/Qwen3-VL text and vision/projector
-conversion, including DeepStack mapping. Its separate multimodal projector output
-is not directly consumable by the existing ComfyUI-GGUF text loader. Historical
-Qwen2.5-VL language-only exports lost the vision tower and failed image conditioning.
-
-The new original-key route aims to retain every language and vision tensor in one
-GGUF for the new companion loader. Tiny fixtures checked shape/buffer preservation
-and a mocked native ComfyUI call, not complete-model inference.
-
-The frozen Molbal Qwen3-VL path is different: it accepts the official BF16 4B
-layout and deliberately extracts a **text-only Q8_CR** encoder. The proposed API
-format is `Q8_CR_TEXT_ONLY`; it must never be presented as a complete VL export.
-Full-checkpoint tests of this special path have not been run.
-
-## Validation evidence and known failures
-
-Historical checkpoints, each with its own scope:
-
-- Earlier multi-family work: 947 tests passed, Ruff and frontend build passed.
-  An additional recorded-export check was then run separately. This predates the
-  extended/VL work and is **not** the current suite result.
-- Initial new adapter/original-layout tests: 56 passed in 80.33 s, before adding
-  integer-scalar and empty-buffer cases and later protection/routing edits.
-- Initial complete extended suite: 990 passed / 14 failed in 148.40 s. Includes
-  expected stale provenance checks, old support/format assertions, and test inputs
-  that needed valid safetensors headers after new source preflight.
-- Last targeted pre-pause suite: 129 passed / 6 failed in 7.69 s. One substantive
-  failure is BF16 encoding of an empty float tensor; the other five concern old
-  support-table expectations. See the follow-up snapshot result below when present.
-- Frontend TypeScript/Vite build passed after the first extended routing edits.
-  Ruff passed before the pause. A plain import of the two companion node classes
-  succeeded under the installed ComfyUI Python with an explicit project path.
-  The installed ComfyUI files were not modified and the nodes were not deployed.
-
-Known work remaining (not an exhaustive review):
-
-1. Fix BF16 empty-buffer handling in the original-key writer without dropping the
-   source buffer. Preserve integer scalar bytes and complete vision tensor sets.
-2. Reconcile tests and support descriptions with the new original-key backend;
-   retain historical stock-loader failures without presenting them as validation
-   of the new loader. Do not change expectations merely to hide real regressions.
-3. Requalify changed sources and update provenance through new measured reports.
-   Preserve historical report hashes; do not rewrite them or mark unmeasured code
-   as previously qualified. Several current provenance tests intentionally fail.
-4. Finish source/format validation and frontend wording. In particular the encoder
-   help still mentions first-use tool downloads/compiler requirements and
-   safetensors-only CLIP; this is stale for the proposed new routes.
-5. Review full VL versus explicit text-only dispatch, supported variants, source
-   namespace handling and the official-layout restrictions before enabling them
-   as qualified behavior. No normal model conversion should compile or fetch tools.
-6. Finish companion-node packaging/docs and test actual native model construction
-   with complete checkpoints. No new ComfyUI renders were started; do not require
-   one render for every quantization level. Use representative cases by family.
-7. Complete code review, numerical/format qualification, cancellation/overwrite
-   regression checks, clean-machine and non-Windows distribution work. No blanket
-   claim that every requested model/precision is implemented and usable is justified.
-
-## Commands
-
-Global `uv` is installed. In this sandbox use a repository-local cache and invoke
-pytest through Python (the old venv pytest launcher has a path issue):
-
-```powershell
-uv --cache-dir build/uv-cache run --offline --frozen --no-sync python -m pytest --tb=short -q --basetemp .pytest-check-tmp -p no:cacheprovider
-uv --cache-dir build/uv-cache run --offline --frozen --no-sync ruff check .
-# In frontend:
-npm run build
-```
-
-User models remain unchanged. Earlier user-authorized cleanup on `I:` is recorded
-separately; do not repeat it or remove newly generated artifacts without approval.
-No push to master, release, PR, ComfyUI installation change, or new render is part
-of this documentation/snapshot request.
-
-## Paused snapshot validation (2026-10-18)
-
-The complete current suite finished with **992 passed and 12 failed** in 154.06 s.
-Ruff and the frontend TypeScript/Vite build passed. Subsequent edits only updated
-documentation and public method docstrings; implementation remains paused.
-
-Failing tests (retained for the next implementation session):
-
-- `tests/test_bundled_tools.py::test_real_export_smoke_records_current_sources`
-- `tests/test_compiled_diffusion.py::test_recorded_diffusion_parity_and_current_sources`
-- `tests/test_compiled_flux_writer.py::test_complete_direct_q2_run_reproduces_previous_model_bytes`
-- `tests/test_compiled_kernel_package.py::test_current_kernel_levels_record_independent_native_file_parity`
-- `tests/test_compiled_kernel_package.py::test_parallel_writer_evidence_retains_native_equality_and_current_sources`
-- `tests/test_compiled_kernel_package.py::test_direct_spool_evidence_preserves_bytes_and_reduces_logical_writes`
-- `tests/test_model_support.py::TestSupportLevel::test_gguf_bad_for_safetensors_only_new_architectures`
-- `tests/test_model_support.py::TestSupportLevel::test_te_gguf_reason_matches_confirmed_bad`
-- `tests/test_model_support.py::TestTextEncoderSupport::test_qwen25vl_gguf_confirmed_bad`
-- `tests/test_model_support.py::TestTextEncoderSupport::test_clip_families_gguf_confirmed_bad`
-- `tests/test_original_text_gguf.py::test_complete_vl_export_keeps_vision_and_original_shapes[BF16]`
-- `tests/test_web_api.py::test_support_matrix_uses_shared_classifications_and_reasons`
+The current uncommitted work includes runtime reports, instruction cleanup and
+the output-size guard's product code, tests and docs. No commits or pushes were
+performed. Installed source models and ComfyUI files remain unchanged.
+Recheck Git state and live processes at the next session; do not interpret an
+old note about a running Workbench or a required restart as current machine state.

@@ -638,7 +638,10 @@ def convert_text_encoder(
     # Reject unsupported families before materializing the pinned local converter.
     script = find_convert_script()
 
-    with atomic_output(dst_path, overwrite) as temporary:
+    with atomic_output(
+        dst_path, overwrite,
+        max_bytes=Path(weights_path).stat().st_size if outtype.lower() not in {'f16', 'f32', 'bf16'} else None,
+    ) as temporary:
         # Model copies can exceed the small /tmp tmpfs common on Linux.
         with tempfile.TemporaryDirectory(
             prefix="s2g_text_encoder_", dir=Path(dst_path).resolve().parent,
@@ -733,6 +736,7 @@ def convert_text_encoder_kquant(
         run_quantize(
             intermediate, dst_path, quant_key, exe=exe,
             on_log=on_log, cancel_event=cancel_event, overwrite=overwrite,
+            max_output_bytes=Path(weights_path).stat().st_size,
         )
 
     return dst_path

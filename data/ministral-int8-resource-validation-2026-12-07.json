@@ -1,0 +1,230 @@
+{
+  "date": "2026-12-07",
+  "scope": "One installed Ministral-3-3B checkpoint, native INT8_MIXED Safetensors, normal ComfyUI CLIP loader and unchanged ERNIE diffusion render. Windows RTX 5080 only.",
+  "repository_head": "8f6efdf5bf670d753ab08cff7200ee7dc84ef190",
+  "artifact_directory": "I:\\safetensors2GGUF\\tests\\ministral-shrink-2026-12-07",
+  "conversion": {
+    "source": "G:\\ComfyUI-Easy-Install\\ComfyUI\\models\\text_encoders\\Ernie\\ponpoke-ministral-3-3b-aliterated-comfy.safetensors",
+    "output": "I:\\safetensors2GGUF\\conversions\\ministral-3-3b-INT8_MIXED-2026-12-07.safetensors",
+    "source_bytes": 6863603973,
+    "output_bytes": 3840652869,
+    "estimated_bytes": 3840579005,
+    "quantized_weights": 182,
+    "unchanged_tensors": 54,
+    "protected_casts": [
+      "model.embed_tokens.weight"
+    ],
+    "source_tensors": 237,
+    "output_tensors": 419,
+    "tokenizer": "valid and byte-identical",
+    "source_stats_unchanged": true,
+    "output_sha256": "f478b96976bfa1fd6c9cf0afaec9b819c9834ddbc69d381e119aa2711b16a407",
+    "seconds": 17.53355499999998,
+    "file_reduction_percent": 44.04320406439044
+  },
+  "original": {
+    "prompt": "A gorgeous adult woman leaning against a motel doorway at night, full body, both hands visible, wearing a short black dress and heels, neon sign glowing behind her, wet pavement reflections, smoky cinematic atmosphere, sultry expression, dark noir sensuality, realistic skin, premium cover art, masterpiece.",
+    "seed": 20261015,
+    "steps": 9,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "width": 768,
+    "height": 1024,
+    "mode": "original",
+    "encoder": "G:\\ComfyUI-Easy-Install\\ComfyUI\\models\\text_encoders\\Ernie\\ponpoke-ministral-3-3b-aliterated-comfy.safetensors",
+    "diffusion": "G:\\ComfyUI-Easy-Install\\ComfyUI\\models\\diffusion_models\\Ernie\\BigLoveEryn1_bf16.safetensors",
+    "vae": "G:\\ComfyUI-Easy-Install\\ComfyUI\\models\\vae\\Ernie - Flux.2\\flux2-vae.safetensors",
+    "torch": "2.9.1+cu130",
+    "gpu": "NVIDIA GeForce RTX 5080",
+    "status": "passed",
+    "scope": "Encoder-specific allocated/reserved CUDA peaks and process peak working set include load plus three text encodes; separate full ERNIE render memory is reported independently.",
+    "cuda_start_allocated": 0,
+    "encoder_measurement": {
+      "peak_allocated_bytes": 6987759104,
+      "peak_reserved_bytes": 7079985152,
+      "resident_allocated_bytes": 6866532864,
+      "resident_reserved_bytes": 7079985152,
+      "process_memory": {
+        "rss": 8797368320,
+        "vms": 18337648640,
+        "num_page_faults": 4055901,
+        "peak_wset": 14750056448,
+        "wset": 8797368320,
+        "peak_paged_pool": 33652632,
+        "paged_pool": 20291440,
+        "peak_nonpaged_pool": 169720,
+        "nonpaged_pool": 169448,
+        "pagefile": 18337648640,
+        "peak_pagefile": 20117463040,
+        "private": 18337648640
+      },
+      "encode_seconds": [
+        2.052972899999986,
+        0.0821920999997019,
+        0.06599340000002485
+      ],
+      "warm_median_seconds": 0.07409274999986337,
+      "native_int8_modules": 0,
+      "native_int8_modules_executed": 0,
+      "quantized_storage_dtypes": [],
+      "output_devices": [
+        "cuda:0"
+      ],
+      "compute_output_dtypes": [
+        "torch.float32"
+      ],
+      "conditioning_shapes": [
+        [
+          1,
+          64,
+          3072
+        ]
+      ]
+    },
+    "diffusion_decode_measurement": {
+      "peak_allocated_bytes": 14389149184,
+      "peak_reserved_bytes": 14545846272
+    },
+    "seconds": 26.099737699999878,
+    "output": "I:\\safetensors2GGUF\\tests\\ministral-shrink-2026-12-07\\original.png",
+    "output_sha256": "30404774d49e9fc2c3c4587edb26f3135de83b9b535977facd6771b78c42d357",
+    "source_stats_unchanged": true,
+    "warnings": []
+  },
+  "int8": {
+    "prompt": "A gorgeous adult woman leaning against a motel doorway at night, full body, both hands visible, wearing a short black dress and heels, neon sign glowing behind her, wet pavement reflections, smoky cinematic atmosphere, sultry expression, dark noir sensuality, realistic skin, premium cover art, masterpiece.",
+    "seed": 20261015,
+    "steps": 9,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "width": 768,
+    "height": 1024,
+    "mode": "int8",
+    "encoder": "I:\\safetensors2GGUF\\conversions\\ministral-3-3b-INT8_MIXED-2026-12-07.safetensors",
+    "diffusion": "G:\\ComfyUI-Easy-Install\\ComfyUI\\models\\diffusion_models\\Ernie\\BigLoveEryn1_bf16.safetensors",
+    "vae": "G:\\ComfyUI-Easy-Install\\ComfyUI\\models\\vae\\Ernie - Flux.2\\flux2-vae.safetensors",
+    "torch": "2.9.1+cu130",
+    "gpu": "NVIDIA GeForce RTX 5080",
+    "status": "passed",
+    "scope": "Encoder-specific allocated/reserved CUDA peaks and process peak working set include load plus three text encodes; separate full ERNIE render memory is reported independently.",
+    "cuda_start_allocated": 0,
+    "encoder_measurement": {
+      "peak_allocated_bytes": 4046552576,
+      "peak_reserved_bytes": 4135583744,
+      "resident_allocated_bytes": 3925326336,
+      "resident_reserved_bytes": 4135583744,
+      "process_memory": {
+        "rss": 5420154880,
+        "vms": 11812904960,
+        "num_page_faults": 1848976,
+        "peak_wset": 5429108736,
+        "wset": 5420154880,
+        "peak_paged_pool": 21844232,
+        "paged_pool": 14385704,
+        "peak_nonpaged_pool": 168224,
+        "nonpaged_pool": 167952,
+        "pagefile": 11812904960,
+        "peak_pagefile": 11848822784,
+        "private": 11812904960
+      },
+      "encode_seconds": [
+        1.9177708000001985,
+        0.07442630000014105,
+        0.07102850000001126
+      ],
+      "warm_median_seconds": 0.07272740000007616,
+      "int8_weight_modules": 182,
+      "int8_weight_modules_executed": 182,
+      "full_precision_matmul_modules": 182,
+      "native_int8_kernel_claim": false,
+      "quantized_storage_dtypes": [
+        "torch.int8"
+      ],
+      "output_devices": [
+        "cuda:0"
+      ],
+      "compute_output_dtypes": [
+        "torch.float32"
+      ],
+      "conditioning_shapes": [
+        [
+          1,
+          64,
+          3072
+        ]
+      ]
+    },
+    "diffusion_decode_measurement": {
+      "peak_allocated_bytes": 14389149184,
+      "peak_reserved_bytes": 14545846272
+    },
+    "seconds": 17.542429199999788,
+    "output": "I:\\safetensors2GGUF\\tests\\ministral-shrink-2026-12-07\\int8-storage.png",
+    "output_sha256": "74add87b0f7598f09cca732c7e275266eb195f83aa4c2fcc6fc493b63b5b0abf",
+    "source_stats_unchanged": true,
+    "warnings": []
+  },
+  "acceptance": {
+    "file_smaller": true,
+    "encoder_peak_allocated_vram_lower": true,
+    "encoder_peak_reserved_vram_lower": true,
+    "encoder_process_peak_working_set_lower": true,
+    "full_ernie_render_passed": true,
+    "tokenizer_byte_identical": true,
+    "whole_render_peak_vram_lower": false
+  },
+  "reductions_percent": {
+    "file": 44.04320406439044,
+    "encoder_peak_allocated_vram": 42.09084034274115,
+    "encoder_peak_reserved_vram": 41.58767772511849,
+    "encoder_process_peak_working_set": 63.19262400696679
+  },
+  "model_checksums": [
+    {
+      "path": "G:\\ComfyUI-Easy-Install\\ComfyUI\\models\\text_encoders\\Ernie\\ponpoke-ministral-3-3b-aliterated-comfy.safetensors",
+      "bytes": 6863603973,
+      "sha256": "781061778825703e058fefeb295493dddaf15645c75c9d0f70c778c56ea85a2a"
+    },
+    {
+      "path": "I:\\safetensors2GGUF\\conversions\\ministral-3-3b-INT8_MIXED-2026-12-07.safetensors",
+      "bytes": 3840652869,
+      "sha256": "f478b96976bfa1fd6c9cf0afaec9b819c9834ddbc69d381e119aa2711b16a407"
+    }
+  ],
+  "artifact_sha256": {
+    "conversion.json": "d2ac55331173b49bfa25b9f414ce98f777b3d1b1335f9404e23156155e8c6e49",
+    "conversion.log": "6158f33b3fd8b60a67693ceb7325db5afce3af71340c75a1da4e106681cc8518",
+    "convert_ministral.py": "7ff4a94e63d5765651faf96da98b58a1edfb2014c5759652e3c0a9e1b161fd38",
+    "int8-storage.json": "00471f61d321c390f34dca950fe1dd5ba88d2bd1c0655e1856b526b423f4a211",
+    "int8-storage.log": "db4828816957dc844dbdb53628ddc2d8bfba5479b4a0015a7c2c2fa901fe5257",
+    "int8-storage.png": "74add87b0f7598f09cca732c7e275266eb195f83aa4c2fcc6fc493b63b5b0abf",
+    "int8.json": "e6412ac86c57fa74a4642bb763cb7854561b61b417707c20d12d63e6a2c5b6a9",
+    "int8.log": "3a63d5089c7ed6d6ec8b62d381ea66a213c530741aea335428976047f6f7c484",
+    "measure_and_render.py": "55d1b4c1111ff664e0bc48c8b82a44df4a6ba56e5ddfbba2501dbc57179332d1",
+    "measure_and_render_storage.py": "6dfb1a6878338753a447b12380bc0ac76637ef669d5a0f3102f9add316a5bc29",
+    "original.json": "121e71ccb0a735b6956f88b1f9945c9e1040941eb33154a1b4b1d4b21ead247f",
+    "original.log": "ee341ec1689d379f272fd4d7d18466e9f86916ad9d35bd8039180ba0a2ad7949",
+    "original.png": "30404774d49e9fc2c3c4587edb26f3135de83b9b535977facd6771b78c42d357"
+  },
+  "code_sha256": {
+    "text_encoder_convert.py": "9835e6c9f5394d2454d98ae285ab5f62bae4ec45b15713ec2659da0891b84b63",
+    "convert_safetensors.py": "0b5d65168db0cccb1859a5e061bed351e7d356e690e6418f5f47dc64d0e95ecf",
+    "safetensors_quant.py": "d700932c9090af0dd7dc90002a28b7378c916eb27bf46e924702783a4f701c43",
+    "tokenizer_check.py": "e0db03171e2529fdb936ffa3fb6c14e2e983c22c554e407548016608c0ecb5a8"
+  },
+  "measurement_reference": "https://github.com/pytorch/pytorch/blob/v2.9.1/docs/source/notes/cuda.rst",
+  "compute_policy": "All 182 INT8 weight modules retained int8 qdata at their forward hooks. ComfyUI selected full-precision matrix multiplication, with transient dequantization. No native INT8 kernel speedup is claimed.",
+  "visual_observation": "Main subject, face, pose and clothing remain close in the inspected pair; sign lettering and background details change. No broad quality equivalence claim.",
+  "caveats": [
+    "Whole-render diffusion/decode peak is identical in both runs and exceeds the encoder peak. The smaller encoder does not reduce that workflow-wide peak.",
+    "Three encodes in each fresh process; two warm measurements are insufficient for a throughput claim.",
+    "The initial stricter probe failed on ComfyUI full_precision_mm=True; that additional kernel condition was removed while compact-storage, actual-memory and render assertions remained. The failed JSON/log are retained.",
+    "The first conversion attempt stopped before encoding because its nested writer refused the outer transaction scratch path; only that scratch path was allowed to overwrite on retry.",
+    "Size rejection before publication is an outer guard for this artifact, not a new global policy in every application writer.",
+    "The existing source embedding fallback casts BF16 to F16; 54 other unquantized tensors preserve dtype and values, including the tokenizer.",
+    "No product code, installed files, user workflows, packages, commits or remote state changed.",
+    "No additional seeds, quantization levels, LoRA, offload or clean-machine qualification."
+  ]
+}

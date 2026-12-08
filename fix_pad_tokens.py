@@ -37,7 +37,7 @@ def _read_file_type(reader):
     return gguf.LlamaFileType(int(field.parts[field.data[-1]].flat[0]))
 
 
-def fix_pad_tokens(src_path, dst_path, overwrite=False, on_progress=None, on_log=None, cancel_event=None):
+def fix_pad_tokens(src_path, dst_path, overwrite=False, on_progress=None, on_log=None, cancel_event=None, max_output_bytes=None):
     """Rewrite a Lumina2 GGUF correcting 1D pad token shapes to [1, D].
 
     Args:
@@ -47,6 +47,7 @@ def fix_pad_tokens(src_path, dst_path, overwrite=False, on_progress=None, on_log
         on_progress: Callback(idx, total, key) per tensor.
         on_log: Callback(msg) for informational messages. Uses logging when None.
         cancel_event: Optional threading.Event; aborts without replacing the output.
+        max_output_bytes: Optional original-checkpoint cap for pipeline repairs.
 
     Returns:
         Path to the repaired GGUF file.
@@ -95,7 +96,7 @@ def fix_pad_tokens(src_path, dst_path, overwrite=False, on_progress=None, on_log
     if not fixed:
         _info("No pad tokens needed reshaping — GGUF may already be correct.")
 
-    with atomic_output(dst_path, overwrite) as temporary:
+    with atomic_output(dst_path, overwrite, max_bytes=max_output_bytes) as temporary:
         try:
             writer.write_header_to_file(path=temporary)
             writer.write_kv_data_to_file()

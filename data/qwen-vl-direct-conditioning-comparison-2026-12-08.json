@@ -1,0 +1,721 @@
+{
+  "date": "2026-12-08",
+  "scope": "Direct installed AusBossKrea2Encode with vlm_reference=True. Image tokens/vision/DeepStack feed conditioning consumed by fixed Krea2 diffusion. No caption generation, no mask/stitch replay.",
+  "original": {
+    "mode": "original",
+    "status": "passed",
+    "scope": "Direct installed AusBossKrea2Encode with vlm_reference=True. Image tokens/vision/DeepStack feed conditioning consumed by fixed Krea2 diffusion. No caption generation, no mask/stitch replay.",
+    "encoder": "G:\\ComfyUI-Easy-Install\\ComfyUI\\models\\text_encoders\\Krea 2 - Flux.3 Klein\\Huihui-Qwen3-4b-VL.safetensors",
+    "diffusion": "G:\\ComfyUI-Easy-Install\\ComfyUI\\models\\diffusion_models\\Krea 2\\bf95Krea2DarkRealism_v4.safetensors",
+    "vae": "G:\\ComfyUI-Easy-Install\\ComfyUI\\models\\vae\\Krea 2\\Krea2-HD-vae.safetensors",
+    "prompt": "A gorgeous adult woman leaning against a motel doorway at night, full body, both hands visible, wearing a short black dress made of reflective rubber and heels, neon sign glowing behind her, wet pavement reflections, smoky cinematic atmosphere, sultry expression, dark noir sensuality, realistic skin, premium cover art, masterpiece.",
+    "negative_prompt": "",
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "er_sde",
+    "scheduler": "simple",
+    "seeds": [
+      20261015,
+      20261016,
+      20261017
+    ],
+    "render_long_edge": 1024,
+    "vision_long_edge": 384,
+    "lora": false,
+    "images": [
+      {
+        "index": 0,
+        "seed": 20261015,
+        "reference": "I:\\safetensors2GGUF\\tests\\render-validation-2026-12-07\\native.png",
+        "reference_sha256": "f1acbb54271b3d9fcfa87b2eb80538e4b901e702a1f2110fd8e20f40819a2b8b",
+        "width": 768,
+        "height": 1024,
+        "path": "I:\\safetensors2GGUF\\tests\\qwen-vl-direct-2026-12-08\\original-0.png",
+        "sha256": "f71bdfbb69a031f0dff9450b1d422b0fe75e8a7281d9b27585d180e5d606fa26"
+      },
+      {
+        "index": 1,
+        "seed": 20261016,
+        "reference": "I:\\safetensors2GGUF\\tests\\sdxl-combined-2026-12-07\\original-55139240530687.png",
+        "reference_sha256": "4bf7b4a4b9769e08a4d1cb47c46b704681ee612067d36912b89a6861570c671e",
+        "width": 816,
+        "height": 1024,
+        "path": "I:\\safetensors2GGUF\\tests\\qwen-vl-direct-2026-12-08\\original-1.png",
+        "sha256": "cc10a3d7e52e78e142a799f06994643d172791050f2add984dd2f6b6a9e6b2ee"
+      },
+      {
+        "index": 2,
+        "seed": 20261017,
+        "reference": "I:\\safetensors2GGUF\\tests\\ernie-combined-2026-12-07\\original-20261016.png",
+        "reference_sha256": "4dcdbccfb07712148719a56d628b42dd0504f8ae10be97e7cf4bde41ce130057",
+        "width": 768,
+        "height": 1024,
+        "path": "I:\\safetensors2GGUF\\tests\\qwen-vl-direct-2026-12-08\\original-2.png",
+        "sha256": "403cab0ea7dc99cf32b6dde2cd1e43a7229915c47d885322a40fb696e9a44cee"
+      }
+    ],
+    "conditioning_checks": [
+      {
+        "index": 0,
+        "shape": [
+          1,
+          184,
+          30720
+        ],
+        "reference_shape": [
+          1,
+          384,
+          288,
+          3
+        ],
+        "vision_modules_executed": [
+          "qwen3vl_4b.transformer.visual.deepstack_merger_list.0",
+          "qwen3vl_4b.transformer.visual.deepstack_merger_list.1",
+          "qwen3vl_4b.transformer.visual.deepstack_merger_list.2",
+          "qwen3vl_4b.transformer.visual"
+        ],
+        "deepstack_injected": [
+          {
+            "shapes": [
+              [
+                108,
+                2560
+              ],
+              [
+                108,
+                2560
+              ],
+              [
+                108,
+                2560
+              ]
+            ],
+            "visual_positions": 108
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "shape": [
+          1,
+          196,
+          30720
+        ],
+        "reference_shape": [
+          1,
+          384,
+          304,
+          3
+        ],
+        "vision_modules_executed": [
+          "qwen3vl_4b.transformer.visual.deepstack_merger_list.0",
+          "qwen3vl_4b.transformer.visual.deepstack_merger_list.1",
+          "qwen3vl_4b.transformer.visual.deepstack_merger_list.2",
+          "qwen3vl_4b.transformer.visual"
+        ],
+        "deepstack_injected": [
+          {
+            "shapes": [
+              [
+                120,
+                2560
+              ],
+              [
+                120,
+                2560
+              ],
+              [
+                120,
+                2560
+              ]
+            ],
+            "visual_positions": 120
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "shape": [
+          1,
+          184,
+          30720
+        ],
+        "reference_shape": [
+          1,
+          384,
+          288,
+          3
+        ],
+        "vision_modules_executed": [
+          "qwen3vl_4b.transformer.visual.deepstack_merger_list.0",
+          "qwen3vl_4b.transformer.visual.deepstack_merger_list.1",
+          "qwen3vl_4b.transformer.visual.deepstack_merger_list.2",
+          "qwen3vl_4b.transformer.visual"
+        ],
+        "deepstack_injected": [
+          {
+            "shapes": [
+              [
+                108,
+                2560
+              ],
+              [
+                108,
+                2560
+              ],
+              [
+                108,
+                2560
+              ]
+            ],
+            "visual_positions": 108
+          }
+        ]
+      }
+    ],
+    "diffusion_text_fusion_input_shapes": [
+      [
+        1,
+        184,
+        12,
+        2560
+      ],
+      [
+        1,
+        184,
+        12,
+        2560
+      ],
+      [
+        1,
+        184,
+        12,
+        2560
+      ],
+      [
+        1,
+        184,
+        12,
+        2560
+      ],
+      [
+        1,
+        184,
+        12,
+        2560
+      ],
+      [
+        1,
+        184,
+        12,
+        2560
+      ],
+      [
+        1,
+        184,
+        12,
+        2560
+      ],
+      [
+        1,
+        184,
+        12,
+        2560
+      ],
+      [
+        1,
+        196,
+        12,
+        2560
+      ],
+      [
+        1,
+        196,
+        12,
+        2560
+      ],
+      [
+        1,
+        196,
+        12,
+        2560
+      ],
+      [
+        1,
+        196,
+        12,
+        2560
+      ],
+      [
+        1,
+        196,
+        12,
+        2560
+      ],
+      [
+        1,
+        196,
+        12,
+        2560
+      ],
+      [
+        1,
+        196,
+        12,
+        2560
+      ],
+      [
+        1,
+        196,
+        12,
+        2560
+      ],
+      [
+        1,
+        184,
+        12,
+        2560
+      ],
+      [
+        1,
+        184,
+        12,
+        2560
+      ],
+      [
+        1,
+        184,
+        12,
+        2560
+      ],
+      [
+        1,
+        184,
+        12,
+        2560
+      ],
+      [
+        1,
+        184,
+        12,
+        2560
+      ],
+      [
+        1,
+        184,
+        12,
+        2560
+      ],
+      [
+        1,
+        184,
+        12,
+        2560
+      ],
+      [
+        1,
+        184,
+        12,
+        2560
+      ]
+    ],
+    "seconds": 37.40172319999965,
+    "warnings": [],
+    "source_stats_unchanged": true
+  },
+  "q4km": {
+    "mode": "q4km",
+    "status": "passed",
+    "scope": "Direct installed AusBossKrea2Encode with vlm_reference=True. Image tokens/vision/DeepStack feed conditioning consumed by fixed Krea2 diffusion. No caption generation, no mask/stitch replay.",
+    "encoder": "I:\\safetensors2GGUF\\conversions\\qwen3-vl-full-Q4_K_M-2026-12-07.gguf",
+    "diffusion": "G:\\ComfyUI-Easy-Install\\ComfyUI\\models\\diffusion_models\\Krea 2\\bf95Krea2DarkRealism_v4.safetensors",
+    "vae": "G:\\ComfyUI-Easy-Install\\ComfyUI\\models\\vae\\Krea 2\\Krea2-HD-vae.safetensors",
+    "prompt": "A gorgeous adult woman leaning against a motel doorway at night, full body, both hands visible, wearing a short black dress made of reflective rubber and heels, neon sign glowing behind her, wet pavement reflections, smoky cinematic atmosphere, sultry expression, dark noir sensuality, realistic skin, premium cover art, masterpiece.",
+    "negative_prompt": "",
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "er_sde",
+    "scheduler": "simple",
+    "seeds": [
+      20261015,
+      20261016,
+      20261017
+    ],
+    "render_long_edge": 1024,
+    "vision_long_edge": 384,
+    "lora": false,
+    "images": [
+      {
+        "index": 0,
+        "seed": 20261015,
+        "reference": "I:\\safetensors2GGUF\\tests\\render-validation-2026-12-07\\native.png",
+        "reference_sha256": "f1acbb54271b3d9fcfa87b2eb80538e4b901e702a1f2110fd8e20f40819a2b8b",
+        "width": 768,
+        "height": 1024,
+        "path": "I:\\safetensors2GGUF\\tests\\qwen-vl-direct-2026-12-08\\q4km-0.png",
+        "sha256": "47daf323e1d130f44fce701a0283dbc79c7491d100e44cd5a50a650fadd83364"
+      },
+      {
+        "index": 1,
+        "seed": 20261016,
+        "reference": "I:\\safetensors2GGUF\\tests\\sdxl-combined-2026-12-07\\original-55139240530687.png",
+        "reference_sha256": "4bf7b4a4b9769e08a4d1cb47c46b704681ee612067d36912b89a6861570c671e",
+        "width": 816,
+        "height": 1024,
+        "path": "I:\\safetensors2GGUF\\tests\\qwen-vl-direct-2026-12-08\\q4km-1.png",
+        "sha256": "5e2d71931581c30a16655b67a506e828d5ff0a0a02684a1e6c4641a4af55e281"
+      },
+      {
+        "index": 2,
+        "seed": 20261017,
+        "reference": "I:\\safetensors2GGUF\\tests\\ernie-combined-2026-12-07\\original-20261016.png",
+        "reference_sha256": "4dcdbccfb07712148719a56d628b42dd0504f8ae10be97e7cf4bde41ce130057",
+        "width": 768,
+        "height": 1024,
+        "path": "I:\\safetensors2GGUF\\tests\\qwen-vl-direct-2026-12-08\\q4km-2.png",
+        "sha256": "4492dabdf4bba2fcaf1746bb1c905da4678717a59ddf58ae69c4857d8d58f9fe"
+      }
+    ],
+    "conditioning_checks": [
+      {
+        "index": 0,
+        "shape": [
+          1,
+          184,
+          30720
+        ],
+        "reference_shape": [
+          1,
+          384,
+          288,
+          3
+        ],
+        "vision_modules_executed": [
+          "qwen3vl_4b.transformer.visual.deepstack_merger_list.0",
+          "qwen3vl_4b.transformer.visual.deepstack_merger_list.1",
+          "qwen3vl_4b.transformer.visual.deepstack_merger_list.2",
+          "qwen3vl_4b.transformer.visual"
+        ],
+        "deepstack_injected": [
+          {
+            "shapes": [
+              [
+                108,
+                2560
+              ],
+              [
+                108,
+                2560
+              ],
+              [
+                108,
+                2560
+              ]
+            ],
+            "visual_positions": 108
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "shape": [
+          1,
+          196,
+          30720
+        ],
+        "reference_shape": [
+          1,
+          384,
+          304,
+          3
+        ],
+        "vision_modules_executed": [
+          "qwen3vl_4b.transformer.visual.deepstack_merger_list.0",
+          "qwen3vl_4b.transformer.visual.deepstack_merger_list.1",
+          "qwen3vl_4b.transformer.visual.deepstack_merger_list.2",
+          "qwen3vl_4b.transformer.visual"
+        ],
+        "deepstack_injected": [
+          {
+            "shapes": [
+              [
+                120,
+                2560
+              ],
+              [
+                120,
+                2560
+              ],
+              [
+                120,
+                2560
+              ]
+            ],
+            "visual_positions": 120
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "shape": [
+          1,
+          184,
+          30720
+        ],
+        "reference_shape": [
+          1,
+          384,
+          288,
+          3
+        ],
+        "vision_modules_executed": [
+          "qwen3vl_4b.transformer.visual.deepstack_merger_list.0",
+          "qwen3vl_4b.transformer.visual.deepstack_merger_list.1",
+          "qwen3vl_4b.transformer.visual.deepstack_merger_list.2",
+          "qwen3vl_4b.transformer.visual"
+        ],
+        "deepstack_injected": [
+          {
+            "shapes": [
+              [
+                108,
+                2560
+              ],
+              [
+                108,
+                2560
+              ],
+              [
+                108,
+                2560
+              ]
+            ],
+            "visual_positions": 108
+          }
+        ]
+      }
+    ],
+    "diffusion_text_fusion_input_shapes": [
+      [
+        1,
+        184,
+        12,
+        2560
+      ],
+      [
+        1,
+        184,
+        12,
+        2560
+      ],
+      [
+        1,
+        184,
+        12,
+        2560
+      ],
+      [
+        1,
+        184,
+        12,
+        2560
+      ],
+      [
+        1,
+        184,
+        12,
+        2560
+      ],
+      [
+        1,
+        184,
+        12,
+        2560
+      ],
+      [
+        1,
+        184,
+        12,
+        2560
+      ],
+      [
+        1,
+        184,
+        12,
+        2560
+      ],
+      [
+        1,
+        196,
+        12,
+        2560
+      ],
+      [
+        1,
+        196,
+        12,
+        2560
+      ],
+      [
+        1,
+        196,
+        12,
+        2560
+      ],
+      [
+        1,
+        196,
+        12,
+        2560
+      ],
+      [
+        1,
+        196,
+        12,
+        2560
+      ],
+      [
+        1,
+        196,
+        12,
+        2560
+      ],
+      [
+        1,
+        196,
+        12,
+        2560
+      ],
+      [
+        1,
+        196,
+        12,
+        2560
+      ],
+      [
+        1,
+        184,
+        12,
+        2560
+      ],
+      [
+        1,
+        184,
+        12,
+        2560
+      ],
+      [
+        1,
+        184,
+        12,
+        2560
+      ],
+      [
+        1,
+        184,
+        12,
+        2560
+      ],
+      [
+        1,
+        184,
+        12,
+        2560
+      ],
+      [
+        1,
+        184,
+        12,
+        2560
+      ],
+      [
+        1,
+        184,
+        12,
+        2560
+      ],
+      [
+        1,
+        184,
+        12,
+        2560
+      ]
+    ],
+    "seconds": 70.29206889999932,
+    "warnings": [],
+    "source_stats_unchanged": true
+  },
+  "pair_checks": [
+    {
+      "index": 0,
+      "seed": 20261015,
+      "pixel_identical": false,
+      "mean_absolute_rgb_difference_0_255": 18.245967441134983,
+      "conditioning_cosine": 0.9717667698860168
+    },
+    {
+      "index": 1,
+      "seed": 20261016,
+      "pixel_identical": false,
+      "mean_absolute_rgb_difference_0_255": 31.971915849673202,
+      "conditioning_cosine": 0.9859433770179749
+    },
+    {
+      "index": 2,
+      "seed": 20261017,
+      "pixel_identical": false,
+      "mean_absolute_rgb_difference_0_255": 22.11009301079644,
+      "conditioning_cosine": 0.21805186569690704
+    }
+  ],
+  "model_sha256_measured_after_render": {
+    "G:\\ComfyUI-Easy-Install\\ComfyUI\\models\\text_encoders\\Krea 2 - Flux.3 Klein\\Huihui-Qwen3-4b-VL.safetensors": "59c9eaa46562da63e355c6a0db2e9a74c7ab6310729d2914972219f9b695906f",
+    "G:\\ComfyUI-Easy-Install\\ComfyUI\\models\\diffusion_models\\Krea 2\\bf95Krea2DarkRealism_v4.safetensors": "b3d07d9e3b76b8954117ac7e38d8b1eed15a0bfb543e46f84ec5fb6a7608f1a7",
+    "G:\\ComfyUI-Easy-Install\\ComfyUI\\models\\vae\\Krea 2\\Krea2-HD-vae.safetensors": "3401bbf1953cdc920c3d20ec178cb0368f5527a96cb78abe30904b27a82361f2",
+    "I:\\safetensors2GGUF\\conversions\\qwen3-vl-full-Q4_K_M-2026-12-07.gguf": "4390cffcdca52de16805d2b59bb1aff9cd464c66a09b018190d496565283af2e"
+  },
+  "fixed_diffusion_stored_dtype_counts": {
+    "F32": 256,
+    "BF16": 174,
+    "F8_E4M3": 256,
+    "U8": 256
+  },
+  "artifact_sha256": {
+    "I:\\safetensors2GGUF\\tests\\qwen-vl-direct-2026-12-08\\original-0.png": "f71bdfbb69a031f0dff9450b1d422b0fe75e8a7281d9b27585d180e5d606fa26",
+    "I:\\safetensors2GGUF\\tests\\qwen-vl-direct-2026-12-08\\original-1.png": "cc10a3d7e52e78e142a799f06994643d172791050f2add984dd2f6b6a9e6b2ee",
+    "I:\\safetensors2GGUF\\tests\\qwen-vl-direct-2026-12-08\\original-2.png": "403cab0ea7dc99cf32b6dde2cd1e43a7229915c47d885322a40fb696e9a44cee",
+    "I:\\safetensors2GGUF\\tests\\qwen-vl-direct-2026-12-08\\q4km-0.png": "47daf323e1d130f44fce701a0283dbc79c7491d100e44cd5a50a650fadd83364",
+    "I:\\safetensors2GGUF\\tests\\qwen-vl-direct-2026-12-08\\q4km-1.png": "5e2d71931581c30a16655b67a506e828d5ff0a0a02684a1e6c4641a4af55e281",
+    "I:\\safetensors2GGUF\\tests\\qwen-vl-direct-2026-12-08\\q4km-2.png": "4492dabdf4bba2fcaf1746bb1c905da4678717a59ddf58ae69c4857d8d58f9fe",
+    "I:\\safetensors2GGUF\\tests\\qwen-vl-direct-2026-12-08\\original-conditioning-0.pt": "65594322b47a4ea7a26bfd396c3d1a7b04a12e16198ed7756685822556f3ffe0",
+    "I:\\safetensors2GGUF\\tests\\qwen-vl-direct-2026-12-08\\original-conditioning-1.pt": "464e576746db6d43e423cbe865a0f2484993329a8551b6fbdd257afef0115a57",
+    "I:\\safetensors2GGUF\\tests\\qwen-vl-direct-2026-12-08\\original-conditioning-2.pt": "04a8e2cdca5f5d00fa3a3e168a19c93f769464d7a049fe1fc11f7cf8c15452e5",
+    "I:\\safetensors2GGUF\\tests\\qwen-vl-direct-2026-12-08\\q4km-conditioning-0.pt": "91f41238cf1c6947c2146df53271cac0084cff678b58777cca4d0691346c1a0c",
+    "I:\\safetensors2GGUF\\tests\\qwen-vl-direct-2026-12-08\\q4km-conditioning-1.pt": "5911281ab5883584acf9557cf5c84f51fe527f47a27f81c62b8efe897b20b0e8",
+    "I:\\safetensors2GGUF\\tests\\qwen-vl-direct-2026-12-08\\q4km-conditioning-2.pt": "1c9d474a1bc5536be376963007113e7b27c3f99e18dd34387d6509050422af84",
+    "I:\\safetensors2GGUF\\tests\\qwen-vl-direct-2026-12-08\\render_direct.py": "6912d8fb3194ab06f9d1ad5fa0b47e1a27d21f705ce3c25c2b365126a1f05557",
+    "I:\\safetensors2GGUF\\tests\\qwen-vl-direct-2026-12-08\\original.json": "20e319ddb662ae9d265eeca793246600b189172231adf393536e5d58e68a1d74",
+    "I:\\safetensors2GGUF\\tests\\qwen-vl-direct-2026-12-08\\q4km.json": "f1fac3178f317007a821a489ea6dae53a495087f16990477fc7a8cebd038d337",
+    "I:\\safetensors2GGUF\\tests\\qwen-vl-direct-2026-12-08\\original.log": "1ad35fb276d989d281e0cadd7ae06d5fba770e548ebac51c43e44e5fd4a7a905",
+    "I:\\safetensors2GGUF\\tests\\qwen-vl-direct-2026-12-08\\q4km.log": "daed596b0c42e7a366192ad4109d58c0713cce82f6e9bbfb08330e1d22b9e049",
+    "G:\\ComfyUI-Easy-Install\\ComfyUI\\custom_nodes\\ausboss-nodes\\nodes\\node_krea2_encode.py": "5b4ba9a059dc396311d23e5566c3b42f66890db0a8f65a4071dc9575568a5091",
+    "G:\\ComfyUI-Easy-Install\\ComfyUI\\custom_nodes\\ausboss-nodes\\nodes\\_krea2_helpers.py": "6e532e9c0c94a0821d7a72f8c596f52c42460612568faf3afc158d085ed06c85",
+    "G:\\ComfyUI-Easy-Install\\ComfyUI\\comfy\\text_encoders\\krea2.py": "190fd70fe5fb47d2a93568ad07c6a19e97a308da1a2ab9add5e13134dd4c2651",
+    "G:\\ComfyUI-Easy-Install\\ComfyUI\\comfy\\text_encoders\\qwen3vl.py": "30023b75336157cf5c0ba2d5065b3a052a22d9c94af40c72aab7a43f31553fe6",
+    "G:\\ComfyUI-Easy-Install\\ComfyUI\\user\\default\\workflows\\Krea 2 - Inpaint Masked (AusBoss).json": "7c2a17872842f03303caa2c734cb899b3652987b15b763f9d1c5886eca4e2023"
+  },
+  "visual_observations": [
+    "Case 0: black reflective dress, leaning pose and neon doorway remain; visible leg/heel placement, dress/body outline and face/detail differences.",
+    "Case 1: short reflective black dress and doorway pose remain; face/head, crossed-leg arrangement and framing visibly differ.",
+    "Case 2: raised hands at doorway and reflective dress remain; face/head, dress folds, legs and framing differ."
+  ],
+  "interpretation": "Actual image-conditioned VL forward including three injected DeepStack features feeds the Krea2 diffusion text-fusion module and produces complete images for both original and Q4. Same core motifs, visible execution differences. User acceptance pending.",
+  "limitations": [
+    "Three related portrait references only; no general identity or image equality claim.",
+    "This is direct reference-conditioned rendering, not replay of full masked-inpaint/crop/stitch workflow. No LoRA.",
+    "The installed Krea diffusion file is fixed, not an unquantized diffusion reference or a diffusion quantization comparison.",
+    "Companion Q4 weights are reconstructed to floating point; no inference memory-saving claim.",
+    "No product or installed code changed; no full regression suite rerun."
+  ],
+  "artifact_directory": "I:\\safetensors2GGUF\\tests\\qwen-vl-direct-2026-12-08"
+}

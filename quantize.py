@@ -283,6 +283,8 @@ def run_quantize(
     nthreads: int | None = None,
     cancel_event=None,
     overwrite: bool = False,
+    max_output_bytes: int | None = None,
+    additional_paths=(),
 ) -> None:
     """Run llama-quantize and stream its output through the callbacks.
 
@@ -295,6 +297,8 @@ def run_quantize(
         on_log: Callback(msg) fired for every output line.
         nthreads: Optional thread count forwarded to llama-quantize.
         overwrite: Replace an existing destination only on success (default False).
+        max_output_bytes: Original-checkpoint size cap for prepared float inputs.
+        additional_paths: Required companion files counted toward the same cap.
         cancel_event: Optional threading.Event; terminates the subprocess and raises
             ConversionCancelled when set.
 
@@ -320,7 +324,11 @@ def run_quantize(
 
     _emit(f"INFO:  $ {' '.join(cmd)}")
 
-    with atomic_output(dst, overwrite) as temporary:
+    with atomic_output(
+        dst, overwrite,
+        max_bytes=max_output_bytes if max_output_bytes is not None else Path(src).stat().st_size,
+        additional_paths=additional_paths,
+    ) as temporary:
         cmd[2] = temporary
         proc = subprocess.Popen(
             cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,

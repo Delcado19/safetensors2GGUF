@@ -31,6 +31,18 @@ def fixture_source(path):
     return data
 
 
+def test_original_key_quantization_rejects_growth_atomically(tmp_path):
+    source, output = tmp_path / 'tiny.safetensors', tmp_path / 'tiny.gguf'
+    save_file({'token_embedding.weight': torch.ones(1, 32, dtype=torch.bfloat16)}, str(source))
+    before = source.read_bytes()
+    output.write_bytes(b'previous')
+    with pytest.raises(ValueError, match='larger than the original source'):
+        export_original_text(source, output, 'clip-l', 'Q8_0', overwrite=True)
+    assert output.read_bytes() == b'previous'
+    assert source.read_bytes() == before
+    assert set(tmp_path.iterdir()) == {source, output}
+
+
 @pytest.mark.parametrize('preset', ['F32', 'F16', 'BF16', 'Q8_0', 'Q2_K', 'Q3_K_M', 'Q4_K_S', 'Q4_K_M', 'Q5_K_M', 'Q6_K'])
 def test_complete_vl_export_keeps_vision_and_original_shapes(tmp_path, preset):
     source, output = tmp_path / 'vl.safetensors', tmp_path / 'vl.gguf'

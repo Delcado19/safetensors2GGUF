@@ -74,7 +74,10 @@ def convert_extended(source, destination, format_key, *, arch=None, overwrite=Fa
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_bytes(packed.extractfile(member).read())
         backend = Path(scratch) / entry['archive_root'] / 'tools/convert.py'
-        with atomic_output(destination, overwrite) as temporary:
+        with atomic_output(
+            destination, overwrite,
+            max_bytes=Path(source).stat().st_size if format_key not in {'F16', 'BF16'} else None,
+        ) as temporary:
             command = [sys.executable, '-u', str(Path(__file__).resolve()), str(backend),
                        str(Path(source).resolve()), temporary, format_key, arch or '']
             proc = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,

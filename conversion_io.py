@@ -22,12 +22,15 @@ def validate_output(src, dst, overwrite=False):
 
 
 @contextmanager
-def atomic_output(dst, overwrite=False):
+def atomic_output(dst, overwrite=False, *, max_bytes=None, additional_paths=()):
     """Yield a sibling temporary path; publish it only after successful completion.
 
     A hard link publishes without replacing a concurrently created destination
     when overwrite is disabled. Keeping the temporary file on the destination
     filesystem makes replacement atomic and avoids cross-volume moves.
+    Quantizing callers set max_bytes to the original source size (not a larger
+    float intermediate). Oversized results never replace an existing output.
+    additional_paths counts required companion files as part of the model size.
     """
     destination = Path(dst)
     if destination.exists() and not overwrite:
@@ -39,8 +42,17 @@ def atomic_output(dst, overwrite=False):
     try:
         yield temporary
         # A zero-exit subprocess may still fail to write its promised output.
-        if Path(temporary).stat().st_size == 0:
+        output_bytes = Path(temporary).stat().st_size
+        if output_bytes == 0:
             raise RuntimeError(f"Converter produced an empty output: {dst}")
+        total_bytes = output_bytes
+        if max_bytes is not None:
+            total_bytes += sum(Path(path).stat().st_size for path in additional_paths)
+        if max_bytes is not None and total_bytes > max_bytes:
+            raise ValueError(
+                f"Quantized output is larger than the original source "
+                f"({total_bytes} > {max_bytes} bytes); output was not published: {dst}"
+            )
         if overwrite:
             os.replace(temporary, destination)
         else:

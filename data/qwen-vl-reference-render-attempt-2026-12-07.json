@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-07",
+  "scope": "Aborted original downstream FLUX.3 image-reference render; no paired output images and no render-quality qualification.",
+  "original_render_report": {
+    "mode": "original",
+    "scope": "Image-grounded VL description -> fixed original FLUX.3 text conditioning plus the same VAE reference image -> native FLUX.3 render. Only the auto-prompt VL encoder changes; downstream text encoder/diffusion/VAE are original and fixed.",
+    "caption_encoder": "G:\\ComfyUI-Easy-Install\\ComfyUI\\models\\text_encoders\\Krea 2 - Flux.3 Klein\\Huihui-Qwen3-4b-VL.safetensors",
+    "downstream_encoder": "G:\\ComfyUI-Easy-Install\\ComfyUI\\models\\text_encoders\\Krea 2 - Flux.3 Klein\\Huihui-Qwen3-4b-VL.safetensors",
+    "diffusion": "G:\\ComfyUI-Easy-Install\\ComfyUI\\models\\diffusion_models\\Flux.3 Klein\\flux3_image_klein_sd_bf16.safetensors",
+    "vae": "G:\\ComfyUI-Easy-Install\\ComfyUI\\models\\vae\\Ernie - Flux.2\\flux2-vae.safetensors",
+    "steps": 16,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "seeds": [
+      20261015,
+      20261016,
+      20261017
+    ],
+    "render_long_edge": 1024,
+    "lora": false,
+    "status": "aborted",
+    "images": [],
+    "abort_reason": "Owned process stopped after more than five minutes without a completed first sampling step; GPU near full memory and 99 percent utilization. Underlying cause not established.",
+    "stopped_process_id": 31332,
+    "stopped_at": "2026-12-07T19:40:46.854898+01:00"
+  },
+  "caption_evidence": "data/qwen-vl-image-reference-caption-validation-2026-12-07.json",
+  "observed_gpu_at_19_39_local": {
+    "memory_used_mib": 15748,
+    "gpu_utilization_percent": 99
+  },
+  "underlying_slowdown_cause": "not established",
+  "requested_next_step": "User decision pending: repeat paired image renders at 512-pixel long edge; retain already-generated VL captions and all other settings.",
+  "product_code_changed": false,
+  "installed_files_changed": false
+}

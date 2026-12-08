@@ -1,0 +1,158 @@
+{
+  "date": "2026-12-07",
+  "scope": "Three image-reference auto-prompt pairs. Only the image-caption VL encoder changes; downstream original text encoder, original FLUX.3 diffusion, VAE and reference latents are fixed. Not a quantized image-conditioning end-to-end pipeline qualification.",
+  "original": {
+    "mode": "original",
+    "scope": "Image-grounded VL description -> fixed original FLUX.3 text conditioning plus the same VAE reference image -> native FLUX.3 render. Only the auto-prompt VL encoder changes; downstream text encoder/diffusion/VAE are original and fixed.",
+    "caption_encoder": "G:\\ComfyUI-Easy-Install\\ComfyUI\\models\\text_encoders\\Krea 2 - Flux.3 Klein\\Huihui-Qwen3-4b-VL.safetensors",
+    "downstream_encoder": "G:\\ComfyUI-Easy-Install\\ComfyUI\\models\\text_encoders\\Krea 2 - Flux.3 Klein\\Huihui-Qwen3-4b-VL.safetensors",
+    "diffusion": "G:\\ComfyUI-Easy-Install\\ComfyUI\\models\\diffusion_models\\Flux.3 Klein\\flux3_image_klein_sd_bf16.safetensors",
+    "vae": "G:\\ComfyUI-Easy-Install\\ComfyUI\\models\\vae\\Ernie - Flux.2\\flux2-vae.safetensors",
+    "steps": 16,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "seeds": [
+      20261015,
+      20261016,
+      20261017
+    ],
+    "render_long_edge": 1024,
+    "lora": false,
+    "status": "passed",
+    "images": [
+      {
+        "index": 0,
+        "seed": 20261015,
+        "reference": "I:\\safetensors2GGUF\\tests\\render-validation-2026-12-07\\native.png",
+        "reference_sha256": "f1acbb54271b3d9fcfa87b2eb80538e4b901e702a1f2110fd8e20f40819a2b8b",
+        "caption": "A woman in a black dress stands on a wet sidewalk at night. Behind her, a red neon sign reads \u201cFORL +POG.\u201d Rain reflects neon lights on the pavement. The scene includes a glass door, smoke rising, and distant streetlights. Composition centers the woman, with shallow depth of field blurring background elements. Lighting is artificial, with neon and ambient streetlight illuminating the scene.",
+        "width": 768,
+        "height": 1024,
+        "path": "I:\\safetensors2GGUF\\tests\\qwen-vl-reference-2026-12-07\\original-retry-0.png",
+        "sha256": "a82d06935bbca82e5a59641b53c09295f133bfef3d47f0a2dd27d59076cb98e4"
+      },
+      {
+        "index": 1,
+        "seed": 20261016,
+        "reference": "I:\\safetensors2GGUF\\tests\\sdxl-combined-2026-12-07\\original-55139240530687.png",
+        "reference_sha256": "4bf7b4a4b9769e08a4d1cb47c46b704681ee612067d36912b89a6861570c671e",
+        "caption": "A woman in a black, shiny mini dress stands on a wet sidewalk at night. Neon \u201cMOTEL\u201d signs glow in blue and orange. The scene features reflective puddles, a dark storefront, and a lit \u201cPUB\u201d sign. Composition centers the woman, with lights casting reflections on the ground. Materials include glossy fabric, wet pavement, and illuminated signage. Lighting is artificial, neon-dominated, with shadows and reflections.",
+        "width": 816,
+        "height": 1024,
+        "path": "I:\\safetensors2GGUF\\tests\\qwen-vl-reference-2026-12-07\\original-retry-1.png",
+        "sha256": "9beeb44a9f632a6b6cdbbb5246673815e9e933629403d204ffb1d660ec4365cb"
+      },
+      {
+        "index": 2,
+        "seed": 20261017,
+        "reference": "I:\\safetensors2GGUF\\tests\\ernie-combined-2026-12-07\\original-20261016.png",
+        "reference_sha256": "4dcdbccfb07712148719a56d628b42dd0504f8ae10be97e7cf4bde41ce130057",
+        "caption": "A woman in a black dress stands in a smoky doorway. Behind her, a neon sign reads \u201cJORDAN WO\u201d in red and blue. The floor is wet, reflecting light. The walls are dark and textured. Smoke fills the air. The composition centers the woman, with the neon sign as a backdrop. Lighting is dim, with neon casting colored reflections.",
+        "width": 768,
+        "height": 1024,
+        "path": "I:\\safetensors2GGUF\\tests\\qwen-vl-reference-2026-12-07\\original-retry-2.png",
+        "sha256": "1c968c927df94f7d3c3a12567b51bee36fce9e26ab2cf156dbb9189437132e92"
+      }
+    ],
+    "seconds": 48.989746999999625,
+    "warnings": [],
+    "source_stats_unchanged": true
+  },
+  "q4km": {
+    "mode": "q4km",
+    "scope": "Image-grounded VL description -> fixed original FLUX.3 text conditioning plus the same VAE reference image -> native FLUX.3 render. Only the auto-prompt VL encoder changes; downstream text encoder/diffusion/VAE are original and fixed.",
+    "caption_encoder": "I:\\safetensors2GGUF\\conversions\\qwen3-vl-full-Q4_K_M-2026-12-07.gguf",
+    "downstream_encoder": "G:\\ComfyUI-Easy-Install\\ComfyUI\\models\\text_encoders\\Krea 2 - Flux.3 Klein\\Huihui-Qwen3-4b-VL.safetensors",
+    "diffusion": "G:\\ComfyUI-Easy-Install\\ComfyUI\\models\\diffusion_models\\Flux.3 Klein\\flux3_image_klein_sd_bf16.safetensors",
+    "vae": "G:\\ComfyUI-Easy-Install\\ComfyUI\\models\\vae\\Ernie - Flux.2\\flux2-vae.safetensors",
+    "steps": 16,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "seeds": [
+      20261015,
+      20261016,
+      20261017
+    ],
+    "render_long_edge": 1024,
+    "lora": false,
+    "status": "passed",
+    "images": [
+      {
+        "index": 0,
+        "seed": 20261015,
+        "reference": "I:\\safetensors2GGUF\\tests\\render-validation-2026-12-07\\native.png",
+        "reference_sha256": "f1acbb54271b3d9fcfa87b2eb80538e4b901e702a1f2110fd8e20f40819a2b8b",
+        "caption": "A woman in a black dress stands on a wet sidewalk at night. Behind her, a neon sign reads \u201cFORL +POG +protein.\u201d Rain reflects the sign\u2019s glow on the pavement. The scene is framed by a glass door and dark architecture. Lighting is artificial, with the sign\u2019s red glow contrasting against the night. Smoke rises faintly in the background.",
+        "width": 768,
+        "height": 1024,
+        "path": "I:\\safetensors2GGUF\\tests\\qwen-vl-reference-2026-12-07\\q4km-retry-0.png",
+        "sha256": "d8afe8e3037d0f462547e448adb9e75c916d6b6fa2f2b8763e05a0bab2254a2b"
+      },
+      {
+        "index": 1,
+        "seed": 20261016,
+        "reference": "I:\\safetensors2GGUF\\tests\\sdxl-combined-2026-12-07\\original-55139240530687.png",
+        "reference_sha256": "4bf7b4a4b9769e08a4d1cb47c46b704681ee612067d36912b89a6861570c671e",
+        "caption": "A woman in a black, shiny mini dress stands on a wet sidewalk at night. Neon signs for \u201cMOTEL\u201d and \u201cPUB\u201d illuminate the scene. The pavement reflects the lights. The composition centers her against a dark, urban backdrop. Lighting is artificial, casting vibrant, contrasting colors from the signs. Her posture is static, facing slightly away from the camera.",
+        "width": 816,
+        "height": 1024,
+        "path": "I:\\safetensors2GGUF\\tests\\qwen-vl-reference-2026-12-07\\q4km-retry-1.png",
+        "sha256": "1c56d071ddb6b73f3577f2e41b235fc7282988bb03c043739232e9cbb2c2216f"
+      },
+      {
+        "index": 2,
+        "seed": 20261017,
+        "reference": "I:\\safetensors2GGUF\\tests\\ernie-combined-2026-12-07\\original-20261016.png",
+        "reference_sha256": "4dcdbccfb07712148719a56d628b42dd0504f8ae10be97e7cf4bde41ce130057",
+        "caption": "A woman in a black dress stands in a smoky doorway. Behind her, a neon sign reads \u201cJORDAN WO\u201d in red and blue. The floor is wet, reflecting light. The setting is dimly lit, with smoke obscuring the background. Composition centers the woman, framed by the doorway. Lighting emphasizes her silhouette and the neon glow.",
+        "width": 768,
+        "height": 1024,
+        "path": "I:\\safetensors2GGUF\\tests\\qwen-vl-reference-2026-12-07\\q4km-retry-2.png",
+        "sha256": "08f4c54f88890a637a4364462e3565eeb556e5a4970024fd275cf05d0f7cb7a0"
+      }
+    ],
+    "seconds": 42.70456290000038,
+    "warnings": [],
+    "source_stats_unchanged": true
+  },
+  "pair_checks": [
+    {
+      "index": 0,
+      "pixel_identical": false,
+      "mean_absolute_rgb_difference_0_255": 0.3011355929904514
+    },
+    {
+      "index": 1,
+      "pixel_identical": false,
+      "mean_absolute_rgb_difference_0_255": 31.487474229600693
+    },
+    {
+      "index": 2,
+      "pixel_identical": false,
+      "mean_absolute_rgb_difference_0_255": 0.26230409410264754
+    }
+  ],
+  "visual_observations": [
+    "Case 0: subject, face, dress, crossed-leg pose and framing appear very close. Minor detail differences.",
+    "Case 1: same core subject, glossy dress, hand-on-hip pose and scene; head/face, garment, body placement, shoes and framing visibly differ. No obvious gross collapse.",
+    "Case 2: subject, face, dress, pose and doorway framing appear very close. Minor detail differences."
+  ],
+  "limitations": [
+    "Three closely related portrait/neon references only; strong shared reference-latent conditioning limits conclusions.",
+    "Image captions differ and miss the requested minimum word count in four of six cases; retained unchanged. See caption validation.",
+    "No general image identity, OCR, other motifs, LoRA, offload or VRAM-saving qualification.",
+    "No product code changed; no full regression suite rerun."
+  ],
+  "prior_attempt": "data/qwen-vl-reference-render-attempt-2026-12-07.json",
+  "retry_context": "User ended game; pre-run GPU 1478 MiB / 16303 MiB and 1 percent utilization. Original resolution retained. Earlier stall cause not conclusively established.",
+  "artifact_directory": "I:\\safetensors2GGUF\\tests\\qwen-vl-reference-2026-12-07",
+  "artifact_sha256": {
+    "render_reference_prompts_retry.py": "b9fe00caf9b9601381fec826be8b9960847c7c7a99c95ac4e61bf7b72085cf2e",
+    "original-renders-retry.json": "0eda8631686de75618927a783e6cf1b3848c9a3c2c0c406d0a242efe9fdf89cc",
+    "q4km-renders-retry.json": "a6538e3beb919f490577b255bf4e4f5b4f81bb074bf8a3802f88dddfb4c5d9ac",
+    "original-retry.log": "fef909be4a8b56619712490d0e143a5f31310c435f1010c79cbad432362388a6",
+    "q4km-retry.log": "2cd7980a09f9046bb8d4b27accdcb88aa102cb6eb2d24a57f33cbb8a5f02da68"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-08",
+  "scope": "Hard pre-publication cap for quantized Safetensors/GGUF files and required companions, using original job input size across float staging and repairs. Explicit float conversion is exempt.",
+  "final_targeted_gate": {
+    "passed": 193,
+    "seconds": 6.54,
+    "log": "I:\\safetensors2GGUF\\build\\size-guard-final-proof.log",
+    "includes": "All neighboring conversion I/O, native/Python requantizer, bundled-tool/package provenance and recorded native parity checks."
+  },
+  "prior_full_suite": {
+    "passed": 1138,
+    "seconds": 294.07,
+    "log": "I:\\safetensors2GGUF\\build\\size-guard-final-full.log",
+    "boundary": "Before the final native-companion accounting/cleanup extension and source LF normalization. No complete-suite rerun after the extension; final targeted gate covers it."
+  },
+  "native_parity_report": "data/compiled-diffusion-size-guard-requalification-2026-12-08.json",
+  "text_parity_report": "data/bundled-text-size-guard-requalification-2026-12-08.json",
+  "source_code_sha256": {
+    "conversion_io.py": "7adb82c01d6c223b23b6a49153ef02170ff84fd69f58d404fffb1c355580aa7c",
+    "convert_safetensors.py": "9dc280a63e5a71d8b0de7634d319ed8fe9f8d4c9278ccac853b50199500f0ddd",
+    "quantize.py": "b25150ca174a350881f19d88019e5c8de4cf78819f8c2a88c415ed94c7587242",
+    "krea_backend.py": "c501602fa81c85fa32b94a3bb558aa7fc1b92147423f9fb3ac28ecb455baa89e",
+    "fix_5d_tensors.py": "c868ee03fd847085d8e1f2502fb56b4e3458104f37a2c7fdf4e92fc8804cb1a1",
+    "fix_pad_tokens.py": "c3bb2e72459c568e105d09f17dd551d47595bb3afc626d4cf2c405df92510417",
+    "safetensors_quant.py": "22e3614f1dde34c55c317f2509ec675b5e3d8768939d19aa038e8af76a7aa1ff",
+    "convert.py": "574ae8599cbd0e112f64fcc0bd3d669fa517ad0b9b1faee13e06be84a5472f52",
+    "conversion_service.py": "95a8fe6eb49c1c1b0a413b4e088ab9a7f23a2b72432d78b01a39ae20b51e2136",
+    "compiled_diffusion.py": "c1e5775b58f5226abbc2e8c7d9f2c6b5add71e3905ef85208ab1a42582a5b0df",
+    "extended_backend.py": "6b88475aa176cacbd02c2efaba2c673eca5f4f6d4733048ea5a2f014b2374d1d",
+    "original_text_gguf.py": "256ddd58ddfc4516afd227707dd13236b16707f024c334f0620729f053fc3926",
+    "text_encoder_convert.py": "5197a15e58e21a8b4f5789705389e20affcd0b75fb334fe9c70a0657c2e8e1f9",
+    "scripts/requantize_flux_q6.py": "83838d3873c221d7bb1bfaded973c60b21138b24ff9f0917fd3681743231891d"
+  },
+  "log_sha256": {
+    "I:\\safetensors2GGUF\\build\\size-guard-focused.log": "8273bf2bfa8aa26d5c240c680c0e290693fe018e98fc7d1ecd1d08ceec92b4ff",
+    "I:\\safetensors2GGUF\\build\\size-guard-backends.log": "829e55516a90c68df774940fe7d07add975d43cd81f0e4e7c0ef69635bb891c8",
+    "I:\\safetensors2GGUF\\build\\size-guard-policy-final.log": "9b79ca463e7839185ba4dbb291351852e10903564aa2d0588759e7052d53ec6c",
+    "I:\\safetensors2GGUF\\build\\size-guard-original-cap-repro.log": "afcfb4158a5d09e174fe6a50a478c3e482844cca9632868aa30cd7c72223314c",
+    "I:\\safetensors2GGUF\\build\\size-guard-original-cap-fixed.log": "aa194d9c2534ce3248978b36058a1bc97d9f548d1c67dd3ab539a10570831064",
+    "I:\\safetensors2GGUF\\build\\size-guard-full.log": "5fde6b1d962f2e008d0282c88362cd1aa92ebc66120c639bd6e0e9c311faf6a5",
+    "I:\\safetensors2GGUF\\build\\size-guard-final-full.log": "81af48f6965a4f611e62a9a08d078b478aec158452949ad0e6eab1959b5ac468",
+    "I:\\safetensors2GGUF\\build\\size-guard-native-companion.log": "2b97faac4967311af060e623dde68591665355574cf508aa58410f744611c903",
+    "I:\\safetensors2GGUF\\build\\size-guard-final-proof.log": "fea0a61c8331ba053d1896b6eb32dbbca0516b962e6ee483eeadd6778f928b0b",
+    "I:\\safetensors2GGUF\\build\\size-guard-native-parity-complete.log": "ca5a9bec6e796c7ad9e88a04f345069a2b4964147b53b60ed76c1aec49668c7b",
+    "I:\\safetensors2GGUF\\build\\size-guard-text-parity-complete.log": "2271b35c2857d00b0e4317cf48650cd8a99065215b9257d29801f7069f4e0bd5"
+  },
+  "lint": "ruff check . passed",
+  "diff_check": "git diff --check passed (line-ending notices only)",
+  "limitations": [
+    "No full-suite rerun after the last native 5D extension; final focused gate passed.",
+    "No new browser/server, full installed checkpoint conversion, image-quality, VRAM or non-Windows runtime qualification.",
+    "No frontend changes or frontend rebuild; no commits/pushes."
+  ],
+  "failure_history": "Retained logs include an initial small Wan stub fixture failure, 12 broader fixture/provenance failures, an UTF-8 test-logger failure, and two original-versus-intermediate boundary reproductions. Their corrections are separately tested; historical reports were not overwritten. Intermediate new-report versions are retained on I:."
+}

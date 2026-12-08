@@ -23,6 +23,8 @@ def test_reconstructed_protected_weights_are_bf16_and_estimate_matches(tmp_path,
     tensors.update(quantize_fp8_scaled(torch.randn(128, 256), other_key))
     tensors["__index_timestep_zero__"] = torch.empty(0)
     tensors["norm_out.weight"] = torch.ones(32, dtype=torch.float32)
+    # Mixed source: enough float payload to shrink despite protected FP8 upcasts.
+    tensors["transformer_blocks.2.attn.to_q.weight"] = torch.randn(128, 256)
     source, output = tmp_path / "source.safetensors", tmp_path / "output.safetensors"
     metadata = {"_quantization_metadata": json.dumps({"format_version": "1.0", "layers": {
         name.removesuffix(".weight"): {"format": "float8_e4m3fn"}

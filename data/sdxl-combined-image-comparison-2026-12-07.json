@@ -1,0 +1,164 @@
+{
+  "date": "2026-12-07",
+  "scope": "Joint original-key Q4_K_M CLIP-L and bigG versus both native SDXL checkpoint encoders, one prompt and three seeds. Diffusion and baked VAE unchanged. Windows RTX 5080, direct node execution.",
+  "repository_head": "8f6efdf5bf670d753ab08cff7200ee7dc84ef190",
+  "artifact_directory": "I:\\safetensors2GGUF\\tests\\sdxl-combined-2026-12-07",
+  "reference": {
+    "prompt": "A gorgeous adult woman leaning against a motel doorway at night, full body, both hands visible, wearing a short black dress and heels, neon sign glowing behind her, wet pavement reflections, smoky cinematic atmosphere, sultry expression, dark noir sensuality, realistic skin, premium cover art, masterpiece.",
+    "steps": 20,
+    "cfg": 2.6,
+    "sampler": "dpmpp_2m",
+    "scheduler": "karras",
+    "width": 1024,
+    "height": 1280,
+    "batch": 1,
+    "mode": "original",
+    "seeds": [
+      55139240530686,
+      55139240530687,
+      55139240530688
+    ],
+    "checkpoint": "G:\\ComfyUI-Easy-Install\\ComfyUI\\models\\checkpoints\\SDXL 1.0\\realvisxlV50_v50LightningBakedvae.safetensors",
+    "encoder_files": [
+      "G:\\ComfyUI-Easy-Install\\ComfyUI\\models\\checkpoints\\SDXL 1.0\\realvisxlV50_v50LightningBakedvae.safetensors"
+    ],
+    "vae": "Unchanged baked VAE from the same checkpoint",
+    "lora": false,
+    "torch": "2.9.1+cu130",
+    "gpu": "NVIDIA GeForce RTX 5080",
+    "scope": "Direct native ComfyUI node execution, both SDXL CLIP encoders quantized jointly; one prompt and three fixed seeds, no resource or server/UI qualification.",
+    "status": "passed",
+    "images": [
+      {
+        "seed": 55139240530686,
+        "path": "I:\\safetensors2GGUF\\tests\\sdxl-combined-2026-12-07\\original-55139240530686.png",
+        "sha256": "681d1c4081d631acf60ef404a9de9625adf5bf146dce6d89a8dded0f22b05e1a"
+      },
+      {
+        "seed": 55139240530687,
+        "path": "I:\\safetensors2GGUF\\tests\\sdxl-combined-2026-12-07\\original-55139240530687.png",
+        "sha256": "4bf7b4a4b9769e08a4d1cb47c46b704681ee612067d36912b89a6861570c671e"
+      },
+      {
+        "seed": 55139240530688,
+        "path": "I:\\safetensors2GGUF\\tests\\sdxl-combined-2026-12-07\\original-55139240530688.png",
+        "sha256": "b4dabe5a7209ba369320379eff11e967ab8363540c703a44adb636110108a823"
+      }
+    ],
+    "seconds": 21.698719500000152,
+    "warnings": [],
+    "source_stats_unchanged": true
+  },
+  "combined_quantized": {
+    "prompt": "A gorgeous adult woman leaning against a motel doorway at night, full body, both hands visible, wearing a short black dress and heels, neon sign glowing behind her, wet pavement reflections, smoky cinematic atmosphere, sultry expression, dark noir sensuality, realistic skin, premium cover art, masterpiece.",
+    "steps": 20,
+    "cfg": 2.6,
+    "sampler": "dpmpp_2m",
+    "scheduler": "karras",
+    "width": 1024,
+    "height": 1280,
+    "batch": 1,
+    "mode": "combined",
+    "seeds": [
+      55139240530686,
+      55139240530687,
+      55139240530688
+    ],
+    "checkpoint": "G:\\ComfyUI-Easy-Install\\ComfyUI\\models\\checkpoints\\SDXL 1.0\\realvisxlV50_v50LightningBakedvae.safetensors",
+    "encoder_files": [
+      "I:\\safetensors2GGUF\\conversions\\clip-l-Q4_K_M-2026-12-07.gguf",
+      "I:\\safetensors2GGUF\\conversions\\clip-bigg-Q4_K_M-2026-12-07.gguf"
+    ],
+    "vae": "Unchanged baked VAE from the same checkpoint",
+    "lora": false,
+    "torch": "2.9.1+cu130",
+    "gpu": "NVIDIA GeForce RTX 5080",
+    "scope": "Direct native ComfyUI node execution, both SDXL CLIP encoders quantized jointly; one prompt and three fixed seeds, no resource or server/UI qualification.",
+    "status": "passed",
+    "images": [
+      {
+        "seed": 55139240530686,
+        "path": "I:\\safetensors2GGUF\\tests\\sdxl-combined-2026-12-07\\combined-55139240530686.png",
+        "sha256": "4c441f41e603b66a32a2169fcc8db9182ef1a3bbad208949fdcf41f9e3f37bed"
+      },
+      {
+        "seed": 55139240530687,
+        "path": "I:\\safetensors2GGUF\\tests\\sdxl-combined-2026-12-07\\combined-55139240530687.png",
+        "sha256": "9b2060c94793cd51dbebb17334f050c62b4ee322356c0418f28be2a78826a343"
+      },
+      {
+        "seed": 55139240530688,
+        "path": "I:\\safetensors2GGUF\\tests\\sdxl-combined-2026-12-07\\combined-55139240530688.png",
+        "sha256": "5e46bf517fc556f390d9756160f498b870dbdcabfb4f56c67b3da96645b139e0"
+      }
+    ],
+    "seconds": 25.6866028000004,
+    "warnings": [
+      "clip missing: ['text_projection.weight']"
+    ],
+    "source_stats_unchanged": true
+  },
+  "visual_assessment": {
+    "method": "Direct qualitative inspection of all six complete images, not user acceptance or an automated perceptual score.",
+    "overall": "Same core scene and subject/pose in all three pairs, with visible facial/expression or pose-detail drift in two pairs. No observed gross image collapse or gross anatomy regression. No exact identity or general quality equivalence claim.",
+    "pairs": [
+      {
+        "seed": 55139240530686,
+        "observation": "Frontal full-body pose, dark dress and doorway/motel scene remain similar. Face/expression, hand/finger and garment details visibly change; background/signage also differ.",
+        "material_subject_drift_observed": true,
+        "obvious_gross_anatomy_regression_observed": false
+      },
+      {
+        "seed": 55139240530687,
+        "observation": "Glossy black dress, hand-on-hip pose and crossed legs remain. Head/gaze direction, facial appearance and expression visibly change; background/signage also differ.",
+        "material_subject_drift_observed": true,
+        "obvious_gross_anatomy_regression_observed": false
+      },
+      {
+        "seed": 55139240530688,
+        "observation": "Main face, dress, doorway framing and leg arrangement remain close, with small face/body and clothing-detail changes. Sign lettering/background differences are more noticeable.",
+        "material_subject_drift_observed": false,
+        "obvious_gross_anatomy_regression_observed": false
+      }
+    ]
+  },
+  "model_checksums": [
+    {
+      "path": "G:\\ComfyUI-Easy-Install\\ComfyUI\\models\\checkpoints\\SDXL 1.0\\realvisxlV50_v50LightningBakedvae.safetensors",
+      "sha256": "fabcadd9330dcc4f9702063428d40b9d4d07168d8acefc819b8d1d9db466b3ec",
+      "bytes": 6938065512
+    },
+    {
+      "path": "I:\\safetensors2GGUF\\conversions\\clip-l-Q4_K_M-2026-12-07.gguf",
+      "sha256": "eab3ce1731281a94ace6b18f99a0a4c2f8fe644c77933135b41bb1ad8b33ba66",
+      "bytes": 125887552
+    },
+    {
+      "path": "I:\\safetensors2GGUF\\conversions\\clip-bigg-Q4_K_M-2026-12-07.gguf",
+      "sha256": "0cb1bbd8d8efe39eba1255d08aad0fcf835cd8033dcc76e9cd34643d66162fdd",
+      "bytes": 496178560
+    }
+  ],
+  "artifact_sha256": {
+    "combined-55139240530686.png": "4c441f41e603b66a32a2169fcc8db9182ef1a3bbad208949fdcf41f9e3f37bed",
+    "combined-55139240530687.png": "9b2060c94793cd51dbebb17334f050c62b4ee322356c0418f28be2a78826a343",
+    "combined-55139240530688.png": "5e46bf517fc556f390d9756160f498b870dbdcabfb4f56c67b3da96645b139e0",
+    "combined.json": "b5e1852a29d34c11c757b2657f4682177d8036799ab2859529063a57b1c2157a",
+    "combined.log": "9633ae484dae38d93000c7f44d6ab41fec6a5802f6df7b37ae1510503b0be772",
+    "original-55139240530686.png": "681d1c4081d631acf60ef404a9de9625adf5bf146dce6d89a8dded0f22b05e1a",
+    "original-55139240530687.png": "4bf7b4a4b9769e08a4d1cb47c46b704681ee612067d36912b89a6861570c671e",
+    "original-55139240530688.png": "b4dabe5a7209ba369320379eff11e967ab8363540c703a44adb636110108a823",
+    "original.json": "a003aefe752ff0a59a7b43eb5eb28c180033a15924ef3b2e10e15cdec4898c67",
+    "original.log": "0157638246e523df6d57d95aed9e878c5f6f88b1a65150d0a4daab90bc34c28a",
+    "render_pairs.py": "634ee21a854addb10493ec0071041066a51eb300d154e7549b8c57c44af4dac6"
+  },
+  "limitations": [
+    "One portrait prompt and one checkpoint with three adjacent seeds",
+    "No additional prompts/checkpoints/precisions, LoRA, offload or complete user workflow replay",
+    "No server/UI, clean-machine or non-Windows qualification",
+    "No memory-saving claim for the companion loader, which reconstructs full weights"
+  ],
+  "product_code_changed": false,
+  "installed_files_changed": false,
+  "shutdown_command_issued": false
+}

@@ -105,7 +105,7 @@ def image_k_type(name, shape, *, preset, attention_v_index=0):
 
 
 def requantize(source, destination, *, cancel_event=None, on_progress=None, overwrite=False,
-               preset="Q6_K", compiled_kernel=None):
+               preset="Q6_K", compiled_kernel=None, max_output_bytes=None):
     """Atomically requantize a little-endian, single-file FLUX F16/F32 GGUF.
 
     Preserve metadata and tensor order; only file type/quantization version are
@@ -121,6 +121,7 @@ def requantize(source, destination, *, cancel_event=None, on_progress=None, over
     At most eight independent windows run concurrently; ordered bounded batches
     preserve tensor bytes and cancellation/error cleanup without prefetching a model.
     Its exceptions abort atomically; there is no fallback to another encoder.
+    max_output_bytes caps prepared inputs against their original checkpoint size.
     """
     if preset not in FLUX_PRESETS:
         raise ValueError('Unsupported FLUX research presets')
@@ -160,7 +161,9 @@ def requantize(source, destination, *, cancel_event=None, on_progress=None, over
                          'type': target.name, 'bytes': size})
         _cancel(cancel_event)
         write_started = perf_counter()
-        with atomic_output(destination, overwrite=overwrite) as temporary, ThreadPoolExecutor(
+        # Application callers cap against their checkpoint, not this F16 staging file.
+        size_limit = max_output_bytes if max_output_bytes is not None else before.st_size
+        with atomic_output(destination, overwrite=overwrite, max_bytes=size_limit) as temporary, ThreadPoolExecutor(
                 max_workers=_COMPILED_WORKERS) as pool:
             writer = gguf.GGUFWriter(temporary, 'flux')
             try:

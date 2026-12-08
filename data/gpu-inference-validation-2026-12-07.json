@@ -1,0 +1,482 @@
+{
+  "date": "2026-12-07",
+  "scope": "Eight complete direct-node image renders and two clean full-VL image-conditioned encoder forwards on the installed Windows CUDA setup. No server/UI, clean-machine or cross-platform qualification.",
+  "repository_head": "8f6efdf5bf670d753ab08cff7200ee7dc84ef190",
+  "artifact_directory": "I:\\safetensors2GGUF\\tests\\render-validation-2026-12-07",
+  "reports": {
+    "native-report.json": {
+      "mode": "native",
+      "scope": "Direct installed ComfyUI node GPU txt2img inference; not server/UI or vision-input qualification.",
+      "seed": 20261015,
+      "steps": 16,
+      "cfg": 1.0,
+      "sampler": "euler",
+      "scheduler": "simple",
+      "width": 768,
+      "height": 1024,
+      "prompt": "A gorgeous adult woman leaning against a motel doorway at night, full body, both hands visible, wearing a short black dress and heels, neon sign glowing behind her, wet pavement reflections, smoky cinematic atmosphere, sultry expression, dark noir sensuality, realistic skin, premium cover art, masterpiece.",
+      "source": "G:\\ComfyUI-Easy-Install\\ComfyUI\\models\\diffusion_models\\Flux.3 Klein\\flux3_image_klein_sd_bf16.safetensors",
+      "gguf": "I:\\safetensors2GGUF\\conversions\\flux3_image_klein_sd-Q4_K_M.gguf",
+      "encoder": "G:\\ComfyUI-Easy-Install\\ComfyUI\\models\\text_encoders\\Krea 2 - Flux.3 Klein\\Huihui-Qwen3-4b-VL.safetensors",
+      "vae": "G:\\ComfyUI-Easy-Install\\ComfyUI\\models\\vae\\Ernie - Flux.2\\flux2-vae.safetensors",
+      "torch": "2.9.1+cu130",
+      "gpu": "NVIDIA GeForce RTX 5080",
+      "lora": false,
+      "status": "passed",
+      "seconds": 37.20715290000226,
+      "output": "I:\\safetensors2GGUF\\tests\\render-validation-2026-12-07\\native.png",
+      "output_sha256": "f1acbb54271b3d9fcfa87b2eb80538e4b901e702a1f2110fd8e20f40819a2b8b",
+      "rgb_std": 42.75132634168244,
+      "weight_warnings": [],
+      "source_stats_unchanged": true
+    },
+    "q4km-report.json": {
+      "mode": "q4km",
+      "scope": "Direct installed ComfyUI node GPU txt2img inference; not server/UI or vision-input qualification.",
+      "seed": 20261015,
+      "steps": 16,
+      "cfg": 1.0,
+      "sampler": "euler",
+      "scheduler": "simple",
+      "width": 768,
+      "height": 1024,
+      "prompt": "A gorgeous adult woman leaning against a motel doorway at night, full body, both hands visible, wearing a short black dress and heels, neon sign glowing behind her, wet pavement reflections, smoky cinematic atmosphere, sultry expression, dark noir sensuality, realistic skin, premium cover art, masterpiece.",
+      "source": "G:\\ComfyUI-Easy-Install\\ComfyUI\\models\\diffusion_models\\Flux.3 Klein\\flux3_image_klein_sd_bf16.safetensors",
+      "gguf": "I:\\safetensors2GGUF\\conversions\\flux3_image_klein_sd-Q4_K_M.gguf",
+      "encoder": "G:\\ComfyUI-Easy-Install\\ComfyUI\\models\\text_encoders\\Krea 2 - Flux.3 Klein\\Huihui-Qwen3-4b-VL.safetensors",
+      "vae": "G:\\ComfyUI-Easy-Install\\ComfyUI\\models\\vae\\Ernie - Flux.2\\flux2-vae.safetensors",
+      "torch": "2.9.1+cu130",
+      "gpu": "NVIDIA GeForce RTX 5080",
+      "lora": false,
+      "status": "passed",
+      "seconds": 22.3248231999969,
+      "output": "I:\\safetensors2GGUF\\tests\\render-validation-2026-12-07\\q4km.png",
+      "output_sha256": "d4ea837866a9848b6feda0485dfe1a0c21fff40712b68d09db41cc2d3a9def32",
+      "rgb_std": 42.88481172802194,
+      "weight_warnings": [],
+      "source_stats_unchanged": true
+    },
+    "vlq4-report.json": {
+      "mode": "vlq4",
+      "scope": "Direct installed ComfyUI node GPU txt2img inference; not server/UI or vision-input qualification.",
+      "seed": 20261015,
+      "steps": 16,
+      "cfg": 1.0,
+      "sampler": "euler",
+      "scheduler": "simple",
+      "width": 768,
+      "height": 1024,
+      "prompt": "A gorgeous adult woman leaning against a motel doorway at night, full body, both hands visible, wearing a short black dress and heels, neon sign glowing behind her, wet pavement reflections, smoky cinematic atmosphere, sultry expression, dark noir sensuality, realistic skin, premium cover art, masterpiece.",
+      "source": "G:\\ComfyUI-Easy-Install\\ComfyUI\\models\\diffusion_models\\Flux.3 Klein\\flux3_image_klein_sd_bf16.safetensors",
+      "gguf": "I:\\safetensors2GGUF\\conversions\\flux3_image_klein_sd-Q4_K_M.gguf",
+      "encoder": "I:\\safetensors2GGUF\\conversions\\qwen3-vl-full-Q4_K_M-2026-12-07.gguf",
+      "vae": "G:\\ComfyUI-Easy-Install\\ComfyUI\\models\\vae\\Ernie - Flux.2\\flux2-vae.safetensors",
+      "torch": "2.9.1+cu130",
+      "gpu": "NVIDIA GeForce RTX 5080",
+      "lora": false,
+      "status": "passed",
+      "seconds": 44.10185709999496,
+      "output": "I:\\safetensors2GGUF\\tests\\render-validation-2026-12-07\\vlq4.png",
+      "output_sha256": "2c879cd7bd04b39d83432209b3b5b1b6149c1faccd8ee587da47a49456d2bc1e",
+      "rgb_std": 42.825813820904315,
+      "weight_warnings": [],
+      "source_stats_unchanged": true
+    },
+    "sdxl-native.json": {
+      "scope": "SDXL direct-node GPU inference; each CLIP encoder changed independently. No LoRA or UI qualification.",
+      "mode": "native",
+      "checkpoint": "G:\\ComfyUI-Easy-Install\\ComfyUI\\models\\checkpoints\\SDXL 1.0\\realvisxlV50_v50LightningBakedvae.safetensors",
+      "prompt": "A gorgeous adult woman leaning against a motel doorway at night, full body, both hands visible, wearing a short black dress and heels, neon sign glowing behind her, wet pavement reflections, smoky cinematic atmosphere, sultry expression, dark noir sensuality, realistic skin, premium cover art, masterpiece.",
+      "seed": 55139240530686,
+      "steps": 20,
+      "cfg": 2.6,
+      "sampler": "dpmpp_2m",
+      "scheduler": "karras",
+      "width": 1024,
+      "height": 1280,
+      "batch": 1,
+      "settings_source": "Installed SDXL 1.0 - Jibs Basic SDXL V18 workflow, first pass sampler/resolution/seed; single-image batch; no LoRA.",
+      "status": "passed",
+      "seconds": 14.997302300000001,
+      "output": "I:\\safetensors2GGUF\\tests\\render-validation-2026-12-07\\sdxl-native.png",
+      "warnings": [],
+      "source_stats_unchanged": true,
+      "output_sha256": "560c0f0025ec3d048acf3044029cdafa495b7a06d4c2bfac59caf4963c287ba0"
+    },
+    "sdxl-clipl.json": {
+      "scope": "SDXL direct-node GPU inference; each CLIP encoder changed independently. No LoRA or UI qualification.",
+      "mode": "clipl",
+      "checkpoint": "G:\\ComfyUI-Easy-Install\\ComfyUI\\models\\checkpoints\\SDXL 1.0\\realvisxlV50_v50LightningBakedvae.safetensors",
+      "prompt": "A gorgeous adult woman leaning against a motel doorway at night, full body, both hands visible, wearing a short black dress and heels, neon sign glowing behind her, wet pavement reflections, smoky cinematic atmosphere, sultry expression, dark noir sensuality, realistic skin, premium cover art, masterpiece.",
+      "seed": 55139240530686,
+      "steps": 20,
+      "cfg": 2.6,
+      "sampler": "dpmpp_2m",
+      "scheduler": "karras",
+      "width": 1024,
+      "height": 1280,
+      "batch": 1,
+      "settings_source": "Installed SDXL 1.0 - Jibs Basic SDXL V18 workflow, first pass sampler/resolution/seed; single-image batch; no LoRA.",
+      "status": "passed",
+      "replacement": "I:\\safetensors2GGUF\\conversions\\clip-l-Q4_K_M-2026-12-07.gguf",
+      "seconds": 13.09601819999989,
+      "output": "I:\\safetensors2GGUF\\tests\\render-validation-2026-12-07\\sdxl-clipl.png",
+      "warnings": [
+        "clip missing: ['text_projection.weight']"
+      ],
+      "source_stats_unchanged": true,
+      "output_sha256": "fc33dd5af7002864efabe7d679842cec5ec622330862d76f7fd2906aa4b3f869"
+    },
+    "sdxl-bigg.json": {
+      "scope": "SDXL direct-node GPU inference; each CLIP encoder changed independently. No LoRA or UI qualification.",
+      "mode": "bigg",
+      "checkpoint": "G:\\ComfyUI-Easy-Install\\ComfyUI\\models\\checkpoints\\SDXL 1.0\\realvisxlV50_v50LightningBakedvae.safetensors",
+      "prompt": "A gorgeous adult woman leaning against a motel doorway at night, full body, both hands visible, wearing a short black dress and heels, neon sign glowing behind her, wet pavement reflections, smoky cinematic atmosphere, sultry expression, dark noir sensuality, realistic skin, premium cover art, masterpiece.",
+      "seed": 55139240530686,
+      "steps": 20,
+      "cfg": 2.6,
+      "sampler": "dpmpp_2m",
+      "scheduler": "karras",
+      "width": 1024,
+      "height": 1280,
+      "batch": 1,
+      "settings_source": "Installed SDXL 1.0 - Jibs Basic SDXL V18 workflow, first pass sampler/resolution/seed; single-image batch; no LoRA.",
+      "status": "passed",
+      "replacement": "I:\\safetensors2GGUF\\conversions\\clip-bigg-Q4_K_M-2026-12-07.gguf",
+      "seconds": 15.75701859999981,
+      "output": "I:\\safetensors2GGUF\\tests\\render-validation-2026-12-07\\sdxl-bigg.png",
+      "warnings": [
+        "clip missing: ['text_projection.weight']"
+      ],
+      "source_stats_unchanged": true,
+      "output_sha256": "b64eff2ec853a5e15df9bdb4cb7dad9d97f0b9c1c8c9f4e56bcb69c56c6e13a9"
+    },
+    "ernie-native-report.json": {
+      "mode": "native",
+      "scope": "ERNIE direct-node GPU inference probe with native KSampler; no server/UI, PAG, DualCFG, custom sigmas or workflow-quality qualification.",
+      "seed": 20261015,
+      "steps": 9,
+      "cfg": 1.0,
+      "sampler": "euler",
+      "scheduler": "simple",
+      "width": 768,
+      "height": 1024,
+      "prompt": "A gorgeous adult woman leaning against a motel doorway at night, full body, both hands visible, wearing a short black dress and heels, neon sign glowing behind her, wet pavement reflections, smoky cinematic atmosphere, sultry expression, dark noir sensuality, realistic skin, premium cover art, masterpiece.",
+      "source": "G:\\ComfyUI-Easy-Install\\ComfyUI\\models\\diffusion_models\\Ernie\\BigLoveEryn1_bf16.safetensors",
+      "gguf": "I:\\safetensors2GGUF\\conversions\\ernie_image-Q4_K_M-2026-12-07.gguf",
+      "encoder": "G:\\ComfyUI-Easy-Install\\ComfyUI\\models\\text_encoders\\Ernie\\ponpoke-ministral-3-3b-aliterated-comfy.safetensors",
+      "vae": "G:\\ComfyUI-Easy-Install\\ComfyUI\\models\\vae\\Ernie - Flux.2\\flux2-vae.safetensors",
+      "torch": "2.9.1+cu130",
+      "gpu": "NVIDIA GeForce RTX 5080",
+      "lora": false,
+      "status": "passed",
+      "seconds": 22.46961189999979,
+      "output": "I:\\safetensors2GGUF\\tests\\render-validation-2026-12-07\\ernie-native.png",
+      "output_sha256": "f23b30aac5b65ebdd6357fd8be421a7f327487df6f54a03f9efb61f75902f5f5",
+      "rgb_std": 55.334980254265226,
+      "weight_warnings": [],
+      "source_stats_unchanged": true
+    },
+    "ernie-q4km-report.json": {
+      "mode": "q4km",
+      "scope": "ERNIE direct-node GPU inference probe with native KSampler; no server/UI, PAG, DualCFG, custom sigmas or workflow-quality qualification.",
+      "seed": 20261015,
+      "steps": 9,
+      "cfg": 1.0,
+      "sampler": "euler",
+      "scheduler": "simple",
+      "width": 768,
+      "height": 1024,
+      "prompt": "A gorgeous adult woman leaning against a motel doorway at night, full body, both hands visible, wearing a short black dress and heels, neon sign glowing behind her, wet pavement reflections, smoky cinematic atmosphere, sultry expression, dark noir sensuality, realistic skin, premium cover art, masterpiece.",
+      "source": "G:\\ComfyUI-Easy-Install\\ComfyUI\\models\\diffusion_models\\Ernie\\BigLoveEryn1_bf16.safetensors",
+      "gguf": "I:\\safetensors2GGUF\\conversions\\ernie_image-Q4_K_M-2026-12-07.gguf",
+      "encoder": "G:\\ComfyUI-Easy-Install\\ComfyUI\\models\\text_encoders\\Ernie\\ponpoke-ministral-3-3b-aliterated-comfy.safetensors",
+      "vae": "G:\\ComfyUI-Easy-Install\\ComfyUI\\models\\vae\\Ernie - Flux.2\\flux2-vae.safetensors",
+      "torch": "2.9.1+cu130",
+      "gpu": "NVIDIA GeForce RTX 5080",
+      "lora": false,
+      "status": "passed",
+      "seconds": 76.3015633,
+      "output": "I:\\safetensors2GGUF\\tests\\render-validation-2026-12-07\\ernie-q4km.png",
+      "output_sha256": "ecc27a907e1bfb57cb2d3f4057b7b92bd93dfb3254205021498aabf99156c29a",
+      "rgb_std": 52.88974333720308,
+      "weight_warnings": [],
+      "source_stats_unchanged": true
+    },
+    "vision-native-cleanup.json": {
+      "scope": "Qwen3-VL 4B image-conditioned encoder forward including vision and DeepStack; no image-conditioned diffusion render or caption generation.",
+      "mode": "native",
+      "status": "passed",
+      "seconds": 7.606182199999921,
+      "vision_modules_executed": [
+        "qwen3vl_4b.transformer.visual.deepstack_merger_list.0",
+        "qwen3vl_4b.transformer.visual.deepstack_merger_list.1",
+        "qwen3vl_4b.transformer.visual.deepstack_merger_list.2",
+        "qwen3vl_4b.transformer.visual"
+      ],
+      "conditioning_shapes": [
+        [
+          1,
+          127,
+          20480
+        ]
+      ],
+      "input_image_shape": [
+        1,
+        256,
+        192,
+        3
+      ],
+      "gpu": "NVIDIA GeForce RTX 5080"
+    },
+    "vision-q4km-cleanup.json": {
+      "scope": "Qwen3-VL 4B image-conditioned encoder forward including vision and DeepStack; no image-conditioned diffusion render or caption generation.",
+      "mode": "q4km",
+      "status": "passed",
+      "seconds": 35.19921899999986,
+      "vision_modules_executed": [
+        "qwen3vl_4b.transformer.visual.deepstack_merger_list.0",
+        "qwen3vl_4b.transformer.visual.deepstack_merger_list.1",
+        "qwen3vl_4b.transformer.visual.deepstack_merger_list.2",
+        "qwen3vl_4b.transformer.visual"
+      ],
+      "conditioning_shapes": [
+        [
+          1,
+          127,
+          20480
+        ]
+      ],
+      "input_image_shape": [
+        1,
+        256,
+        192,
+        3
+      ],
+      "gpu": "NVIDIA GeForce RTX 5080"
+    }
+  },
+  "model_integrity": [
+    {
+      "path": "G:\\ComfyUI-Easy-Install\\ComfyUI\\models\\checkpoints\\SDXL 1.0\\realvisxlV50_v50LightningBakedvae.safetensors",
+      "bytes": 6938065512,
+      "mtime_ns": 1781556931160423500,
+      "sha256": "fabcadd9330dcc4f9702063428d40b9d4d07168d8acefc819b8d1d9db466b3ec",
+      "matches_historical_sha256": true
+    },
+    {
+      "path": "G:\\ComfyUI-Easy-Install\\ComfyUI\\models\\diffusion_models\\Ernie\\BigLoveEryn1_bf16.safetensors",
+      "bytes": 16067034480,
+      "mtime_ns": 1792400819228760700,
+      "sha256": "de6755e5e5868ccd441f6e1273e4c5e80697fb465b3c5794c25ec162980caf64",
+      "matches_historical_sha256": true
+    },
+    {
+      "path": "G:\\ComfyUI-Easy-Install\\ComfyUI\\models\\diffusion_models\\Flux.3 Klein\\flux3_image_klein_sd_bf16.safetensors",
+      "bytes": 11097404512,
+      "mtime_ns": 1792236284870670000,
+      "sha256": "c3e9813cdd049c831c836b2e9db61150e49a93fc1a4c63b256494642fee0bd7c",
+      "matches_historical_sha256": true
+    },
+    {
+      "path": "G:\\ComfyUI-Easy-Install\\ComfyUI\\models\\text_encoders\\Ernie\\ponpoke-ministral-3-3b-aliterated-comfy.safetensors",
+      "bytes": 6863603973,
+      "mtime_ns": 1792409269507768500,
+      "sha256": "781061778825703e058fefeb295493dddaf15645c75c9d0f70c778c56ea85a2a",
+      "matches_historical_sha256": null
+    },
+    {
+      "path": "G:\\ComfyUI-Easy-Install\\ComfyUI\\models\\text_encoders\\Krea 2 - Flux.3 Klein\\Huihui-Qwen3-4b-VL.safetensors",
+      "bytes": 8875719384,
+      "mtime_ns": 1786964526468612400,
+      "sha256": "59c9eaa46562da63e355c6a0db2e9a74c7ab6310729d2914972219f9b695906f",
+      "matches_historical_sha256": true
+    },
+    {
+      "path": "G:\\ComfyUI-Easy-Install\\ComfyUI\\models\\vae\\Ernie - Flux.2\\flux2-vae.safetensors",
+      "bytes": 336213556,
+      "mtime_ns": 1774434235072040200,
+      "sha256": "d64f3a68e1cc4f9f4e29b6e0da38a0204fe9a49f2d4053f0ec1fa1ca02f9c4b5",
+      "matches_historical_sha256": null
+    },
+    {
+      "path": "I:\\safetensors2GGUF\\conversions\\clip-bigg-F32-2026-12-07.gguf",
+      "bytes": 2778733408,
+      "mtime_ns": 1796659821708583800,
+      "sha256": "9c3adddfd7f930f6cff3ca5676afb46d7f4f95bb9e28e688ef7def72b24bee65",
+      "matches_historical_sha256": null
+    },
+    {
+      "path": "I:\\safetensors2GGUF\\conversions\\clip-bigg-Q4_K_M-2026-12-07.gguf",
+      "bytes": 496178560,
+      "mtime_ns": 1796659805790916300,
+      "sha256": "0cb1bbd8d8efe39eba1255d08aad0fcf835cd8033dcc76e9cd34643d66162fdd",
+      "matches_historical_sha256": true
+    },
+    {
+      "path": "I:\\safetensors2GGUF\\conversions\\clip-l-F32-2026-12-07.gguf",
+      "bytes": 492277280,
+      "mtime_ns": 1796659788628830500,
+      "sha256": "d74090cb06f78afc775951ab31335b89c01ab5e10bf2cc55cf3766780a39faf5",
+      "matches_historical_sha256": null
+    },
+    {
+      "path": "I:\\safetensors2GGUF\\conversions\\clip-l-Q4_K_M-2026-12-07.gguf",
+      "bytes": 125887552,
+      "mtime_ns": 1796659785733247100,
+      "sha256": "eab3ce1731281a94ace6b18f99a0a4c2f8fe644c77933135b41bb1ad8b33ba66",
+      "matches_historical_sha256": true
+    },
+    {
+      "path": "I:\\safetensors2GGUF\\conversions\\ernie_image-Q4_K_M-2026-12-07.gguf",
+      "bytes": 5299410112,
+      "mtime_ns": 1796660054680052200,
+      "sha256": "70827766b00441a054bab5f3b9af519b9aefad2ad379a0aaeca2b0852ce0d355",
+      "matches_historical_sha256": true
+    },
+    {
+      "path": "I:\\safetensors2GGUF\\conversions\\flux3_image_klein_sd-Q4_K_M.gguf",
+      "bytes": 3123680032,
+      "mtime_ns": 1792417622888456000,
+      "sha256": "af3fc3c0dc01fae26b39f978666341a95490bbc3c2f6683bc37e923f2cac35d1",
+      "matches_historical_sha256": true
+    },
+    {
+      "path": "I:\\safetensors2GGUF\\conversions\\qwen3-vl-full-Q4_K_M-2026-12-07.gguf",
+      "bytes": 4113819008,
+      "mtime_ns": 1796657027503973500,
+      "sha256": "4390cffcdca52de16805d2b59bb1aff9cd464c66a09b018190d496565283af2e",
+      "matches_historical_sha256": true
+    }
+  ],
+  "image_comparisons": [
+    {
+      "reference": "native.png",
+      "quantized": "q4km.png",
+      "pixel_identical": false,
+      "rgb_mae_0_255": 8.556360244750977,
+      "note": "Pixel error is not an image-quality score."
+    },
+    {
+      "reference": "native.png",
+      "quantized": "vlq4.png",
+      "pixel_identical": false,
+      "rgb_mae_0_255": 5.289910316467285,
+      "note": "Pixel error is not an image-quality score."
+    },
+    {
+      "reference": "sdxl-native.png",
+      "quantized": "sdxl-clipl.png",
+      "pixel_identical": false,
+      "rgb_mae_0_255": 18.368921279907227,
+      "note": "Pixel error is not an image-quality score."
+    },
+    {
+      "reference": "sdxl-native.png",
+      "quantized": "sdxl-bigg.png",
+      "pixel_identical": false,
+      "rgb_mae_0_255": 25.312238693237305,
+      "note": "Pixel error is not an image-quality score."
+    },
+    {
+      "reference": "ernie-native.png",
+      "quantized": "ernie-q4km.png",
+      "pixel_identical": false,
+      "rgb_mae_0_255": 14.961017608642578,
+      "note": "Pixel error is not an image-quality score."
+    }
+  ],
+  "vision_embedding_comparison": {
+    "shape": [
+      1,
+      127,
+      20480
+    ],
+    "cosine_similarity": 0.9998572468757629,
+    "mean_absolute_error": 0.291462242603302,
+    "note": "Not a semantic quality score."
+  },
+  "artifact_sha256": {
+    "I:\\safetensors2GGUF\\tests\\render-validation-2026-12-07\\clip-exports-corrected.log": "1300be05a334920948bd63e2c8b459b29f06670448702e54ced18f89b8b9b659",
+    "I:\\safetensors2GGUF\\tests\\render-validation-2026-12-07\\clip-exports.json": "a06e5d8e8f437ce4364c7321574bf3066bc06520bff763be559fa9e98e074df4",
+    "I:\\safetensors2GGUF\\tests\\render-validation-2026-12-07\\clip-exports.log": "55141896c88316ea5c69f51e429a2699f78de8356dd352b488e2f957e232e71d",
+    "I:\\safetensors2GGUF\\tests\\render-validation-2026-12-07\\ernie-export.json": "18fc55e05811b6263f694e6d2749b27216efa406031a3258c7e2e9f5fc410f4e",
+    "I:\\safetensors2GGUF\\tests\\render-validation-2026-12-07\\ernie-export.log": "9abc70328829230d525ee6f1eb60b054bfcbbd26755393c3aa7efc6ec102c9ec",
+    "I:\\safetensors2GGUF\\tests\\render-validation-2026-12-07\\ernie-native-report.json": "5c7e0e7bf1126733a0087d99dd52d243054e17641934df543a54a4b6b406f094",
+    "I:\\safetensors2GGUF\\tests\\render-validation-2026-12-07\\ernie-native.log": "3441674173f9fe1587c3da97b116dc0e4d4a3b7347cca565002c6a8ae4de5414",
+    "I:\\safetensors2GGUF\\tests\\render-validation-2026-12-07\\ernie-native.png": "f23b30aac5b65ebdd6357fd8be421a7f327487df6f54a03f9efb61f75902f5f5",
+    "I:\\safetensors2GGUF\\tests\\render-validation-2026-12-07\\ernie-q4km-report.json": "ba586f4f1578aede6d0279ccd5735ab5774cd94d65fcbb8fc75971e8b3d63826",
+    "I:\\safetensors2GGUF\\tests\\render-validation-2026-12-07\\ernie-q4km.log": "23c546a187880038ecc9ce6b5911d38dcd0c4d70da010fc912b8c8b3296d2e66",
+    "I:\\safetensors2GGUF\\tests\\render-validation-2026-12-07\\ernie-q4km.png": "ecc27a907e1bfb57cb2d3f4057b7b92bd93dfb3254205021498aabf99156c29a",
+    "I:\\safetensors2GGUF\\tests\\render-validation-2026-12-07\\native-report.json": "34fb97bf56582aed22b306d645c576678bf9d99fa67b2766686d9a7ef155a4ad",
+    "I:\\safetensors2GGUF\\tests\\render-validation-2026-12-07\\native.log": "2f3343a131928c33378b05cdff073c515e094738002e9912f8f7beee2ab00ef8",
+    "I:\\safetensors2GGUF\\tests\\render-validation-2026-12-07\\native.png": "f1acbb54271b3d9fcfa87b2eb80538e4b901e702a1f2110fd8e20f40819a2b8b",
+    "I:\\safetensors2GGUF\\tests\\render-validation-2026-12-07\\prepare_clip.py": "a76a609e95cb67158fe3ea8194ba47588a22a6a249200a07375b5f682f62c726",
+    "I:\\safetensors2GGUF\\tests\\render-validation-2026-12-07\\q4km-report.json": "c7ba987ab6be3852a78c1c2acb986676f07e05afc7de34a3bd8285d9adf62dd4",
+    "I:\\safetensors2GGUF\\tests\\render-validation-2026-12-07\\q4km.log": "3b3b7a28dbb7567ff0711e1f23b1ec27a49f68c884d779c894fd7b8da102eb47",
+    "I:\\safetensors2GGUF\\tests\\render-validation-2026-12-07\\q4km.png": "d4ea837866a9848b6feda0485dfe1a0c21fff40712b68d09db41cc2d3a9def32",
+    "I:\\safetensors2GGUF\\tests\\render-validation-2026-12-07\\run_ernie.py": "e5fd9dad328a25e18825b18ccd7cace6740f41918bdecdcbffaf6414e988518f",
+    "I:\\safetensors2GGUF\\tests\\render-validation-2026-12-07\\run_flux3.py": "4999c5d5f6347aafe95fe424e1fcd7861f2b8297ecfc49d94d315c0d916d33c2",
+    "I:\\safetensors2GGUF\\tests\\render-validation-2026-12-07\\run_flux3_vl.py": "e2c700a122ebaf6d9ed87fd0e84ca29e8805f156d14ce8986c0c6295a1ddaa7d",
+    "I:\\safetensors2GGUF\\tests\\render-validation-2026-12-07\\run_sdxl.py": "6dc8a884644b77fb0888ce4892b98db40450eba9ce3e7feb0583aeee2cc7a57e",
+    "I:\\safetensors2GGUF\\tests\\render-validation-2026-12-07\\run_vision.py": "fd66cc4b7e44f66351a0a3b30d5bba363089c016f96042be64a96417aff027eb",
+    "I:\\safetensors2GGUF\\tests\\render-validation-2026-12-07\\run_vision_cleanup.py": "e9b054af3d499a95da8f334eff0cfb9166370cfbea906cbf196ed9683638ca2b",
+    "I:\\safetensors2GGUF\\tests\\render-validation-2026-12-07\\sdxl-bigg.json": "e4c84a6918cdc1996266c197616591d158c889cfd9826f0fd8027b2517b08a89",
+    "I:\\safetensors2GGUF\\tests\\render-validation-2026-12-07\\sdxl-bigg.log": "7ed3df883c47197fa6bc76eeea463fc821631653ccb5ed2d590c4882a9defcd7",
+    "I:\\safetensors2GGUF\\tests\\render-validation-2026-12-07\\sdxl-bigg.png": "b64eff2ec853a5e15df9bdb4cb7dad9d97f0b9c1c8c9f4e56bcb69c56c6e13a9",
+    "I:\\safetensors2GGUF\\tests\\render-validation-2026-12-07\\sdxl-clipl.json": "113d356cdf849a6f5f9de8f808827d137165129329f48ba3198d7055f7ce9526",
+    "I:\\safetensors2GGUF\\tests\\render-validation-2026-12-07\\sdxl-clipl.log": "45c4fa4903e6615b32cd78b703e85394f43a0d2b23cc0d738aa21b6bc21030d1",
+    "I:\\safetensors2GGUF\\tests\\render-validation-2026-12-07\\sdxl-clipl.png": "fc33dd5af7002864efabe7d679842cec5ec622330862d76f7fd2906aa4b3f869",
+    "I:\\safetensors2GGUF\\tests\\render-validation-2026-12-07\\sdxl-native.json": "e6050fc316668722ddfd23e2651b7addf5fd4e8d4b930ce7aa8e781d23fce28b",
+    "I:\\safetensors2GGUF\\tests\\render-validation-2026-12-07\\sdxl-native.log": "529b586261f52e277025862f24e23eb177a0400bf0b823a9c8ee85c0b177fa5c",
+    "I:\\safetensors2GGUF\\tests\\render-validation-2026-12-07\\sdxl-native.png": "560c0f0025ec3d048acf3044029cdafa495b7a06d4c2bfac59caf4963c287ba0",
+    "I:\\safetensors2GGUF\\tests\\render-validation-2026-12-07\\vision-native-cleanup.json": "ef4531b134b6d69117cf38d9bce0e11b0bb5ea56914c90d5c4936e14b867a3c1",
+    "I:\\safetensors2GGUF\\tests\\render-validation-2026-12-07\\vision-native-cleanup.log": "140d2173dafdd5af24ac3bd24dfa6a06f97ab22c35ec3d9f59ea79f4f30b2579",
+    "I:\\safetensors2GGUF\\tests\\render-validation-2026-12-07\\vision-native.json": "d51108a16161d091ea531d1021c5786e4f0c756648fafc09c56b6a84fda4017e",
+    "I:\\safetensors2GGUF\\tests\\render-validation-2026-12-07\\vision-native.log": "8c54e9451c56af4e8a1072855a6cd3d7c1fe641cefc5534bbe12fa6e3aed8523",
+    "I:\\safetensors2GGUF\\tests\\render-validation-2026-12-07\\vision-q4km-cleanup.json": "b144124404575bf048ef6e5d14309d03b127455430079beea90df6854afd58f5",
+    "I:\\safetensors2GGUF\\tests\\render-validation-2026-12-07\\vision-q4km-cleanup.log": "99fec4ba1839a86605f9b3d2f65c6bc69238451383cc3c578eb77af3021bc414",
+    "I:\\safetensors2GGUF\\tests\\render-validation-2026-12-07\\vl-export.json": "a902c97c3ccd0b23b00c45669f1562bb2c09274455ce2494ef46842ab6f97b82",
+    "I:\\safetensors2GGUF\\tests\\render-validation-2026-12-07\\vl-export.log": "19a01103b2b311b11e1403b23a13a2368c44cdf1e066b3ca2efc669c8fe12cd0",
+    "I:\\safetensors2GGUF\\tests\\render-validation-2026-12-07\\vlq4-report.json": "9dfee93077ebf63bcebfaee5e0237a22966f261f28b1913a8ab23487afe220b2",
+    "I:\\safetensors2GGUF\\tests\\render-validation-2026-12-07\\vlq4.log": "8de0ed8c47bf8f27ddf16adde9f215f387ba91cc576a78e931b1846eeef9b855",
+    "I:\\safetensors2GGUF\\tests\\render-validation-2026-12-07\\vlq4.png": "2c879cd7bd04b39d83432209b3b5b1b6149c1faccd8ee587da47a49456d2bc1e"
+  },
+  "code_sha256": {
+    "C:\\Users\\Delcado\\Documents\\Software_Projects\\ComfyUI\\safetensors2GGUF\\original_text_gguf.py": "8a8ea53ee285b4c22612577e43140ccb7336262c17830bf746b0f048b5a19d85",
+    "C:\\Users\\Delcado\\Documents\\Software_Projects\\ComfyUI\\safetensors2GGUF\\extended_backend.py": "2d1f655f73a6bb82e685c2cb76f454c03154388614ac59be504f17215407ed44",
+    "C:\\Users\\Delcado\\Documents\\Software_Projects\\ComfyUI\\safetensors2GGUF\\comfyui_s2gguf\\__init__.py": "89ad499ab86615ec2d51979177fe2c199cd185aa03ca8802ab61db3c3fab1135",
+    "C:\\Users\\Delcado\\Documents\\Software_Projects\\ComfyUI\\safetensors2GGUF\\comfyui_s2gguf\\codec.py": "0a929b9104b0fe225d9a5284094cf861975dbd30a9cd377c5ed4023e00a4f6ec",
+    "G:\\ComfyUI-Easy-Install\\ComfyUI\\nodes.py": "dedb13a8dd56e8396646f29dcf4c1070dde1b3560f4d00604a77addab544ad51",
+    "G:\\ComfyUI-Easy-Install\\ComfyUI\\comfy\\sd.py": "fb3da5c8211add184b7ab652c6c4dd4b96dbfac80af4aaae3af9109f3f1a8dbd",
+    "G:\\ComfyUI-Easy-Install\\ComfyUI\\comfy\\model_patcher.py": "2b08acb5828cb16f545552dadecbd562912d5dee472c83993fd87be69822524f",
+    "G:\\ComfyUI-Easy-Install\\ComfyUI\\comfy\\text_encoders\\flux.py": "2b8ffa2f77c883fd73d548be6d5aa7fadf6084b282730d4e57ded829e32ff6b9",
+    "G:\\ComfyUI-Easy-Install\\ComfyUI\\comfy\\text_encoders\\qwen3vl.py": "30023b75336157cf5c0ba2d5065b3a052a22d9c94af40c72aab7a43f31553fe6",
+    "G:\\ComfyUI-Easy-Install\\ComfyUI\\custom_nodes\\comfyui_s2gguf\\__init__.py": "89ad499ab86615ec2d51979177fe2c199cd185aa03ca8802ab61db3c3fab1135",
+    "G:\\ComfyUI-Easy-Install\\ComfyUI\\custom_nodes\\comfyui_s2gguf\\codec.py": "0a929b9104b0fe225d9a5284094cf861975dbd30a9cd377c5ed4023e00a4f6ec"
+  },
+  "harness_corrections": [
+    "Original vision inference passed but its loader retained until module teardown logged an ignored ModelPatcher destructor exception. Explicit disposal gives clean native and GGUF reruns.",
+    "CLIP preparation initially failed before extraction due to a Path/module variable collision. Corrected probe passes; both logs retained.",
+    "First aggregation attempt used project Python without Pillow and failed before writing a report. Retried with installed ComfyUI Python; no package changes."
+  ],
+  "remaining": [
+    "Image-conditioned diffusion quality and caption generation",
+    "Additional checkpoints, precisions and seeds",
+    "LoRA and forced offload",
+    "Browser/server execution and clean-machine installation",
+    "Linux and macOS",
+    "Broad performance and RAM/VRAM claims"
+  ],
+  "product_code_changed": false,
+  "full_test_suite_rerun": false,
+  "shutdown_command_issued": false,
+  "windows_shutdown_event": {
+    "local_time": "2026-12-07 16:48:48",
+    "event_id": 1074,
+    "initiator_process": "winlogon.exe",
+    "account": "SYSTEM",
+    "reason_code": "0x500ff",
+    "underlying_trigger": "unknown"
+  }
+}

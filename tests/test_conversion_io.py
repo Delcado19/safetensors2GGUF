@@ -61,6 +61,127 @@ def test_empty_success_cannot_replace_existing_output(tmp_path):
     assert list(tmp_path.iterdir()) == [destination]
 
 
+@pytest.mark.parametrize("existing", [False, True])
+@pytest.mark.parametrize("size", [9, 10, 11])
+def test_atomic_output_size_cap_checks_before_publication(tmp_path, existing, size):
+    destination = tmp_path / "output.gguf"
+    if existing:
+        destination.write_bytes(b"previous")
+    if size > 10:
+        with pytest.raises(ValueError, match="11 > 10 bytes"):
+            with atomic_output(destination, overwrite=existing, max_bytes=10) as temporary:
+                Path(temporary).write_bytes(b"x" * size)
+        assert destination.read_bytes() == b"previous" if existing else not destination.exists()
+    else:
+        with atomic_output(destination, overwrite=existing, max_bytes=10) as temporary:
+            Path(temporary).write_bytes(b"x" * size)
+        assert destination.read_bytes() == b"x" * size
+    assert not list(tmp_path.glob(".output.gguf.*"))
+
+
+def test_quantize_caps_against_original_not_float_intermediate(tmp_path):
+    source, destination, exe = tmp_path / "prepared.gguf", tmp_path / "output.gguf", tmp_path / "quantize.exe"
+    source.write_bytes(b"f" * 100)
+    destination.write_bytes(b"previous")
+    exe.touch()
+
+    def run(command, **kwargs):
+        Path(command[2]).write_bytes(b"q" * 51)
+        return SimpleNamespace(stdout=iter([]), returncode=0, wait=lambda **_: None)
+
+    with patch("quantize.subprocess.Popen", side_effect=run):
+        with pytest.raises(ValueError, match="51 > 50 bytes"):
+            run_quantize(source, destination, "Q4_K_M", exe=exe, overwrite=True, max_output_bytes=50)
+    assert destination.read_bytes() == b"previous"
+    assert source.read_bytes() == b"f" * 100
+    assert set(tmp_path.iterdir()) == {source, destination, exe}
+
+
+def test_native_pipeline_cleans_float_staging_after_size_rejection(tmp_path):
+    source, output = tmp_path / "source.safetensors", tmp_path / "output.gguf"
+    save_file({"double_blocks.0.img_attn.proj.weight": torch.ones(32, 256)}, str(source))
+    output.write_bytes(b"previous")
+
+    def reject(src, dst, *args, **kwargs):
+        assert Path(src).is_file()
+        assert kwargs['max_output_bytes'] == source.stat().st_size
+        raise ValueError("larger than the original source")
+
+    with patch("conversion_service.run_quantize", side_effect=reject):
+        with pytest.raises(ValueError, match="larger than the original source"):
+            _pipeline(str(source), str(output), "Q4_K_M", "", 0, False, True, queue.Queue())
+    assert output.read_bytes() == b"previous"
+    assert set(tmp_path.iterdir()) == {source, output}
+
+
+def test_original_cap_can_exceed_smaller_float_intermediate(tmp_path):
+    original, source, output = tmp_path / 'original.safetensors', tmp_path / 'prepared.gguf', tmp_path / 'out.gguf'
+    original.write_bytes(b'o' * 200)
+    source.write_bytes(b'f' * 100)
+    exe = tmp_path / 'quantize.exe'
+    exe.touch()
+
+    def run(command, **kwargs):
+        Path(command[2]).write_bytes(b'q' * 150)
+        return SimpleNamespace(stdout=iter([]), returncode=0, wait=lambda **_: None)
+
+    with patch('quantize.subprocess.Popen', side_effect=run):
+        run_quantize(source, output, 'Q4_K_M', exe=exe, max_output_bytes=original.stat().st_size)
+    assert output.stat().st_size == 150 < original.stat().st_size
+    assert original.read_bytes() == b'o' * 200
+    assert source.read_bytes() == b'f' * 100
+
+
+def test_direct_quantized_gguf_rejects_metadata_growth(tmp_path):
+    source, output = tmp_path / "source.safetensors", tmp_path / "output.gguf"
+    save_file({"double_blocks.0.img_attn.proj.weight": torch.ones(1, 32)}, str(source))
+    output.write_bytes(b"previous")
+    with pytest.raises(ValueError, match="larger than the original source"):
+        convert_file(str(source), str(output), interact=False, overwrite=True,
+                     target_quant=gguf.GGMLQuantizationType.Q8_0, on_log=lambda _: None)
+    assert output.read_bytes() == b"previous"
+    assert set(tmp_path.iterdir()) == {source, output}
+
+
+def test_quantized_gguf_cap_includes_required_5d_companion(tmp_path):
+    source, output = tmp_path / "source.safetensors", tmp_path / "output.gguf"
+    save_file({"current.weight": torch.ones(8, 8, 8, 8, 8, dtype=torch.bfloat16),
+               "text_embedding.2.weight": torch.ones(32, 32)}, str(source))
+    original = source.read_bytes()
+    output.write_bytes(b"previous")
+    with patch("convert.detect_arch", side_effect=lambda _: ModelWan()):
+        with pytest.raises(ValueError, match="larger than the original source"):
+            convert_file(str(source), str(output), interact=False, overwrite=True,
+                         target_quant=gguf.GGMLQuantizationType.Q8_0, on_log=lambda _: None)
+    assert source.read_bytes() == original
+    assert output.read_bytes() == b"previous"
+    assert set(tmp_path.iterdir()) == {source, output}
+
+
+def test_native_quantization_counts_companion_before_replacing_output(tmp_path):
+    source, output, exe = tmp_path / 'source.safetensors', tmp_path / 'output.gguf', tmp_path / 'quantize.exe'
+    save_file({'blocks.0.self_attn.norm_q.weight': torch.ones(8),
+               'text_embedding.2.weight': torch.ones(2, 2),
+               'head.modulation': torch.ones(1, 2, 2),
+               'blocks.0.self_attn.q.weight': torch.ones(32, 256),
+               'current.weight': torch.ones(8, 8, 8, 8, 8, dtype=torch.bfloat16)}, str(source))
+    before = source.read_bytes()
+    output.write_bytes(b'previous')
+    exe.touch()
+
+    def run(command, **kwargs):
+        # The main file alone fits; its required F32 5D companion does not.
+        Path(command[2]).write_bytes(b'q' * 32)
+        return SimpleNamespace(stdout=iter([]), returncode=0, wait=lambda **_: None)
+
+    with patch('quantize.subprocess.Popen', side_effect=run):
+        with pytest.raises(ValueError, match='larger than the original source'):
+            _pipeline(str(source), str(output), 'Q4_K_M', str(exe), 0, False, True, queue.Queue())
+    assert output.read_bytes() == b'previous'
+    assert source.read_bytes() == before
+    assert set(tmp_path.iterdir()) == {source, output, exe}
+
+
 def test_output_validation_rejects_hard_link_alias(tmp_path):
     source = tmp_path / "source.safetensors"
     source.write_bytes(b"source")
@@ -270,6 +391,8 @@ def test_wan_pipeline_uses_only_current_jobs_5d_tensors(tmp_path, monkeypatch):
         "blocks.0.self_attn.norm_q.weight": torch.ones(8),
         "text_embedding.2.weight": torch.ones(2, 2),
         "head.modulation": torch.ones(1, 2, 2),
+        # Leave room for GGUF metadata even with the copy-only quantizer stub.
+        "blocks.0.self_attn.q.weight": torch.ones(32, 256),
         "current.weight": torch.ones(1, 1, 1, 1, 1),
     }, str(source))
     save_file({"stale.weight": torch.zeros(1, 1, 1, 1, 1)}, "fix_5d_tensors_wan.safetensors")

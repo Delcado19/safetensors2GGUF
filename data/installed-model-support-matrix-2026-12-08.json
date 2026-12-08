@@ -1,0 +1,4027 @@
+{
+  "date": "2026-12-08",
+  "scope": "Installed-file coverage/loader audit. Routes and loader source evidence are static; no conversion, model construction, inference, memory or output-quality proof is implied.",
+  "census": "data/installed-model-coverage-census-2026-12-08.json",
+  "policy": {
+    "mandatory_baseline": "All installed models that can run locally and have a matching output loader. LoRAs and upscalers deferred.",
+    "local_hardware_boundary": "User clarification pending: this RTX 5080 workstation with offload versus other private workstations. Do not silently exclude by file size.",
+    "matching_loader_gate": "Require a loader for the actual emitted format/role, not merely a source file loader. Do not force GGUF on unsupported roles.",
+    "quarantine": "Hold separate; no implicit enablement or deletion.",
+    "other_modalities": "Local video/audio/other modalities with matching loaders are in scope; empty model folders do not imply implemented support."
+  },
+  "all_file_count": 2095,
+  "extension_counts": {
+    "": 184,
+    ".jpeg": 116,
+    ".json": 211,
+    ".safetensors": 189,
+    ".mp4": 50,
+    ".webp": 1208,
+    ".yaml": 11,
+    ".part": 1,
+    ".info": 19,
+    ".sha256": 4,
+    ".ttf": 10,
+    ".otf": 2,
+    ".webm": 13,
+    ".jpg": 4,
+    ".gguf": 7,
+    ".tag": 1,
+    ".metadata": 21,
+    ".incomplete": 1,
+    ".cube": 10,
+    ".onnx": 11,
+    ".py": 2,
+    ".pyc": 1,
+    ".pth": 10,
+    ".pt": 5,
+    ".zip": 1,
+    ".bin": 3
+  },
+  "incomplete_download_files": [
+    "diffusion_models/Qwen 2.1/NoctQ_V3_turbo_fp8.safetensors.part",
+    "LLM/GGUF/DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF/.cache/huggingface/download/vzNi6DXFPuoCMpCH7vSlqEc3-Kg=.a0ed28f9af669f48ff2138f1f016bda3f1b3daf305cc3bb9c501f4c6b48e48a5.dd09601d.incomplete"
+  ],
+  "scope_counts": {
+    "inactive_quarantine": 15,
+    "candidate": 82,
+    "deferred_lora": 114,
+    "deferred_upscaler": 14
+  },
+  "candidate_status_counts": {
+    "diffusion_component_route_only": 8,
+    "missing_model_role_route": 26,
+    "role_contract_review": 1,
+    "shared_architecture_variant_review": 1,
+    "existing_diffusion_route": 21,
+    "missing_diffusion_detection": 1,
+    "small_asset_scope_review": 1,
+    "gguf_application_input_gap": 6,
+    "source_loader_unconfirmed": 1,
+    "existing_text_route": 15,
+    "text_family_classification_gap": 1
+  },
+  "installed_city96_allowlists": {
+    "IMG_ARCH_LIST": [
+      "aura",
+      "cosmos",
+      "flux",
+      "hidream",
+      "hyvid",
+      "ltxv",
+      "lumina2",
+      "qwen_image",
+      "sd1",
+      "sd3",
+      "sdxl",
+      "wan"
+    ],
+    "TXT_ARCH_LIST": [
+      "llama",
+      "qwen2vl",
+      "qwen3",
+      "t5",
+      "t5encoder"
+    ]
+  },
+  "loader_evidence": {
+    "native_nodes": {
+      "path": "G:\\ComfyUI-Easy-Install\\ComfyUI\\nodes.py",
+      "sha256": "dedb13a8dd56e8396646f29dcf4c1070dde1b3560f4d00604a77addab544ad51",
+      "matches": [
+        {
+          "line": 621,
+          "text": "class CheckpointLoaderSimple:"
+        },
+        {
+          "line": 776,
+          "text": "class VAELoader:"
+        },
+        {
+          "line": 875,
+          "text": "class ControlNetLoader:"
+        },
+        {
+          "line": 992,
+          "text": "class UNETLoader:"
+        },
+        {
+          "line": 1017,
+          "text": "class CLIPLoader:"
+        },
+        {
+          "line": 1074,
+          "text": "class CLIPVisionLoader:"
+        }
+      ],
+      "scope": "Static installed source; no module import or runtime registration test."
+    },
+    "native_families": {
+      "path": "G:\\ComfyUI-Easy-Install\\ComfyUI\\comfy\\supported_models.py",
+      "sha256": "5a491f1a890352092182bb8ee9ba63663676bcbf03dd2dfb782d8aea8b9b777d",
+      "matches": [
+        {
+          "line": 1168,
+          "text": "class Anima(supported_models_base.BASE):"
+        },
+        {
+          "line": 2062,
+          "text": "class MOSSImage(supported_models_base.BASE):"
+        },
+        {
+          "line": 2181,
+          "text": "class QwenImage21(supported_models_base.BASE):"
+        },
+        {
+          "line": 2563,
+          "text": "class SAM3(supported_models_base.BASE):"
+        },
+        {
+          "line": 2610,
+          "text": "class SAM31(SAM3):"
+        }
+      ],
+      "scope": "Static installed source; no module import or runtime registration test."
+    },
+    "native_detection": {
+      "path": "G:\\ComfyUI-Easy-Install\\ComfyUI\\comfy\\model_detection.py",
+      "sha256": "49d655a0b0b85ccb909f05ff18f437fbcffe9d534b70ce1a4c7ae4ce3e483ef8",
+      "matches": [
+        {
+          "line": 1050,
+          "text": "if '{}shared_block_modulation.weight'.format(key_prefix) in state_dict_keys and '{}layers.0.proj.ffn_up_gate.weight'.format(key_prefix) in state_dict_keys:  # MOSS-Image"
+        }
+      ],
+      "scope": "Static installed source; no module import or runtime registration test."
+    },
+    "native_text": {
+      "path": "G:\\ComfyUI-Easy-Install\\ComfyUI\\comfy\\sd.py",
+      "sha256": "fb3da5c8211add184b7ab652c6c4dd4b96dbfac80af4aaae3af9109f3f1a8dbd",
+      "matches": [
+        {
+          "line": 1708,
+          "text": "MOSS_IMAGE = 38"
+        },
+        {
+          "line": 1755,
+          "text": "QWEN35_9B = 26"
+        },
+        {
+          "line": 1826,
+          "text": "if \"model.language_model.layers.0.linear_attn.A_log\" in sd and \"model.language_model.layers.0.input_layernorm.weight\" in sd:"
+        }
+      ],
+      "scope": "Static installed source; no module import or runtime registration test."
+    },
+    "native_model_base": {
+      "path": "G:\\ComfyUI-Easy-Install\\ComfyUI\\comfy\\model_base.py",
+      "sha256": "a6c7560fa5208d576472627ae2c40e831a7b4d214b957aab7de9151cedee1e45",
+      "matches": [
+        {
+          "line": 187,
+          "text": "operations = comfy.ops.pick_operations(unet_config.get(\"dtype\", None), self.manual_cast_dtype, fp8_optimizations=fp8, model_config=model_config)"
+        },
+        {
+          "line": 2947,
+          "text": "class MOSSImage(BaseModel):"
+        }
+      ],
+      "scope": "Static installed source; no module import or runtime registration test."
+    },
+    "city96_nodes": {
+      "path": "G:\\ComfyUI-Easy-Install\\ComfyUI\\custom_nodes\\ComfyUI-GGUF\\nodes.py",
+      "sha256": "001e9841f8fdb5bb138f29d4f088433defd949e1d9ca61d3715c78c347f9e2a7",
+      "matches": [
+        {
+          "line": 134,
+          "text": "class UnetLoaderGGUF:"
+        },
+        {
+          "line": 179,
+          "text": "class UnetLoaderGGUFAdvanced(UnetLoaderGGUF):"
+        },
+        {
+          "line": 193,
+          "text": "class CLIPLoaderGGUF:"
+        },
+        {
+          "line": 314,
+          "text": "NODE_CLASS_MAPPINGS = {"
+        }
+      ],
+      "scope": "Static installed source; no module import or runtime registration test."
+    },
+    "city96_formats": {
+      "path": "G:\\ComfyUI-Easy-Install\\ComfyUI\\custom_nodes\\ComfyUI-GGUF\\loader.py",
+      "sha256": "3e9ea827bfd8146271b8c1860a07087b73e686652b32fd9fb7b1f0b52272b4c1",
+      "matches": [
+        {
+          "line": 12,
+          "text": "IMG_ARCH_LIST = {\"flux\", \"sd1\", \"sdxl\", \"sd3\", \"aura\", \"hidream\", \"cosmos\", \"ltxv\", \"hyvid\", \"wan\", \"lumina2\", \"qwen_image\"}"
+        },
+        {
+          "line": 13,
+          "text": "TXT_ARCH_LIST = {\"t5\", \"t5encoder\", \"llama\", \"qwen2vl\", \"qwen3\"}"
+        }
+      ],
+      "scope": "Static installed source; no module import or runtime registration test."
+    },
+    "paired_nodes": {
+      "path": "G:\\ComfyUI-Easy-Install\\ComfyUI\\custom_nodes\\comfyui_s2gguf\\__init__.py",
+      "sha256": "89ad499ab86615ec2d51979177fe2c199cd185aa03ca8802ab61db3c3fab1135",
+      "matches": [
+        {
+          "line": 15,
+          "text": "class S2GGUFTextEncoderLoader:"
+        },
+        {
+          "line": 48,
+          "text": "class S2GGUFDiffusionLoader:"
+        }
+      ],
+      "scope": "Static installed source; no module import or runtime registration test."
+    },
+    "model_patch": {
+      "path": "G:\\ComfyUI-Easy-Install\\ComfyUI\\comfy_extras\\nodes_model_patch.py",
+      "sha256": "25e2e0ee146084f52ab34a39e3a4ab7ca5120acec7fe3007fcaeeca7ca463e39",
+      "matches": [
+        {
+          "line": 247,
+          "text": "class ModelPatchLoader:"
+        },
+        {
+          "line": 271,
+          "text": "elif 'control_all_x_embedder.2-1.weight' in sd: # alipai z image fun controlnet"
+        }
+      ],
+      "scope": "Static installed source; no module import or runtime registration test."
+    },
+    "mediapipe": {
+      "path": "G:\\ComfyUI-Easy-Install\\ComfyUI\\comfy_extras\\nodes_mediapipe.py",
+      "sha256": "67d0997d23cebe5cf75d32d5c2213449af24b10809deb6ff7f9809290089931d",
+      "matches": [
+        {
+          "line": 200,
+          "text": "class LoadMediaPipeFaceLandmarker(io.ComfyNode):"
+        }
+      ],
+      "scope": "Static installed source; no module import or runtime registration test."
+    },
+    "rife": {
+      "path": "G:\\ComfyUI-Easy-Install\\ComfyUI\\custom_nodes\\whiterabbit\\whiterabbit\\runtime\\rife_loading.py",
+      "sha256": "671dad2828bc49ad8afdda21f13251cc7a6b80779387cf04aee00a9763c62b84",
+      "matches": [
+        {
+          "line": 38,
+          "text": "class RifeModelLoader:"
+        }
+      ],
+      "scope": "Static installed source; no module import or runtime registration test."
+    },
+    "body_segment": {
+      "path": "G:\\ComfyUI-Easy-Install\\ComfyUI\\custom_nodes\\comfyui-rmbg\\py\\AILab_BodySegment.py",
+      "sha256": "75c5e3dceedeec776d85cdca97daeae2923905fd2bbf5bebc9346fede4245f5d",
+      "matches": [
+        {
+          "line": 28,
+          "text": "class BodySegment:"
+        },
+        {
+          "line": 116,
+          "text": "self.model = onnxruntime.InferenceSession("
+        }
+      ],
+      "scope": "Static installed source; no module import or runtime registration test."
+    },
+    "rmbg": {
+      "path": "G:\\ComfyUI-Easy-Install\\ComfyUI\\custom_nodes\\comfyui-rmbg\\py\\AILab_RMBG.py",
+      "sha256": "b1a9faadd9af300f0566454f3c4675b1127d30afc8c6dbfb20a654c28a1237fa",
+      "matches": [
+        {
+          "line": 149,
+          "text": "class RMBGModel(BaseModelLoader):"
+        }
+      ],
+      "scope": "Static installed source; no module import or runtime registration test."
+    },
+    "sam": {
+      "path": "G:\\ComfyUI-Easy-Install\\ComfyUI\\custom_nodes\\comfyui-impact-pack\\modules\\impact\\impact_pack.py",
+      "sha256": "8fa16e4557922a9479a2d910bf29422ea6aac701964e175d2063872ddf82dcc3",
+      "matches": [
+        {
+          "line": 108,
+          "text": "class SAMLoader:"
+        }
+      ],
+      "scope": "Static installed source; no module import or runtime registration test."
+    },
+    "yolo": {
+      "path": "G:\\ComfyUI-Easy-Install\\ComfyUI\\custom_nodes\\comfyui-impact-subpack\\modules\\subcore.py",
+      "sha256": "205ce5b898a2fbaaa1f4c2c7d18803c331c434ea41659a7e29361754fd51cbc2",
+      "matches": [
+        {
+          "line": 316,
+          "text": "def load_yolo(model_path: str):"
+        },
+        {
+          "line": 317,
+          "text": "return YOLO(model_path)"
+        }
+      ],
+      "scope": "Static installed source; no module import or runtime registration test."
+    },
+    "llm": {
+      "path": "G:\\ComfyUI-Easy-Install\\ComfyUI\\custom_nodes\\comfyui-qwenvl-structured-gguf\\nodes\\structured_gguf_vl.py",
+      "sha256": "019ed94aa01f8bb9c6d231da9b8425da19b42925b5f72486f07729385b19a8e2",
+      "matches": [
+        {
+          "line": 14,
+          "text": "class QwenVLStructuredGGUF:"
+        },
+        {
+          "line": 110,
+          "text": "from llama_cpp.llama_chat_format import Qwen3VLChatHandler"
+        },
+        {
+          "line": 111,
+          "text": "chat_handler = Qwen3VLChatHandler(clip_model_path=mmproj_path, verbose=False)"
+        },
+        {
+          "line": 113,
+          "text": "from llama_cpp.llama_chat_format import Qwen25VLChatHandler"
+        },
+        {
+          "line": 114,
+          "text": "chat_handler = Qwen25VLChatHandler(clip_model_path=mmproj_path, verbose=False)"
+        }
+      ],
+      "scope": "Static installed source; no module import or runtime registration test."
+    },
+    "clip_vision": {
+      "path": "G:\\ComfyUI-Easy-Install\\ComfyUI\\comfy\\clip_vision.py",
+      "sha256": "3ece3f1d6406a21337cc55b3a6e453e0cd4ff7d763978eaf32d8fe36f0292849",
+      "matches": [
+        {
+          "line": 32,
+          "text": "class ClipVisionModel():"
+        },
+        {
+          "line": 54,
+          "text": "self.model = model_class(config, self.dtype, offload_device, comfy.ops.manual_cast)"
+        },
+        {
+          "line": 165,
+          "text": "naf = NAF(operations=comfy.ops.manual_cast).eval()"
+        }
+      ],
+      "scope": "Static installed source; no module import or runtime registration test."
+    }
+  },
+  "original_model_stats_unchanged": true,
+  "models": [
+    {
+      "path": "_quarantine/insightface/models/antelopev2/1k3d68.onnx",
+      "category": "_quarantine",
+      "extension": ".onnx",
+      "bytes": 143607619,
+      "scope": "inactive_quarantine",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "inactive_quarantine",
+      "notes": "Quarantined files are retained; active loader status is not established.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "_quarantine/insightface/models/antelopev2/2d106det.onnx",
+      "category": "_quarantine",
+      "extension": ".onnx",
+      "bytes": 5030888,
+      "scope": "inactive_quarantine",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "inactive_quarantine",
+      "notes": "Quarantined files are retained; active loader status is not established.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "_quarantine/insightface/models/antelopev2/genderage.onnx",
+      "category": "_quarantine",
+      "extension": ".onnx",
+      "bytes": 1322532,
+      "scope": "inactive_quarantine",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "inactive_quarantine",
+      "notes": "Quarantined files are retained; active loader status is not established.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "_quarantine/insightface/models/antelopev2/glintr100.onnx",
+      "category": "_quarantine",
+      "extension": ".onnx",
+      "bytes": 260665334,
+      "scope": "inactive_quarantine",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "inactive_quarantine",
+      "notes": "Quarantined files are retained; active loader status is not established.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "_quarantine/insightface/models/antelopev2/scrfd_10g_bnkps.onnx",
+      "category": "_quarantine",
+      "extension": ".onnx",
+      "bytes": 16923827,
+      "scope": "inactive_quarantine",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "inactive_quarantine",
+      "notes": "Quarantined files are retained; active loader status is not established.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "_quarantine/insightface/models/buffalo_l/1k3d68.onnx",
+      "category": "_quarantine",
+      "extension": ".onnx",
+      "bytes": 143607619,
+      "scope": "inactive_quarantine",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "inactive_quarantine",
+      "notes": "Quarantined files are retained; active loader status is not established.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "_quarantine/insightface/models/buffalo_l/2d106det.onnx",
+      "category": "_quarantine",
+      "extension": ".onnx",
+      "bytes": 5030888,
+      "scope": "inactive_quarantine",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "inactive_quarantine",
+      "notes": "Quarantined files are retained; active loader status is not established.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "_quarantine/insightface/models/buffalo_l/det_10g.onnx",
+      "category": "_quarantine",
+      "extension": ".onnx",
+      "bytes": 16923827,
+      "scope": "inactive_quarantine",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "inactive_quarantine",
+      "notes": "Quarantined files are retained; active loader status is not established.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "_quarantine/insightface/models/buffalo_l/genderage.onnx",
+      "category": "_quarantine",
+      "extension": ".onnx",
+      "bytes": 1322532,
+      "scope": "inactive_quarantine",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "inactive_quarantine",
+      "notes": "Quarantined files are retained; active loader status is not established.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "_quarantine/insightface/models/buffalo_l/w600k_r50.onnx",
+      "category": "_quarantine",
+      "extension": ".onnx",
+      "bytes": 174383860,
+      "scope": "inactive_quarantine",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "inactive_quarantine",
+      "notes": "Quarantined files are retained; active loader status is not established.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "_quarantine/segformer_b2_clothes/model.safetensors",
+      "category": "_quarantine",
+      "extension": ".safetensors",
+      "bytes": 109493236,
+      "scope": "inactive_quarantine",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "inactive_quarantine",
+      "notes": "Quarantined files are retained; active loader status is not established.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "_quarantine/segformer_b2_clothes/pytorch_model.bin",
+      "category": "_quarantine",
+      "extension": ".bin",
+      "bytes": 109579005,
+      "scope": "inactive_quarantine",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "inactive_quarantine",
+      "notes": "Quarantined files are retained; active loader status is not established.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "_quarantine/segformer_b2_clothes/training_args.bin",
+      "category": "_quarantine",
+      "extension": ".bin",
+      "bytes": 3323,
+      "scope": "inactive_quarantine",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "inactive_quarantine",
+      "notes": "Quarantined files are retained; active loader status is not established.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "_quarantine/vitmatte/model.safetensors",
+      "category": "_quarantine",
+      "extension": ".safetensors",
+      "bytes": 103294572,
+      "scope": "inactive_quarantine",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "inactive_quarantine",
+      "notes": "Quarantined files are retained; active loader status is not established.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "_quarantine/vitmatte/pytorch_model.bin",
+      "category": "_quarantine",
+      "extension": ".bin",
+      "bytes": 103349013,
+      "scope": "inactive_quarantine",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "inactive_quarantine",
+      "notes": "Quarantined files are retained; active loader status is not established.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "checkpoints/Illustrious/ilustmix_v111.safetensors",
+      "category": "checkpoints",
+      "extension": ".safetensors",
+      "bytes": 7105357284,
+      "scope": "candidate",
+      "converter_detection": "sdxl",
+      "source_loader_evidence": [
+        "native_nodes"
+      ],
+      "quantized_loader_evidence": [
+        "city96_nodes",
+        "paired_nodes"
+      ],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "diffusion_component_route_only",
+      "notes": "Detected SDXL; normal diffusion conversion filters to the UNet. Embedded CLIP/VAE need component extraction and their own routes, not a whole-checkpoint support claim.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "quantized_output_gate": "not_established; source-loader presence alone does not qualify a quantized target",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "checkpoints/Illustrious/RaspberryPie.safetensors",
+      "category": "checkpoints",
+      "extension": ".safetensors",
+      "bytes": 6938040682,
+      "scope": "candidate",
+      "converter_detection": "sdxl",
+      "source_loader_evidence": [
+        "native_nodes"
+      ],
+      "quantized_loader_evidence": [
+        "city96_nodes",
+        "paired_nodes"
+      ],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "diffusion_component_route_only",
+      "notes": "Detected SDXL; normal diffusion conversion filters to the UNet. Embedded CLIP/VAE need component extraction and their own routes, not a whole-checkpoint support claim.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "quantized_output_gate": "not_established; source-loader presence alone does not qualify a quantized target",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "checkpoints/SDXL 1.0/artaix_v30.safetensors",
+      "category": "checkpoints",
+      "extension": ".safetensors",
+      "bytes": 6938040706,
+      "scope": "candidate",
+      "converter_detection": "sdxl",
+      "source_loader_evidence": [
+        "native_nodes"
+      ],
+      "quantized_loader_evidence": [
+        "city96_nodes",
+        "paired_nodes"
+      ],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "diffusion_component_route_only",
+      "notes": "Detected SDXL; normal diffusion conversion filters to the UNet. Embedded CLIP/VAE need component extraction and their own routes, not a whole-checkpoint support claim.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "quantized_output_gate": "not_established; source-loader presence alone does not qualify a quantized target",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "checkpoints/SDXL 1.0/jibMixRealisticXL_v180SkinSupreme.safetensors",
+      "category": "checkpoints",
+      "extension": ".safetensors",
+      "bytes": 6938070306,
+      "scope": "candidate",
+      "converter_detection": "sdxl",
+      "source_loader_evidence": [
+        "native_nodes"
+      ],
+      "quantized_loader_evidence": [
+        "city96_nodes",
+        "paired_nodes"
+      ],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "diffusion_component_route_only",
+      "notes": "Detected SDXL; normal diffusion conversion filters to the UNet. Embedded CLIP/VAE need component extraction and their own routes, not a whole-checkpoint support claim.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "quantized_output_gate": "not_established; source-loader presence alone does not qualify a quantized target",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "checkpoints/SDXL 1.0/latexverse_sdxl.safetensors",
+      "category": "checkpoints",
+      "extension": ".safetensors",
+      "bytes": 6938040576,
+      "scope": "candidate",
+      "converter_detection": "sdxl",
+      "source_loader_evidence": [
+        "native_nodes"
+      ],
+      "quantized_loader_evidence": [
+        "city96_nodes",
+        "paired_nodes"
+      ],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "diffusion_component_route_only",
+      "notes": "Detected SDXL; normal diffusion conversion filters to the UNet. Embedded CLIP/VAE need component extraction and their own routes, not a whole-checkpoint support claim.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "quantized_output_gate": "not_established; source-loader presence alone does not qualify a quantized target",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "checkpoints/SDXL 1.0/realvisxlV50_v50LightningBakedvae.safetensors",
+      "category": "checkpoints",
+      "extension": ".safetensors",
+      "bytes": 6938065512,
+      "scope": "candidate",
+      "converter_detection": "sdxl",
+      "source_loader_evidence": [
+        "native_nodes"
+      ],
+      "quantized_loader_evidence": [
+        "city96_nodes",
+        "paired_nodes"
+      ],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "diffusion_component_route_only",
+      "notes": "Detected SDXL; normal diffusion conversion filters to the UNet. Embedded CLIP/VAE need component extraction and their own routes, not a whole-checkpoint support claim.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "quantized_output_gate": "not_established; source-loader presence alone does not qualify a quantized target",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "checkpoints/SDXL 1.0/sdxlNijiSeven.safetensors",
+      "category": "checkpoints",
+      "extension": ".safetensors",
+      "bytes": 7140771858,
+      "scope": "candidate",
+      "converter_detection": "sdxl",
+      "source_loader_evidence": [
+        "native_nodes"
+      ],
+      "quantized_loader_evidence": [
+        "city96_nodes",
+        "paired_nodes"
+      ],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "diffusion_component_route_only",
+      "notes": "Detected SDXL; normal diffusion conversion filters to the UNet. Embedded CLIP/VAE need component extraction and their own routes, not a whole-checkpoint support claim.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "quantized_output_gate": "not_established; source-loader presence alone does not qualify a quantized target",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "checkpoints/SDXL 1.0/wildcardxXLFusion_fusionOG.safetensors",
+      "category": "checkpoints",
+      "extension": ".safetensors",
+      "bytes": 7105370872,
+      "scope": "candidate",
+      "converter_detection": "sdxl",
+      "source_loader_evidence": [
+        "native_nodes"
+      ],
+      "quantized_loader_evidence": [
+        "city96_nodes",
+        "paired_nodes"
+      ],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "diffusion_component_route_only",
+      "notes": "Detected SDXL; normal diffusion conversion filters to the UNet. Embedded CLIP/VAE need component extraction and their own routes, not a whole-checkpoint support claim.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "quantized_output_gate": "not_established; source-loader presence alone does not qualify a quantized target",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "clip_vision/CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors",
+      "category": "clip_vision",
+      "extension": ".safetensors",
+      "bytes": 2528373448,
+      "scope": "candidate",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [
+        "native_nodes",
+        "clip_vision"
+      ],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "missing_model_role_route",
+      "notes": "CLIP vision encoder, not CLIP text. Native source loader uses manual_cast; no established scaled-INT8/FP8/GGUF output contract for this file.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "quantized_output_gate": "not_established; source-loader presence alone does not qualify a quantized target",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "controlnet/SDXL 1.0/TTPLANET_Controlnet_Tile_realistic_v2_fp16.safetensors",
+      "category": "controlnet",
+      "extension": ".safetensors",
+      "bytes": 2502139104,
+      "scope": "candidate",
+      "converter_detection": "sdxl",
+      "source_loader_evidence": [
+        "native_nodes"
+      ],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "role_contract_review",
+      "notes": "Detected as sdxl but requires ControlNetLoader, not a normal diffusion loader. Shared Safetensors writing may be reusable; no role-specific conversion/quantized-loader qualification.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "quantized_output_gate": "not_established; source-loader presence alone does not qualify a quantized target",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "detection/mediapipe_face_fp32.safetensors",
+      "category": "detection",
+      "extension": ".safetensors",
+      "bytes": 5423900,
+      "scope": "candidate",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [
+        "mediapipe"
+      ],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "missing_model_role_route",
+      "notes": "Native MediaPipe loader exists, but no converter family/precision contract.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "quantized_output_gate": "not_established; source-loader presence alone does not qualify a quantized target",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "diffusion_models/Anima/DaSiWa-ANIMA-ObsidianArchives-v2.safetensors",
+      "category": "diffusion_models",
+      "extension": ".safetensors",
+      "bytes": 4182243200,
+      "scope": "candidate",
+      "converter_detection": "cosmos",
+      "source_loader_evidence": [
+        "native_nodes",
+        "native_families"
+      ],
+      "quantized_loader_evidence": [
+        "city96_nodes",
+        "city96_formats"
+      ],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "quantized_output_gate": "existing route or native quantization framework candidate; exact role/format requires qualification",
+      "converter_status": "shared_architecture_variant_review",
+      "notes": "Detected as cosmos. Verify Anima-specific transformations/protections; do not infer support from the alias alone.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "diffusion_models/Ernie/BigLoveEryn1_bf16.safetensors",
+      "category": "diffusion_models",
+      "extension": ".safetensors",
+      "bytes": 16067034480,
+      "scope": "candidate",
+      "converter_detection": "ernie_image",
+      "source_loader_evidence": [
+        "native_nodes",
+        "native_families"
+      ],
+      "quantized_loader_evidence": [
+        "paired_nodes"
+      ],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "quantized_output_gate": "existing route or native quantization framework candidate; exact role/format requires qualification",
+      "converter_status": "existing_diffusion_route",
+      "notes": "Architecture route exists; file-specific conversion and runtime are not proven by this census.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "diffusion_models/Flux.2 Klein 9B - Base/flux-2-klein-base-9b.safetensors",
+      "category": "diffusion_models",
+      "extension": ".safetensors",
+      "bytes": 18157185168,
+      "scope": "candidate",
+      "converter_detection": "flux",
+      "source_loader_evidence": [
+        "native_nodes",
+        "native_families"
+      ],
+      "quantized_loader_evidence": [
+        "city96_nodes",
+        "city96_formats"
+      ],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "quantized_output_gate": "existing route or native quantization framework candidate; exact role/format requires qualification",
+      "converter_status": "existing_diffusion_route",
+      "notes": "Architecture route exists; file-specific conversion and runtime are not proven by this census.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "diffusion_models/Flux.2 Klein 9B - Base/snofsSexNudesAndOther_v14Base.safetensors",
+      "category": "diffusion_models",
+      "extension": ".safetensors",
+      "bytes": 18157185200,
+      "scope": "candidate",
+      "converter_detection": "flux",
+      "source_loader_evidence": [
+        "native_nodes",
+        "native_families"
+      ],
+      "quantized_loader_evidence": [
+        "city96_nodes",
+        "city96_formats"
+      ],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "quantized_output_gate": "existing route or native quantization framework candidate; exact role/format requires qualification",
+      "converter_status": "existing_diffusion_route",
+      "notes": "Architecture route exists; file-specific conversion and runtime are not proven by this census.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "diffusion_models/Flux.2 Klein 9B - Turbo/snofsSexNudesAndOtherFunStuff_distilledV12Fp8.safetensors",
+      "category": "diffusion_models",
+      "extension": ".safetensors",
+      "bytes": 9078612168,
+      "scope": "candidate",
+      "converter_detection": "flux",
+      "source_loader_evidence": [
+        "native_nodes",
+        "native_families"
+      ],
+      "quantized_loader_evidence": [
+        "city96_nodes",
+        "city96_formats"
+      ],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "quantized_output_gate": "existing route or native quantization framework candidate; exact role/format requires qualification",
+      "converter_status": "existing_diffusion_route",
+      "notes": "Architecture route exists; file-specific conversion and runtime are not proven by this census.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "diffusion_models/Flux.3 Klein/flux3_image_klein_sd_bf16.safetensors",
+      "category": "diffusion_models",
+      "extension": ".safetensors",
+      "bytes": 11097404512,
+      "scope": "candidate",
+      "converter_detection": "flux3",
+      "source_loader_evidence": [
+        "native_nodes",
+        "native_families"
+      ],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "quantized_output_gate": "existing route or native quantization framework candidate; exact role/format requires qualification",
+      "converter_status": "existing_diffusion_route",
+      "notes": "Architecture route exists; file-specific conversion and runtime are not proven by this census. Installed city96 architecture allowlist excludes this architecture; matching project-pinned Molbal loader is a separate deployment/qualification path.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "diffusion_models/Krea 2/bf95Krea2DarkRealism_v4.safetensors",
+      "category": "diffusion_models",
+      "extension": ".safetensors",
+      "bytes": 13141772744,
+      "scope": "candidate",
+      "converter_detection": "krea2",
+      "source_loader_evidence": [
+        "native_nodes",
+        "native_families"
+      ],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "quantized_output_gate": "existing route or native quantization framework candidate; exact role/format requires qualification",
+      "converter_status": "existing_diffusion_route",
+      "notes": "Architecture route exists; file-specific conversion and runtime are not proven by this census. Installed city96 architecture allowlist excludes this architecture; matching project-pinned Molbal loader is a separate deployment/qualification path.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "diffusion_models/Krea 2/DasiwaKrea2TurboRaw_darkdesireV3TurboUC_fp8Mixed.safetensors",
+      "category": "diffusion_models",
+      "extension": ".safetensors",
+      "bytes": 13784925704,
+      "scope": "candidate",
+      "converter_detection": "krea2",
+      "source_loader_evidence": [
+        "native_nodes",
+        "native_families"
+      ],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "quantized_output_gate": "existing route or native quantization framework candidate; exact role/format requires qualification",
+      "converter_status": "existing_diffusion_route",
+      "notes": "Architecture route exists; file-specific conversion and runtime are not proven by this census. Installed city96 architecture allowlist excludes this architecture; matching project-pinned Molbal loader is a separate deployment/qualification path.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "diffusion_models/Krea 2/intorealismKrea2_v10_3079211.safetensors",
+      "category": "diffusion_models",
+      "extension": ".safetensors",
+      "bytes": 12820220436,
+      "scope": "candidate",
+      "converter_detection": "krea2",
+      "source_loader_evidence": [
+        "native_nodes",
+        "native_families"
+      ],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "quantized_output_gate": "existing route or native quantization framework candidate; exact role/format requires qualification",
+      "converter_status": "existing_diffusion_route",
+      "notes": "Architecture route exists; file-specific conversion and runtime are not proven by this census. Installed city96 architecture allowlist excludes this architecture; matching project-pinned Molbal loader is a separate deployment/qualification path.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "diffusion_models/Krea 2/lustifyNSFWCheckpoint_v10Krea2.safetensors",
+      "category": "diffusion_models",
+      "extension": ".safetensors",
+      "bytes": 13148974712,
+      "scope": "candidate",
+      "converter_detection": "krea2",
+      "source_loader_evidence": [
+        "native_nodes",
+        "native_families"
+      ],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "quantized_output_gate": "existing route or native quantization framework candidate; exact role/format requires qualification",
+      "converter_status": "existing_diffusion_route",
+      "notes": "Architecture route exists; file-specific conversion and runtime are not proven by this census. Installed city96 architecture allowlist excludes this architecture; matching project-pinned Molbal loader is a separate deployment/qualification path.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "diffusion_models/Krea 2/solstice_v2_fp8.safetensors",
+      "category": "diffusion_models",
+      "extension": ".safetensors",
+      "bytes": 13141730784,
+      "scope": "candidate",
+      "converter_detection": "krea2",
+      "source_loader_evidence": [
+        "native_nodes",
+        "native_families"
+      ],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "quantized_output_gate": "existing route or native quantization framework candidate; exact role/format requires qualification",
+      "converter_status": "existing_diffusion_route",
+      "notes": "Architecture route exists; file-specific conversion and runtime are not proven by this census. Installed city96 architecture allowlist excludes this architecture; matching project-pinned Molbal loader is a separate deployment/qualification path.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "diffusion_models/MOSS Image/PrimeLustXL_v3_MOSS_NSFWmax_sft_fp16_mine.safetensors",
+      "category": "diffusion_models",
+      "extension": ".safetensors",
+      "bytes": 10164655944,
+      "scope": "candidate",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [
+        "native_nodes",
+        "native_families"
+      ],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "quantized_output_gate": "existing route or native quantization framework candidate; exact role/format requires qualification",
+      "converter_status": "missing_diffusion_detection",
+      "notes": "MOSS-Image keys match the installed native family, but the converter rejects the architecture.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "diffusion_models/Qwen 2.1/NoctQ_V3_turbo_fp16.safetensors",
+      "category": "diffusion_models",
+      "extension": ".safetensors",
+      "bytes": 14230280408,
+      "scope": "candidate",
+      "converter_detection": "qwen_image21",
+      "source_loader_evidence": [
+        "native_nodes",
+        "native_families"
+      ],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "quantized_output_gate": "existing route or native quantization framework candidate; exact role/format requires qualification",
+      "converter_status": "existing_diffusion_route",
+      "notes": "Architecture route exists; file-specific conversion and runtime are not proven by this census. Installed city96 architecture allowlist excludes this architecture; matching project-pinned Molbal loader is a separate deployment/qualification path.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "diffusion_models/Qwen 2.1/NoctQ_V4_bf16.safetensors",
+      "category": "diffusion_models",
+      "extension": ".safetensors",
+      "bytes": 14230280896,
+      "scope": "candidate",
+      "converter_detection": "qwen_image21",
+      "source_loader_evidence": [
+        "native_nodes",
+        "native_families"
+      ],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "quantized_output_gate": "existing route or native quantization framework candidate; exact role/format requires qualification",
+      "converter_status": "existing_diffusion_route",
+      "notes": "Architecture route exists; file-specific conversion and runtime are not proven by this census. Installed city96 architecture allowlist excludes this architecture; matching project-pinned Molbal loader is a separate deployment/qualification path.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "diffusion_models/Wan Video 2.2 I2V-A14B/DaSiWa_Wan22_I2V_14B_SnatchKiss_v11_HIGH_fp8_mixed.safetensors",
+      "category": "diffusion_models",
+      "extension": ".safetensors",
+      "bytes": 19457051552,
+      "scope": "candidate",
+      "converter_detection": "wan",
+      "source_loader_evidence": [
+        "native_nodes",
+        "native_families"
+      ],
+      "quantized_loader_evidence": [
+        "city96_nodes",
+        "city96_formats"
+      ],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "quantized_output_gate": "existing route or native quantization framework candidate; exact role/format requires qualification",
+      "converter_status": "existing_diffusion_route",
+      "notes": "Architecture route exists; file-specific conversion and runtime are not proven by this census.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "diffusion_models/Wan Video 2.2 I2V-A14B/DaSiWa_Wan22_I2V_14B_SnatchKiss_v11_LOW_fp8_mixed.safetensors",
+      "category": "diffusion_models",
+      "extension": ".safetensors",
+      "bytes": 19457051552,
+      "scope": "candidate",
+      "converter_detection": "wan",
+      "source_loader_evidence": [
+        "native_nodes",
+        "native_families"
+      ],
+      "quantized_loader_evidence": [
+        "city96_nodes",
+        "city96_formats"
+      ],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "quantized_output_gate": "existing route or native quantization framework candidate; exact role/format requires qualification",
+      "converter_status": "existing_diffusion_route",
+      "notes": "Architecture route exists; file-specific conversion and runtime are not proven by this census.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "diffusion_models/ZImage - Base/juggernautZ_v10ByRundiffusion.safetensors",
+      "category": "diffusion_models",
+      "extension": ".safetensors",
+      "bytes": 12309866400,
+      "scope": "candidate",
+      "converter_detection": "lumina2",
+      "source_loader_evidence": [
+        "native_nodes",
+        "native_families"
+      ],
+      "quantized_loader_evidence": [
+        "city96_nodes",
+        "city96_formats"
+      ],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "quantized_output_gate": "existing route or native quantization framework candidate; exact role/format requires qualification",
+      "converter_status": "existing_diffusion_route",
+      "notes": "Architecture route exists; file-specific conversion and runtime are not proven by this census.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "diffusion_models/ZImage - Base/nsgirlZImage_002.safetensors",
+      "category": "diffusion_models",
+      "extension": ".safetensors",
+      "bytes": 12309866400,
+      "scope": "candidate",
+      "converter_detection": "lumina2",
+      "source_loader_evidence": [
+        "native_nodes",
+        "native_families"
+      ],
+      "quantized_loader_evidence": [
+        "city96_nodes",
+        "city96_formats"
+      ],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "quantized_output_gate": "existing route or native quantization framework candidate; exact role/format requires qualification",
+      "converter_status": "existing_diffusion_route",
+      "notes": "Architecture route exists; file-specific conversion and runtime are not proven by this census.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "diffusion_models/ZImage - Base/zImageBase.safetensors",
+      "category": "diffusion_models",
+      "extension": ".safetensors",
+      "bytes": 12309866400,
+      "scope": "candidate",
+      "converter_detection": "lumina2",
+      "source_loader_evidence": [
+        "native_nodes",
+        "native_families"
+      ],
+      "quantized_loader_evidence": [
+        "city96_nodes",
+        "city96_formats"
+      ],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "quantized_output_gate": "existing route or native quantization framework candidate; exact role/format requires qualification",
+      "converter_status": "existing_diffusion_route",
+      "notes": "Architecture route exists; file-specific conversion and runtime are not proven by this census.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "diffusion_models/ZImage - Turbo/jibMixZIT_v10.safetensors",
+      "category": "diffusion_models",
+      "extension": ".safetensors",
+      "bytes": 6154976328,
+      "scope": "candidate",
+      "converter_detection": "lumina2",
+      "source_loader_evidence": [
+        "native_nodes",
+        "native_families"
+      ],
+      "quantized_loader_evidence": [
+        "city96_nodes",
+        "city96_formats"
+      ],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "quantized_output_gate": "existing route or native quantization framework candidate; exact role/format requires qualification",
+      "converter_status": "existing_diffusion_route",
+      "notes": "Architecture route exists; file-specific conversion and runtime are not proven by this census.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "diffusion_models/ZImage - Turbo/jibMixZIT_v20.safetensors",
+      "category": "diffusion_models",
+      "extension": ".safetensors",
+      "bytes": 12309889008,
+      "scope": "candidate",
+      "converter_detection": "lumina2",
+      "source_loader_evidence": [
+        "native_nodes",
+        "native_families"
+      ],
+      "quantized_loader_evidence": [
+        "city96_nodes",
+        "city96_formats"
+      ],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "quantized_output_gate": "existing route or native quantization framework candidate; exact role/format requires qualification",
+      "converter_status": "existing_diffusion_route",
+      "notes": "Architecture route exists; file-specific conversion and runtime are not proven by this census.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "diffusion_models/ZImage - Turbo/z_image_turbo_bf16.safetensors",
+      "category": "diffusion_models",
+      "extension": ".safetensors",
+      "bytes": 12309866400,
+      "scope": "candidate",
+      "converter_detection": "lumina2",
+      "source_loader_evidence": [
+        "native_nodes",
+        "native_families"
+      ],
+      "quantized_loader_evidence": [
+        "city96_nodes",
+        "city96_formats"
+      ],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "quantized_output_gate": "existing route or native quantization framework candidate; exact role/format requires qualification",
+      "converter_status": "existing_diffusion_route",
+      "notes": "Architecture route exists; file-specific conversion and runtime are not proven by this census.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "diffusion_models/ZImage - Turbo/zImageturboVISIONARY_zitBf16V02.safetensors",
+      "category": "diffusion_models",
+      "extension": ".safetensors",
+      "bytes": 12309886168,
+      "scope": "candidate",
+      "converter_detection": "lumina2",
+      "source_loader_evidence": [
+        "native_nodes",
+        "native_families"
+      ],
+      "quantized_loader_evidence": [
+        "city96_nodes",
+        "city96_formats"
+      ],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "quantized_output_gate": "existing route or native quantization framework candidate; exact role/format requires qualification",
+      "converter_status": "existing_diffusion_route",
+      "notes": "Architecture route exists; file-specific conversion and runtime are not proven by this census.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "embeddings/SDXL_1.0/ImgFixerPre0.3.safetensors",
+      "category": "embeddings",
+      "extension": ".safetensors",
+      "bytes": 41464,
+      "scope": "candidate",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [
+        "native_nodes"
+      ],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "small_asset_scope_review",
+      "notes": "Textual-inversion asset, not a diffusion checkpoint. No demonstrated useful shrinking/quantized-embedding loader contract.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "quantized_output_gate": "not_established; source-loader presence alone does not qualify a quantized target",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "frame_interpolation/rife_v4.26.safetensors",
+      "category": "frame_interpolation",
+      "extension": ".safetensors",
+      "bytes": 22674688,
+      "scope": "candidate",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [
+        "rife"
+      ],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "missing_model_role_route",
+      "notes": "RIFE loader exists and casts to FP16/FP32. No scaled low-bit loader contract or converter family; interpolation is not classified as an upscaler.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "quantized_output_gate": "not_established; source-loader presence alone does not qualify a quantized target",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "LLM/GGUF/DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF/mmproj-BF16.gguf",
+      "category": "LLM",
+      "extension": ".gguf",
+      "bytes": 921705024,
+      "scope": "candidate",
+      "converter_detection": "clip",
+      "source_loader_evidence": [
+        "llm"
+      ],
+      "quantized_loader_evidence": [
+        "llm"
+      ],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "gguf_application_input_gap",
+      "notes": "Workbench conversion validation excludes .gguf sources; standalone requantizer availability is not an integrated model/projector route. LLM and mmproj must be handled as a compatible pair; exact Qwen3.5 chat-handler/runtime support is unverified.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "quantized_output_gate": "not_established; source-loader presence alone does not qualify a quantized target",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "LLM/GGUF/DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF/Qwen3.5-9B-The-Defiant-Fable-Uncnr-Heretic-NEO-MAX-Q6_K.gguf",
+      "category": "LLM",
+      "extension": ".gguf",
+      "bytes": 8559144224,
+      "scope": "candidate",
+      "converter_detection": "qwen35",
+      "source_loader_evidence": [
+        "llm"
+      ],
+      "quantized_loader_evidence": [
+        "llm"
+      ],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "gguf_application_input_gap",
+      "notes": "Workbench conversion validation excludes .gguf sources; standalone requantizer availability is not an integrated model/projector route. LLM and mmproj must be handled as a compatible pair; exact Qwen3.5 chat-handler/runtime support is unverified.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "quantized_output_gate": "not_established; source-loader presence alone does not qualify a quantized target",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "LLM/GGUF/DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF/Qwen3.5-9B-The-Defiant-Fable-Uncnr-Heretic-NEO-MAX-Q8_0.gguf",
+      "category": "LLM",
+      "extension": ".gguf",
+      "bytes": 10481052960,
+      "scope": "candidate",
+      "converter_detection": "qwen35",
+      "source_loader_evidence": [
+        "llm"
+      ],
+      "quantized_loader_evidence": [
+        "llm"
+      ],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "gguf_application_input_gap",
+      "notes": "Workbench conversion validation excludes .gguf sources; standalone requantizer availability is not an integrated model/projector route. LLM and mmproj must be handled as a compatible pair; exact Qwen3.5 chat-handler/runtime support is unverified.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "quantized_output_gate": "not_established; source-loader presence alone does not qualify a quantized target",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/Flux.2 D/Flux.2 Dev - TurboComfyv2.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 2760814872,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/Flux.2 Klein 4B/F2k_4b - Anatomy-Quality Fixer.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 11571232,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/Flux.2 Klein 4B/F2k_4b - Realistic Latex & Rubber.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 23122088,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/Flux.2 Klein 9B/F2k_9b - Anatomy - Quality Fixer.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 20738144,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/Flux.2 Klein 9B/F2k_9b - Detail Slider.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 4460808,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/Flux.2 Klein 9B/F2k_9b - NSFW.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 165704392,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/Flux.2 Klein 9B/F2k_9b - Pierced Nipples.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 82867920,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/Flux.2 Klein 9B/F2k_9b - POV Anal LoRA.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 165703992,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/Flux.2 Klein 9B/F2k_9b - Realistic Latex & Rubber.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 20738136,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/Flux.2 Klein 9B/F2k_9b - Ultimate Blowjob - K3nk.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 662729496,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/Flux.2 Klein 9B-base/F2k-9b_Base - NiceGirls UltraReal.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 331379544,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/Flux.2 Klein 9B-base/F2k_9b - Unchained XXX.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 331378480,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/Flux.2 Klein 9B-base/lenovo_flux_klein9b.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 168858352,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/Flux.3 Klein-base/r32f3tatoo2048.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 123346428,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/Krea 2/Krea2 - AnyPaint Rank 32.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 228587752,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/Krea 2/Krea2 - Armbinder.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 228588912,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/Krea 2/Krea2 - BDSM Booster.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 114329272,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/Krea 2/Krea2 - BDSM Leather Metal Latex Gear Megapack.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 469314840,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/Krea 2/Krea2 - Big Ballgag.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 228588912,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/Krea 2/Krea2 - Bondage.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 228587256,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/Krea 2/Krea2 - Brutalist - A Cold Form Photography Style.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 228588920,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/Krea 2/Krea2 - Deepthroat.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 858838856,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/Krea 2/Krea2 - Ethereal Gothic.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 228587736,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/Krea 2/Krea2 - Filter Bypass.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 160,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/Krea 2/Krea2 - HiSoul Style.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 234703776,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/Krea 2/Krea2 - Latex Helper.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 469314856,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/Krea 2/Krea2 - Latex Stockings.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 228589024,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/Krea 2/Krea2 - Latex World.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 228588920,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/Krea 2/Krea2 - Luis Royo Style.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 457140288,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/Krea 2/Krea2 - Melancholy.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 228588904,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/Krea 2/Krea2 - Memento Obscura - Dark Gothic Cinematic Photography Style.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 228588920,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/Krea 2/Krea2 - MGWR M87.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 228587720,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/Krea 2/Krea2 - Midjourney Artful NSFW.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 228587744,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/Krea 2/Krea2 - NSFW V4.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 457111960,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/Krea 2/Krea2 - Only Anal.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 858838856,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/Krea 2/Krea2 - Pantyhose fix.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 457111996,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/Krea 2/Krea2 - Pierced Nipples.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 114326440,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/Krea 2/Krea2 - Pierced Penis.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 228588984,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/Krea 2/Krea2 - Posture Collar.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 228588904,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/Krea 2/Krea2 - RDBT.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 114324880,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/Krea 2/Krea2 - REAL, ACTUAL latex!.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 228587720,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/Krea 2/Krea2 - Realism Engine.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 1562410296,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/Krea 2/Krea2 - TextFusion Refusal-Reduction.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 27665664,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/Krea 2/Krea2 - Turbo Extracted Lora.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 469423778,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/Krea 2/Krea2 - Underbust Corset.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 228588920,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/Krea 2/Krea2 - Velvet's Mythic Fantasy Styles.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 228588890,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/MOSS Image/realrubber_MOSS_v1_000000608.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 36333688,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/Qwen 2.1/Qwen 21 - AniVive v01.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 159436512,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/Qwen 2.1/Qwen 21 - Clothing Sheet.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 42038144,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/Qwen 2.1/Qwen 21 - Image Restore.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 159436584,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/Qwen 2.1/Qwen 21 - Latex Leather Megapack.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 84032288,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/Qwen 2.1/Qwen 21 - NSFW v2.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 79744352,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/Qwen 2.1/Qwen 21 - Outfit Swap Consistency.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 159436488,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/Qwen 2.1/Qwen 21 - Unchained V1.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 159436336,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/Qwen 2.1/Qwen 21 - Viggle Turbo v0.3 6step.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 679604800,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/SDXL 1.0/SDXL10 - Alternative Shoes.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 228471764,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/SDXL 1.0/SDXL10 - BDSM Playspace.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 228460404,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/SDXL 1.0/SDXL10 - Bondage Outfit.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 57427260,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/SDXL 1.0/SDXL10 - Bound XL.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 456499072,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/SDXL 1.0/SDXL10 - Choker Fashion.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 227593388,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/SDXL 1.0/SDXL10 - Detail Tweaker XL.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 228452344,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/SDXL 1.0/SDXL10 - DreamART Style.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 57419948,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/SDXL 1.0/SDXL10 - Glow Neon XL.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 340768396,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/SDXL 1.0/SDXL10 - Gothic Detail Enhancer.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 228453788,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/SDXL 1.0/SDXL10 - Heels & Boots - FFusion Artistry.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 228495940,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/SDXL 1.0/SDXL10 - Hogtied.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 456500188,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/SDXL 1.0/SDXL10 - Joschek's Collared and Leashed.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 456633068,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/SDXL 1.0/SDXL10 - Latex Hood With Pigtails.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 228465252,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/SDXL 1.0/SDXL10 - Latex.ID - LoRa Latex Generator.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 127302960,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/SDXL 1.0/SDXL10 - Matte (Vanta)Black - Experiment.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 44024036,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/SDXL 1.0/SDXL10 - Micro Skirt.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 228456612,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/SDXL 1.0/SDXL10 - Midjourney Mimic.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 693461716,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/SDXL 1.0/SDXL10 - Neck Corset.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 228455332,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/SDXL 1.0/SDXL10 - Nipple Clamps.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 228463020,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/SDXL 1.0/SDXL10 - OmniVerse Anime & Art.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 228464756,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/SDXL 1.0/SDXL10 - PERVY Where Passion Fuels Provocative Artistry.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 913238260,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/SDXL 1.0/SDXL10 - Pierced Nipples XL.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 456491620,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/SDXL 1.0/SDXL10 - Straitjacket.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 114431780,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/SDXL 1.0/SDXL10 - Vagina Ring.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 170541508,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/SDXL 1.0/SDXL10 - Wowifier XL.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 456487452,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/SDXL 1.0/SDXL10 - Zavy's Dark Atmospheric Contrast.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 227590972,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/Unknown/F2k_9b - Consistency.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 331379608,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/ZImageBase/ZIB - Etherial Gothic.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 85094816,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/ZImageBase/ZIB - NSFW.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 21345460,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/ZImageBase/ZIB - Realistic Latex & Rubber.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 21319240,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/ZImageBase/ZIB - Scraggly Messy.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 70095464,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/ZImageBase/ZIB - The Creepy, The Unsettling And The Ugly.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 340194424,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/ZImageTurbo/d19latex_screen_l_v9.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 89002720,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/ZImageTurbo/ZIB - RebelReal (Detail Enhancer LoRA).safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 170128216,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/ZImageTurbo/ZIT - Anime Art.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 21318776,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/ZImageTurbo/ZIT - BDSM Bondage.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 174083128,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/ZImageTurbo/ZIT - BRKN BDSM.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 170128288,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/ZImageTurbo/ZIT - Dark Ghibli Fairytales.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 170128216,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/ZImageTurbo/ZIT - Deepthroat - K3nk.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 170128312,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/ZImageTurbo/ZIT - Detail DeamonZ - Slider.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 140160128,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/ZImageTurbo/ZIT - Elden Art.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 85094792,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/ZImageTurbo/ZIT - Ethereal Gothic.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 170128224,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/ZImageTurbo/ZIT - For the Love of Latex.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 42577728,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/ZImageTurbo/ZIT - Harness Panel Gag.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 170127768,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/ZImageTurbo/ZIT - Latex Corset.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 170127768,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/ZImageTurbo/ZIT - Luneva CyberHD.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 680327016,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/ZImageTurbo/ZIT - Melancholy.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 170127768,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/ZImageTurbo/ZIT - Midjourney Luneva Cinematic.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 680326960,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/ZImageTurbo/ZIT - Midjourney.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 170128224,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/ZImageTurbo/ZIT - New Fantasy Core.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 170128352,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/ZImageTurbo/ZIT - Nipple Bar.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 170128272,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/ZImageTurbo/ZIT - Nipple clamps.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 170128224,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/ZImageTurbo/ZIT - Realistic Latex & Rubber.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 42577712,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/ZImageTurbo/ZIT - Retro 2023 Latex Midjourney Style.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 170129424,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/ZImageTurbo/ZIT - Scraggly Messy.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 42577588,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/ZImageTurbo/ZIT - Velvet's Mythic  - Gothic Lines.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 170129464,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/ZImageTurbo/ZIT - Velvet's Mythic - Anime Lines.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 170127768,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/ZImageTurbo/ZIT - Velvet's Mythic - Realistic Fantasy.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 170127768,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "loras/ZImageTurbo/ZIT - Z - Detail - Slider.safetensors",
+      "category": "loras",
+      "extension": ".safetensors",
+      "bytes": 21319232,
+      "scope": "deferred_lora",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_lora",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "model_patches/Z-Image-Turbo-Fun-Controlnet-Union-2.1.safetensors",
+      "category": "model_patches",
+      "extension": ".safetensors",
+      "bytes": 6712485600,
+      "scope": "candidate",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [
+        "model_patch"
+      ],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "missing_model_role_route",
+      "notes": "Z-Image Fun ControlNet patch has a native source loader. Its branch uses manual_cast; existing native quantized patch support must be verified before offering formats.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "quantized_output_gate": "not_established; source-loader presence alone does not qualify a quantized target",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "pulid/pulid_flux_v0.9.1.safetensors",
+      "category": "pulid",
+      "extension": ".safetensors",
+      "bytes": 1142099520,
+      "scope": "candidate",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "source_loader_unconfirmed",
+      "notes": "No active PuLID file-loader found in the bounded installed-source search. A RES4LYF PuLID patch hook alone is not a loader. Gate implementation until matching loader evidence is found.",
+      "source_loader_status": "unconfirmed",
+      "quantized_output_gate": "not_established; source-loader presence alone does not qualify a quantized target",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "RMBG/body_segment/deeplabv3p-resnet50-human.onnx",
+      "category": "RMBG",
+      "extension": ".onnx",
+      "bytes": 47210581,
+      "scope": "candidate",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [
+        "body_segment"
+      ],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "missing_model_role_route",
+      "notes": "Local segmentation source loader exists; no corresponding converter/quantized-output path. Safetensors and ONNX are distinct implementations.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "quantized_output_gate": "not_established; source-loader presence alone does not qualify a quantized target",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "RMBG/RMBG-2.0/model.safetensors",
+      "category": "RMBG",
+      "extension": ".safetensors",
+      "bytes": 884878856,
+      "scope": "candidate",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [
+        "rmbg"
+      ],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "missing_model_role_route",
+      "notes": "Local segmentation source loader exists; no corresponding converter/quantized-output path. Safetensors and ONNX are distinct implementations.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "quantized_output_gate": "not_established; source-loader presence alone does not qualify a quantized target",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "sam3/sam3.safetensors",
+      "category": "sam3",
+      "extension": ".safetensors",
+      "bytes": 3449860632,
+      "scope": "candidate",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [
+        "native_families",
+        "native_nodes"
+      ],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "missing_model_role_route",
+      "notes": "Installed native SAM3 family exists; converter detection rejects this checkpoint. Source-loader support is not quantized-output qualification.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "quantized_output_gate": "not_established; source-loader presence alone does not qualify a quantized target",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "sams/sam_vit_b_01ec64.pth",
+      "category": "sams",
+      "extension": ".pth",
+      "bytes": 375042383,
+      "scope": "candidate",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [
+        "sam"
+      ],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "missing_model_role_route",
+      "notes": "SAMLoader exists for SAM ViT-B; no converter family or established quantized-format contract. Pickle was not deserialized.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "quantized_output_gate": "not_established; source-loader presence alone does not qualify a quantized target",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "SEEDVR2/ema_vae_fp16.safetensors",
+      "category": "SEEDVR2",
+      "extension": ".safetensors",
+      "bytes": 501324814,
+      "scope": "deferred_upscaler",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_upscaler",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "SEEDVR2/seedvr2_ema_3b_fp8_e4m3fn.safetensors",
+      "category": "SEEDVR2",
+      "extension": ".safetensors",
+      "bytes": 3391544696,
+      "scope": "deferred_upscaler",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_upscaler",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "SEEDVR2/seedvr2_ema_7b-Q4_K_M.gguf",
+      "category": "SEEDVR2",
+      "extension": ".gguf",
+      "bytes": 4758306592,
+      "scope": "deferred_upscaler",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_upscaler",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "SEEDVR2/seedvr2_ema_7b_fp8_e4m3fn_mixed_block35_fp16.safetensors",
+      "category": "SEEDVR2",
+      "extension": ".safetensors",
+      "bytes": 8466296338,
+      "scope": "deferred_upscaler",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_upscaler",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "text_encoders/Ernie/ponpoke-ernie-prompt-enhancer-abliterated-comfy.safetensors",
+      "category": "text_encoders",
+      "extension": ".safetensors",
+      "bytes": 6863604005,
+      "scope": "candidate",
+      "converter_detection": "ernie-image-pe",
+      "source_loader_evidence": [
+        "native_nodes",
+        "native_text"
+      ],
+      "quantized_loader_evidence": [
+        "native_nodes",
+        "city96_nodes"
+      ],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "quantized_output_gate": "Per-format qualification required; presence of a loader is not proof of all precisions.",
+      "converter_status": "existing_text_route",
+      "notes": "Family route exists; formats, embedded tokenizer requirements and exact checkpoint loader proof remain separate.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "text_encoders/Ernie/ponpoke-ernie-prompt-enhancer-abliterated.safetensors",
+      "category": "text_encoders",
+      "extension": ".safetensors",
+      "bytes": 6858042120,
+      "scope": "candidate",
+      "converter_detection": "ernie-image-pe",
+      "source_loader_evidence": [
+        "native_nodes",
+        "native_text"
+      ],
+      "quantized_loader_evidence": [
+        "native_nodes",
+        "city96_nodes"
+      ],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "quantized_output_gate": "Per-format qualification required; presence of a loader is not proof of all precisions.",
+      "converter_status": "existing_text_route",
+      "notes": "Family route exists; formats, embedded tokenizer requirements and exact checkpoint loader proof remain separate.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "text_encoders/Ernie/ponpoke-ministral-3-3b-aliterated-comfy.safetensors",
+      "category": "text_encoders",
+      "extension": ".safetensors",
+      "bytes": 6863603973,
+      "scope": "candidate",
+      "converter_detection": "ernie-image-pe",
+      "source_loader_evidence": [
+        "native_nodes",
+        "native_text"
+      ],
+      "quantized_loader_evidence": [
+        "native_nodes",
+        "city96_nodes"
+      ],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "quantized_output_gate": "Per-format qualification required; presence of a loader is not proof of all precisions.",
+      "converter_status": "existing_text_route",
+      "notes": "Family route exists; formats, embedded tokenizer requirements and exact checkpoint loader proof remain separate.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "text_encoders/Ernie/ponpoke-ministral-3-3b-aliterated.safetensors",
+      "category": "text_encoders",
+      "extension": ".safetensors",
+      "bytes": 6858042088,
+      "scope": "candidate",
+      "converter_detection": "ernie-image-pe",
+      "source_loader_evidence": [
+        "native_nodes",
+        "native_text"
+      ],
+      "quantized_loader_evidence": [
+        "native_nodes",
+        "city96_nodes"
+      ],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "quantized_output_gate": "Per-format qualification required; presence of a loader is not proof of all precisions.",
+      "converter_status": "existing_text_route",
+      "notes": "Family route exists; formats, embedded tokenizer requirements and exact checkpoint loader proof remain separate.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "text_encoders/Flux.2 klein 9b/qwen3-8b-heretic_fp8_e4m3fn.safetensors",
+      "category": "text_encoders",
+      "extension": ".safetensors",
+      "bytes": 9435845548,
+      "scope": "candidate",
+      "converter_detection": "qwen3-8b",
+      "source_loader_evidence": [
+        "native_nodes",
+        "native_text"
+      ],
+      "quantized_loader_evidence": [
+        "native_nodes",
+        "city96_nodes"
+      ],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "quantized_output_gate": "Per-format qualification required; presence of a loader is not proof of all precisions.",
+      "converter_status": "existing_text_route",
+      "notes": "Family route exists; formats, embedded tokenizer requirements and exact checkpoint loader proof remain separate.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "text_encoders/Flux.2 klein 9b/Qwen3-8b-vanilla.safetensors",
+      "category": "text_encoders",
+      "extension": ".safetensors",
+      "bytes": 16381517176,
+      "scope": "candidate",
+      "converter_detection": "qwen3-8b",
+      "source_loader_evidence": [
+        "native_nodes",
+        "native_text"
+      ],
+      "quantized_loader_evidence": [
+        "native_nodes",
+        "city96_nodes"
+      ],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "quantized_output_gate": "Per-format qualification required; presence of a loader is not proof of all precisions.",
+      "converter_status": "existing_text_route",
+      "notes": "Family route exists; formats, embedded tokenizer requirements and exact checkpoint loader proof remain separate.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "text_encoders/Krea 2 - Flux.3 Klein/Huihui-Qwen3-4b-VL.safetensors",
+      "category": "text_encoders",
+      "extension": ".safetensors",
+      "bytes": 8875719384,
+      "scope": "candidate",
+      "converter_detection": "qwen3-vl",
+      "source_loader_evidence": [
+        "native_nodes",
+        "native_text"
+      ],
+      "quantized_loader_evidence": [
+        "paired_nodes"
+      ],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "quantized_output_gate": "Per-format qualification required; presence of a loader is not proof of all precisions.",
+      "converter_status": "existing_text_route",
+      "notes": "Family route exists; formats, embedded tokenizer requirements and exact checkpoint loader proof remain separate.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "text_encoders/Krea 2 - Flux.3 Klein/qwen3vl-4b-abliterated.safetensors",
+      "category": "text_encoders",
+      "extension": ".safetensors",
+      "bytes": 8875713408,
+      "scope": "candidate",
+      "converter_detection": "qwen3-vl",
+      "source_loader_evidence": [
+        "native_nodes",
+        "native_text"
+      ],
+      "quantized_loader_evidence": [
+        "paired_nodes"
+      ],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "quantized_output_gate": "Per-format qualification required; presence of a loader is not proof of all precisions.",
+      "converter_status": "existing_text_route",
+      "notes": "Family route exists; formats, embedded tokenizer requirements and exact checkpoint loader proof remain separate.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "text_encoders/Moss Image/qwen3.5-9b_abliterated_0x100refusal_vision_int8_convrot.safetensors",
+      "category": "text_encoders",
+      "extension": ".safetensors",
+      "bytes": 9834716004,
+      "scope": "candidate",
+      "converter_detection": "qwen3-vl",
+      "source_loader_evidence": [
+        "native_nodes",
+        "native_text"
+      ],
+      "quantized_loader_evidence": [
+        "paired_nodes"
+      ],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "quantized_output_gate": "Per-format qualification required; presence of a loader is not proof of all precisions.",
+      "converter_status": "text_family_classification_gap",
+      "notes": "Hybrid Qwen3.5-9B (248320x4096 embedding) is classified as qwen3-vl. Native core distinguishes QWEN35_9B/MOSS_IMAGE. No dedicated validated family contract.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "text_encoders/Qwen 2.1/qwen3vl_8b_int8_convrot_uncensored.safetensors",
+      "category": "text_encoders",
+      "extension": ".safetensors",
+      "bytes": 9350798360,
+      "scope": "candidate",
+      "converter_detection": "qwen3-vl",
+      "source_loader_evidence": [
+        "native_nodes",
+        "native_text"
+      ],
+      "quantized_loader_evidence": [
+        "paired_nodes"
+      ],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "quantized_output_gate": "Per-format qualification required; presence of a loader is not proof of all precisions.",
+      "converter_status": "existing_text_route",
+      "notes": "Family route exists; formats, embedded tokenizer requirements and exact checkpoint loader proof remain separate.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "text_encoders/Wan 2.2/umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+      "category": "text_encoders",
+      "extension": ".safetensors",
+      "bytes": 6735906897,
+      "scope": "candidate",
+      "converter_detection": "umt5-xxl",
+      "source_loader_evidence": [
+        "native_nodes",
+        "native_text"
+      ],
+      "quantized_loader_evidence": [
+        "native_nodes",
+        "city96_nodes"
+      ],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "quantized_output_gate": "Per-format qualification required; presence of a loader is not proof of all precisions.",
+      "converter_status": "existing_text_route",
+      "notes": "Family route exists; formats, embedded tokenizer requirements and exact checkpoint loader proof remain separate.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "text_encoders/Z-Image/BennyDaBall-Qwen3-4b-Engineer-V6.safetensors",
+      "category": "text_encoders",
+      "extension": ".safetensors",
+      "bytes": 8044981648,
+      "scope": "candidate",
+      "converter_detection": "qwen3-4b",
+      "source_loader_evidence": [
+        "native_nodes",
+        "native_text"
+      ],
+      "quantized_loader_evidence": [
+        "native_nodes",
+        "city96_nodes"
+      ],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "quantized_output_gate": "Per-format qualification required; presence of a loader is not proof of all precisions.",
+      "converter_status": "existing_text_route",
+      "notes": "Family route exists; formats, embedded tokenizer requirements and exact checkpoint loader proof remain separate.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "text_encoders/Z-Image/Huihui-Qwen3-4B-abliterated-v2.safetensors",
+      "category": "text_encoders",
+      "extension": ".safetensors",
+      "bytes": 8044982048,
+      "scope": "candidate",
+      "converter_detection": "qwen3-4b",
+      "source_loader_evidence": [
+        "native_nodes",
+        "native_text"
+      ],
+      "quantized_loader_evidence": [
+        "native_nodes",
+        "city96_nodes"
+      ],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "quantized_output_gate": "Per-format qualification required; presence of a loader is not proof of all precisions.",
+      "converter_status": "existing_text_route",
+      "notes": "Family route exists; formats, embedded tokenizer requirements and exact checkpoint loader proof remain separate.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "text_encoders/Z-Image/Josiefied-Qwen3-4B-abliterated-v1.safetensors",
+      "category": "text_encoders",
+      "extension": ".safetensors",
+      "bytes": 8044982048,
+      "scope": "candidate",
+      "converter_detection": "qwen3-4b",
+      "source_loader_evidence": [
+        "native_nodes",
+        "native_text"
+      ],
+      "quantized_loader_evidence": [
+        "native_nodes",
+        "city96_nodes"
+      ],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "quantized_output_gate": "Per-format qualification required; presence of a loader is not proof of all precisions.",
+      "converter_status": "existing_text_route",
+      "notes": "Family route exists; formats, embedded tokenizer requirements and exact checkpoint loader proof remain separate.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "text_encoders/Z-Image/Lockout-Qwen3-4b-heretic-v2.safetensors",
+      "category": "text_encoders",
+      "extension": ".safetensors",
+      "bytes": 8044982048,
+      "scope": "candidate",
+      "converter_detection": "qwen3-4b",
+      "source_loader_evidence": [
+        "native_nodes",
+        "native_text"
+      ],
+      "quantized_loader_evidence": [
+        "native_nodes",
+        "city96_nodes"
+      ],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "quantized_output_gate": "Per-format qualification required; presence of a loader is not proof of all precisions.",
+      "converter_status": "existing_text_route",
+      "notes": "Family route exists; formats, embedded tokenizer requirements and exact checkpoint loader proof remain separate.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "text_encoders/Z-Image/Vanilla-Qwen3-4b.safetensors",
+      "category": "text_encoders",
+      "extension": ".safetensors",
+      "bytes": 8044982048,
+      "scope": "candidate",
+      "converter_detection": "qwen3-4b",
+      "source_loader_evidence": [
+        "native_nodes",
+        "native_text"
+      ],
+      "quantized_loader_evidence": [
+        "native_nodes",
+        "city96_nodes"
+      ],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "quantized_output_gate": "Per-format qualification required; presence of a loader is not proof of all precisions.",
+      "converter_status": "existing_text_route",
+      "notes": "Family route exists; formats, embedded tokenizer requirements and exact checkpoint loader proof remain separate.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "ultralytics/bbox/Anzhcs Breast size det cls v8 640 y11m.pt",
+      "category": "ultralytics",
+      "extension": ".pt",
+      "bytes": 40579464,
+      "scope": "candidate",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [
+        "yolo"
+      ],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "missing_model_role_route",
+      "notes": "YOLO loader exists, but .pt model object conversion is not the diffusion converter. Quantized ONNX/TensorRT targets require matching loader support; pickle was not deserialized.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "quantized_output_gate": "not_established; source-loader presence alone does not qualify a quantized target",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "ultralytics/bbox/Eyeful_v2-Paired.pt",
+      "category": "ultralytics",
+      "extension": ".pt",
+      "bytes": 22559956,
+      "scope": "candidate",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [
+        "yolo"
+      ],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "missing_model_role_route",
+      "notes": "YOLO loader exists, but .pt model object conversion is not the diffusion converter. Quantized ONNX/TensorRT targets require matching loader support; pickle was not deserialized.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "quantized_output_gate": "not_established; source-loader presence alone does not qualify a quantized target",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "ultralytics/bbox/face_yolov8m.pt",
+      "category": "ultralytics",
+      "extension": ".pt",
+      "bytes": 52026019,
+      "scope": "candidate",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [
+        "yolo"
+      ],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "missing_model_role_route",
+      "notes": "YOLO loader exists, but .pt model object conversion is not the diffusion converter. Quantized ONNX/TensorRT targets require matching loader support; pickle was not deserialized.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "quantized_output_gate": "not_established; source-loader presence alone does not qualify a quantized target",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "ultralytics/bbox/hand_yolov8s.pt",
+      "category": "ultralytics",
+      "extension": ".pt",
+      "bytes": 22507643,
+      "scope": "candidate",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [
+        "yolo"
+      ],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "missing_model_role_route",
+      "notes": "YOLO loader exists, but .pt model object conversion is not the diffusion converter. Quantized ONNX/TensorRT targets require matching loader support; pickle was not deserialized.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "quantized_output_gate": "not_established; source-loader presence alone does not qualify a quantized target",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "ultralytics/segm/person_yolov8m-seg.pt",
+      "category": "ultralytics",
+      "extension": ".pt",
+      "bytes": 54827683,
+      "scope": "candidate",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [
+        "yolo"
+      ],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "missing_model_role_route",
+      "notes": "YOLO loader exists, but .pt model object conversion is not the diffusion converter. Quantized ONNX/TensorRT targets require matching loader support; pickle was not deserialized.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "quantized_output_gate": "not_established; source-loader presence alone does not qualify a quantized target",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "unet/Wan Video 2.2 I2V-A14B/DasiwaWAN22I2V14BBoundbiteV10_q4High.gguf",
+      "category": "unet",
+      "extension": ".gguf",
+      "bytes": 9651728896,
+      "scope": "candidate",
+      "converter_detection": "wan",
+      "source_loader_evidence": [
+        "city96_nodes",
+        "city96_formats"
+      ],
+      "quantized_loader_evidence": [
+        "city96_nodes",
+        "city96_formats"
+      ],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "gguf_application_input_gap",
+      "notes": "Workbench conversion validation excludes .gguf sources; standalone requantizer availability is not an integrated model/projector route.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "quantized_output_gate": "not_established; source-loader presence alone does not qualify a quantized target",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "unet/Wan Video 2.2 I2V-A14B/DasiwaWAN22I2V14BBoundbiteV10_q4Low.gguf",
+      "category": "unet",
+      "extension": ".gguf",
+      "bytes": 9651728896,
+      "scope": "candidate",
+      "converter_detection": "wan",
+      "source_loader_evidence": [
+        "city96_nodes",
+        "city96_formats"
+      ],
+      "quantized_loader_evidence": [
+        "city96_nodes",
+        "city96_formats"
+      ],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "gguf_application_input_gap",
+      "notes": "Workbench conversion validation excludes .gguf sources; standalone requantizer availability is not an integrated model/projector route.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "quantized_output_gate": "not_established; source-loader presence alone does not qualify a quantized target",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "unet/ZImageTurbo/eventHorizon_zitV10-Q5_K_M.gguf",
+      "category": "unet",
+      "extension": ".gguf",
+      "bytes": 5520651200,
+      "scope": "candidate",
+      "converter_detection": "lumina2",
+      "source_loader_evidence": [
+        "city96_nodes",
+        "city96_formats"
+      ],
+      "quantized_loader_evidence": [
+        "city96_nodes",
+        "city96_formats"
+      ],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "gguf_application_input_gap",
+      "notes": "Workbench conversion validation excludes .gguf sources; standalone requantizer availability is not an integrated model/projector route.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "quantized_output_gate": "not_established; source-loader presence alone does not qualify a quantized target",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "upscale_models/1x Skin Contrast - High - Super Ultra Compact.pth",
+      "category": "upscale_models",
+      "extension": ".pth",
+      "bytes": 181474,
+      "scope": "deferred_upscaler",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_upscaler",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "upscale_models/2xPublic_realplksr_dysample_layernorm_real_nn.safetensors",
+      "category": "upscale_models",
+      "extension": ".safetensors",
+      "bytes": 29511708,
+      "scope": "deferred_upscaler",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_upscaler",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "upscale_models/4x BHI DAT2 Real.safetensors",
+      "category": "upscale_models",
+      "extension": ".safetensors",
+      "bytes": 139792588,
+      "scope": "deferred_upscaler",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_upscaler",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "upscale_models/4x Clear Reality V1.safetensors",
+      "category": "upscale_models",
+      "extension": ".safetensors",
+      "bytes": 4492232,
+      "scope": "deferred_upscaler",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_upscaler",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "upscale_models/4x Foolhardy Remacri.safetensors",
+      "category": "upscale_models",
+      "extension": ".safetensors",
+      "bytes": 66864028,
+      "scope": "deferred_upscaler",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_upscaler",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "upscale_models/4x Nomos 8k ATD JPG.safetensors",
+      "category": "upscale_models",
+      "extension": ".safetensors",
+      "bytes": 81689540,
+      "scope": "deferred_upscaler",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_upscaler",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "upscale_models/4x Nomos2 HQ DAT2.pth",
+      "category": "upscale_models",
+      "extension": ".pth",
+      "bytes": 140196334,
+      "scope": "deferred_upscaler",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_upscaler",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "upscale_models/4x Nomos2 RealPLKSR dysample.pth",
+      "category": "upscale_models",
+      "extension": ".pth",
+      "bytes": 29715988,
+      "scope": "deferred_upscaler",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_upscaler",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "upscale_models/4x Pure Photo - RealPLSKR.pth",
+      "category": "upscale_models",
+      "extension": ".pth",
+      "bytes": 29663426,
+      "scope": "deferred_upscaler",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_upscaler",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "upscale_models/4x Ultra Sharp V2.safetensors",
+      "category": "upscale_models",
+      "extension": ".safetensors",
+      "bytes": 139792588,
+      "scope": "deferred_upscaler",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "deferred_upscaler",
+      "notes": "Deferred by user scope.",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "vae/Ernie - Flux.2/flux2-vae.safetensors",
+      "category": "vae",
+      "extension": ".safetensors",
+      "bytes": 336213556,
+      "scope": "candidate",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [
+        "native_nodes"
+      ],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "missing_model_role_route",
+      "notes": "Native VAELoader exists; no standalone VAE role/detection in the converter for this file. F32 files may have a float-downcast route; packed formats need explicit loader proof.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "quantized_output_gate": "not_established; source-loader presence alone does not qualify a quantized target",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "vae/Flux.1 - HiDream - Z-Image/ae.safetensors",
+      "category": "vae",
+      "extension": ".safetensors",
+      "bytes": 335304388,
+      "scope": "candidate",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [
+        "native_nodes"
+      ],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "missing_model_role_route",
+      "notes": "Native VAELoader exists; no standalone VAE role/detection in the converter for this file. F32 files may have a float-downcast route; packed formats need explicit loader proof.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "quantized_output_gate": "not_established; source-loader presence alone does not qualify a quantized target",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "vae/Flux.1 - HiDream - Z-Image/UltraFlux-v1.safetensors",
+      "category": "vae",
+      "extension": ".safetensors",
+      "bytes": 335306212,
+      "scope": "candidate",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [
+        "native_nodes"
+      ],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "missing_model_role_route",
+      "notes": "Native VAELoader exists; no standalone VAE role/detection in the converter for this file. F32 files may have a float-downcast route; packed formats need explicit loader proof.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "quantized_output_gate": "not_established; source-loader presence alone does not qualify a quantized target",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "vae/Krea 2/Krea2-HD-vae.safetensors",
+      "category": "vae",
+      "extension": ".safetensors",
+      "bytes": 507591324,
+      "scope": "candidate",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [
+        "native_nodes"
+      ],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "missing_model_role_route",
+      "notes": "Native VAELoader exists; no standalone VAE role/detection in the converter for this file. F32 files may have a float-downcast route; packed formats need explicit loader proof.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "quantized_output_gate": "not_established; source-loader presence alone does not qualify a quantized target",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "vae/Krea 2/krea2RealVae_v10.safetensors",
+      "category": "vae",
+      "extension": ".safetensors",
+      "bytes": 507591212,
+      "scope": "candidate",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [
+        "native_nodes"
+      ],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "missing_model_role_route",
+      "notes": "Native VAELoader exists; no standalone VAE role/detection in the converter for this file. F32 files may have a float-downcast route; packed formats need explicit loader proof.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "quantized_output_gate": "not_established; source-loader presence alone does not qualify a quantized target",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "vae/Krea 2 - Qwen Image Edit 2509/qwen_image_vae.safetensors",
+      "category": "vae",
+      "extension": ".safetensors",
+      "bytes": 253806246,
+      "scope": "candidate",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [
+        "native_nodes"
+      ],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "missing_model_role_route",
+      "notes": "Native VAELoader exists; no standalone VAE role/detection in the converter for this file. F32 files may have a float-downcast route; packed formats need explicit loader proof.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "quantized_output_gate": "not_established; source-loader presence alone does not qualify a quantized target",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "vae/Krea 2 - WAN 2.2/wan_2.1_vae.safetensors",
+      "category": "vae",
+      "extension": ".safetensors",
+      "bytes": 253815318,
+      "scope": "candidate",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [
+        "native_nodes"
+      ],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "missing_model_role_route",
+      "notes": "Native VAELoader exists; no standalone VAE role/detection in the converter for this file. F32 files may have a float-downcast route; packed formats need explicit loader proof.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "quantized_output_gate": "not_established; source-loader presence alone does not qualify a quantized target",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "vae/Qwen 2.1/texture_fix_vae_for_qwen_image_2.1_bf16.safetensors",
+      "category": "vae",
+      "extension": ".safetensors",
+      "bytes": 675509688,
+      "scope": "candidate",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [
+        "native_nodes"
+      ],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "missing_model_role_route",
+      "notes": "Native VAELoader exists; no standalone VAE role/detection in the converter for this file. F32 files may have a float-downcast route; packed formats need explicit loader proof.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "quantized_output_gate": "not_established; source-loader presence alone does not qualify a quantized target",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "vae_approx/taef1_decoder.pth",
+      "category": "vae_approx",
+      "extension": ".pth",
+      "bytes": 4943336,
+      "scope": "candidate",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [
+        "native_nodes"
+      ],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "missing_model_role_route",
+      "notes": "Preview decoder asset. Native VAE support does not establish a safe quantized preview-loader path; no checkpoint deserialization was performed.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "quantized_output_gate": "not_established; source-loader presence alone does not qualify a quantized target",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "vae_approx/taef2_decoder.pth",
+      "category": "vae_approx",
+      "extension": ".pth",
+      "bytes": 2704756,
+      "scope": "candidate",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [
+        "native_nodes"
+      ],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "missing_model_role_route",
+      "notes": "Preview decoder asset. Native VAE support does not establish a safe quantized preview-loader path; no checkpoint deserialization was performed.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "quantized_output_gate": "not_established; source-loader presence alone does not qualify a quantized target",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "vae_approx/taeqi2_1_decoder.pth",
+      "category": "vae_approx",
+      "extension": ".pth",
+      "bytes": 15314938,
+      "scope": "candidate",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [
+        "native_nodes"
+      ],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "missing_model_role_route",
+      "notes": "Preview decoder asset. Native VAE support does not establish a safe quantized preview-loader path; no checkpoint deserialization was performed.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "quantized_output_gate": "not_established; source-loader presence alone does not qualify a quantized target",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "vae_approx/taesd_decoder.pth",
+      "category": "vae_approx",
+      "extension": ".pth",
+      "bytes": 4913399,
+      "scope": "candidate",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [
+        "native_nodes"
+      ],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "missing_model_role_route",
+      "notes": "Preview decoder asset. Native VAE support does not establish a safe quantized preview-loader path; no checkpoint deserialization was performed.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "quantized_output_gate": "not_established; source-loader presence alone does not qualify a quantized target",
+      "inference_proven_by_this_audit": false
+    },
+    {
+      "path": "vae_approx/taesdxl_decoder.pth",
+      "category": "vae_approx",
+      "extension": ".pth",
+      "bytes": 4913541,
+      "scope": "candidate",
+      "converter_detection": "not_detected",
+      "source_loader_evidence": [
+        "native_nodes"
+      ],
+      "quantized_loader_evidence": [],
+      "hardware_status": "not_runtime_qualified; no exclusion based on weight file size",
+      "converter_status": "missing_model_role_route",
+      "notes": "Preview decoder asset. Native VAE support does not establish a safe quantized preview-loader path; no checkpoint deserialization was performed.",
+      "source_loader_status": "installed_code_present_not_runtime_proven",
+      "quantized_output_gate": "not_established; source-loader presence alone does not qualify a quantized target",
+      "inference_proven_by_this_audit": false
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "scope": "Historical CRLF-to-LF serialization snapshot after the 1138-test checkpoint and before the final native-companion extension; Python ASTs were identical. Final source identity belongs to output-size-guard-validation-2026-12-08.json.",
+  "files": [
+    {
+      "path": "conversion_io.py",
+      "before_sha256": "09a53c14d0c16eb7b7617f27d56473ba3bad7c51825378667b48152766994bfd",
+      "after_sha256": "7adb82c01d6c223b23b6a49153ef02170ff84fd69f58d404fffb1c355580aa7c",
+      "ast_identical": true
+    },
+    {
+      "path": "convert_safetensors.py",
+      "before_sha256": "3d164f833a6428292cbfb00ca45769b8df2167140bc72b42a93880f920ef3e1f",
+      "after_sha256": "9dc280a63e5a71d8b0de7634d319ed8fe9f8d4c9278ccac853b50199500f0ddd",
+      "ast_identical": true
+    },
+    {
+      "path": "quantize.py",
+      "before_sha256": "445abbc47d15ca6fe626a5991e805f00cb44061f3e238d5ad516148885033460",
+      "after_sha256": "dfbce557801a3a66ae13144f92870175d4adc5f10f1bf69b1fd35eb8eb691b49",
+      "ast_identical": true
+    },
+    {
+      "path": "krea_backend.py",
+      "before_sha256": "0fd3287ff43eeeaf3ba053c556a6e66518bf1c3a22d738490137084c30d861bc",
+      "after_sha256": "c501602fa81c85fa32b94a3bb558aa7fc1b92147423f9fb3ac28ecb455baa89e",
+      "ast_identical": true
+    },
+    {
+      "path": "fix_5d_tensors.py",
+      "before_sha256": "24a8811fb8541f9c8a1825925741d4803b53c43ad9a610ffc7f71d30786061db",
+      "after_sha256": "c868ee03fd847085d8e1f2502fb56b4e3458104f37a2c7fdf4e92fc8804cb1a1",
+      "ast_identical": true
+    },
+    {
+      "path": "fix_pad_tokens.py",
+      "before_sha256": "958d9e97278b60620f4f5826fd56d7a8eb5a313268864e587caf31429db45c34",
+      "after_sha256": "c3bb2e72459c568e105d09f17dd551d47595bb3afc626d4cf2c405df92510417",
+      "ast_identical": true
+    },
+    {
+      "path": "safetensors_quant.py",
+      "before_sha256": "22e3614f1dde34c55c317f2509ec675b5e3d8768939d19aa038e8af76a7aa1ff",
+      "after_sha256": "22e3614f1dde34c55c317f2509ec675b5e3d8768939d19aa038e8af76a7aa1ff",
+      "ast_identical": true
+    },
+    {
+      "path": "convert.py",
+      "before_sha256": "2ad682bfb7fef3c5eb781072cbccde24cefc8fbb65915ad7f116bdc1535ac715",
+      "after_sha256": "574ae8599cbd0e112f64fcc0bd3d669fa517ad0b9b1faee13e06be84a5472f52",
+      "ast_identical": true
+    },
+    {
+      "path": "conversion_service.py",
+      "before_sha256": "bf912e06af725086b829b4e6dd395ee4124af209bb6776b32665c3cdd52a9e07",
+      "after_sha256": "c4c12c52d4c25c502d77023f8dcb6875f0763ccc3038c2f2b57b4821492ce1b0",
+      "ast_identical": true
+    },
+    {
+      "path": "compiled_diffusion.py",
+      "before_sha256": "8d8ef2d00d6003a1142a393c015badeb4b5664cb817670d7097d5b9a0b6d32c0",
+      "after_sha256": "c1e5775b58f5226abbc2e8c7d9f2c6b5add71e3905ef85208ab1a42582a5b0df",
+      "ast_identical": true
+    },
+    {
+      "path": "extended_backend.py",
+      "before_sha256": "09157aaec1885d7d613da2c00d7ff5ded29c665d3284544616fa85147396e666",
+      "after_sha256": "6b88475aa176cacbd02c2efaba2c673eca5f4f6d4733048ea5a2f014b2374d1d",
+      "ast_identical": true
+    },
+    {
+      "path": "original_text_gguf.py",
+      "before_sha256": "1bb2b38e3479e0eac3efe75e403e9c0528de2feb0219a477e0421cb51bf1d3d5",
+      "after_sha256": "256ddd58ddfc4516afd227707dd13236b16707f024c334f0620729f053fc3926",
+      "ast_identical": true
+    },
+    {
+      "path": "text_encoder_convert.py",
+      "before_sha256": "6e0e7b9aff3f540611da36e2feb32f86b3044f61915b17234e72bc7df0e4e923",
+      "after_sha256": "5197a15e58e21a8b4f5789705389e20affcd0b75fb334fe9c70a0657c2e8e1f9",
+      "ast_identical": true
+    },
+    {
+      "path": "scripts/requantize_flux_q6.py",
+      "before_sha256": "5d2b5a93377129582cf1e11fc149afb30b7034db1dec77d2338bbad3bf98ab5c",
+      "after_sha256": "83838d3873c221d7bb1bfaded973c60b21138b24ff9f0917fd3681743231891d",
+      "ast_identical": true
+    }
+  ]
+}

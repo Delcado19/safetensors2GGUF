@@ -64,8 +64,8 @@ from models.architectures import QUANTIZATION_THRESHOLD
 # keys_hiprec (a handful of named modules against dozens of transformer
 # blocks), but real on small/shallow models with an oversized embedding
 # table relative to total params (the exact "tiny/oddly-shaped model" case
-# convert_to_safetensors()'s own "Output is larger than the input" runtime
-# warning exists for -- see its docstring). Static table percentages therefore
+# convert_to_safetensors()'s pre-publication size rejection exists for).
+# Static table percentages therefore
 # stay approximate and defer to the GUI's per-checkpoint "Estimated output"
 # size (estimate_safetensors_output_size(), architecture-aware) as the actual
 # answer once a real model is selected, not a substitute for it.

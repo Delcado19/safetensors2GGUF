@@ -168,7 +168,7 @@ def _pipeline_k_backend(src, final_dst, keep_intermediate, overwrite, cancel_eve
         if arch.arch != 'flux' or getattr(arch, '_nd_tensors', None) or getattr(arch, 'keys_unsqueeze', None):
             raise ValueError('FLUX backend requires canonical FLUX tensors without sidecar/pad repairs')
         log(f'INFO:  [2/2] Quantizing with {label} {quant_key}; native fallback is disabled')
-        result = requantize(intermediate, final_dst, overwrite=overwrite, cancel_event=cancel_event, preset=quant_key, compiled_kernel=kernel,
+        result = requantize(intermediate, final_dst, overwrite=overwrite, cancel_event=cancel_event, preset=quant_key, compiled_kernel=kernel, max_output_bytes=Path(src).stat().st_size,
                    on_progress=lambda index, total, key: progress(
                        0.45 + 0.5 * index / total if total else 0.45, f'[2/2] {key}; readback follows'))
         for phase, seconds in result['timings'].items():
@@ -307,18 +307,30 @@ def _pipeline(
     def _prog2(idx, total, key):
         _frac(0.45 + (idx / total * (step2_end - 0.45)) if total else 0.45, f"[2/{total_steps}] {idx}/{total}")
 
-    run_quantize(
-        intermediate, final_dst, quant_key,
-        exe=exe, on_progress=_prog2, on_log=_log,
-        nthreads=nthreads, cancel_event=cancel_event, overwrite=overwrite,
-    )
-
-    if not keep_intermediate and intermediate:
-        try:
-            Path(intermediate).unlink()
-            _log(f"INFO:  Removed intermediate: {intermediate}")
-        except OSError:
-            pass
+    try:
+        run_quantize(
+            intermediate, final_dst, quant_key,
+            exe=exe, on_progress=_prog2, on_log=_log,
+            nthreads=nthreads, cancel_event=cancel_event, overwrite=overwrite,
+            max_output_bytes=Path(src).stat().st_size,
+            additional_paths=(fix_path,) if needs_fix else (),
+        )
+    except BaseException:
+        # A rejected quantized result must not strand this job's float companion.
+        if needs_fix and not keep_intermediate:
+            try:
+                fix_path.unlink(missing_ok=True)
+            except OSError as exc:
+                _log(f"WARNING: Could not remove intermediate companion {fix_path}: {exc}")
+        raise
+    finally:
+        # Size rejection must not strand a potentially huge F16 staging file.
+        if not keep_intermediate and intermediate:
+            try:
+                Path(intermediate).unlink()
+                _log(f"INFO:  Removed intermediate: {intermediate}")
+            except OSError as exc:
+                _log(f"WARNING: Could not remove intermediate {intermediate}: {exc}")
 
     result_path = final_dst
     current_step = 3
@@ -333,7 +345,8 @@ def _pipeline(
             _frac(step2_end + (idx / total * (step3_end - step2_end)) if total else step2_end,
                   f"[{current_step}/{total_steps}] Tensor {idx}/{total}")
 
-        _fix_5d(result_path, fixed_dst, fix_path=str(fix_path), overwrite=overwrite, on_progress=_prog3, on_log=_log, cancel_event=cancel_event)
+        _fix_5d(result_path, fixed_dst, fix_path=str(fix_path), overwrite=overwrite, on_progress=_prog3, on_log=_log, cancel_event=cancel_event,
+                max_output_bytes=Path(src).stat().st_size)
         _log(f"INFO:  5D tensors inserted → {fixed_dst}")
         result_path = fixed_dst
         current_step += 1
@@ -342,7 +355,8 @@ def _pipeline(
     if needs_pad_fix:
         _log(f"INFO:  [{current_step}/{total_steps}] Re-fixing pad token shapes ([1, D] collapsed by llama-quantize)…")
         padfix_tmp = result_path + ".padfix.tmp"
-        _fix_pad(result_path, padfix_tmp, overwrite=True, on_log=_log, cancel_event=cancel_event)
+        _fix_pad(result_path, padfix_tmp, overwrite=True, on_log=_log, cancel_event=cancel_event,
+                 max_output_bytes=Path(src).stat().st_size)
         Path(padfix_tmp).replace(Path(result_path))
 
     return result_path

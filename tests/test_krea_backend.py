@@ -123,6 +123,7 @@ def test_krea_scaled_fp8_source_restores_weight_magnitude(tmp_path):
     save_file({'first.weight': torch.ones(64, 64),
                'txtfusion.projector.weight': torch.ones(64, 64),
                'blocks.0.attn.wq.weight': torch.full((64, 64), .5).to(torch.float8_e4m3fn),
+               'blocks.0.attn.wk.weight': torch.ones(64, 64),
                'blocks.0.attn.wq.weight_scale': torch.tensor(2.)}, str(source))
     destination = tmp_path / 'q8.gguf'
     krea_backend.convert_krea(source, destination, 'Q8_0')

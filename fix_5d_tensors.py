@@ -53,7 +53,7 @@ def _add_5d_tensor(writer, key, data, on_log=None):
         tqdm.write(msg)
 
 
-def fix_5d_tensors(src_path, dst_path, fix_path=None, overwrite=False, on_progress=None, on_log=None, cancel_event=None):
+def fix_5d_tensors(src_path, dst_path, fix_path=None, overwrite=False, on_progress=None, on_log=None, cancel_event=None, max_output_bytes=None):
     """Insert 5D tensors from fix_path into src GGUF and write to dst_path.
 
     Args:
@@ -65,6 +65,7 @@ def fix_5d_tensors(src_path, dst_path, fix_path=None, overwrite=False, on_progre
         on_progress: Callback(idx, total, key) for each tensor copied.
         on_log: Callback(msg) for informational messages. Uses logging when None.
         cancel_event: Optional threading.Event; aborts without replacing the output.
+        max_output_bytes: Optional original-checkpoint cap for pipeline repairs.
 
     Returns:
         List of inserted tensor keys.
@@ -135,7 +136,7 @@ def fix_5d_tensors(src_path, dst_path, fix_path=None, overwrite=False, on_progre
             _add_5d_tensor(writer, key, data, on_log=on_log)
             inserted.append(key)
 
-    with atomic_output(dst_path, overwrite) as temporary:
+    with atomic_output(dst_path, overwrite, max_bytes=max_output_bytes) as temporary:
         try:
             writer.write_header_to_file(path=temporary)
             writer.write_kv_data_to_file()

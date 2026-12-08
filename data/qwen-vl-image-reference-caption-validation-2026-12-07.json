@@ -1,0 +1,201 @@
+{
+  "date": "2026-12-07",
+  "scope": "Native TextGenerateV2 with actual image inputs, original full Qwen3-VL-4B versus full Q4_K_M; three image descriptions, not final image-output quality.",
+  "original": {
+    "mode": "original",
+    "encoder": "G:\\ComfyUI-Easy-Install\\ComfyUI\\models\\text_encoders\\Krea 2 - Flux.3 Klein\\Huihui-Qwen3-4b-VL.safetensors",
+    "clip_type": "krea2",
+    "instruction": "Describe only the visible subject, setting, materials, composition and lighting in 60 to 90 words. Use plain factual language. Do not invent actions, camera motion, sound or objects. Output only the description.",
+    "instruction_source": "Installed Krea 2 - Inpaint Masked (AusBoss) TextGenerate node",
+    "sampling": "off (greedy), no MTP",
+    "max_length": 180,
+    "vision_long_edge": 512,
+    "scope": "Three image descriptions through native TextGenerateV2 and full vision/DeepStack generation. Subsequent fixed-original-model renders are a separate stage.",
+    "status": "passed",
+    "cases": [
+      {
+        "index": 0,
+        "reference": "I:\\safetensors2GGUF\\tests\\render-validation-2026-12-07\\native.png",
+        "reference_sha256": "f1acbb54271b3d9fcfa87b2eb80538e4b901e702a1f2110fd8e20f40819a2b8b",
+        "vision_shape": [
+          1,
+          512,
+          384,
+          3
+        ],
+        "caption": "A woman in a black dress stands on a wet sidewalk at night. Behind her, a red neon sign reads \u201cFORL +POG.\u201d Rain reflects neon lights on the pavement. The scene includes a glass door, smoke rising, and distant streetlights. Composition centers the woman, with shallow depth of field blurring background elements. Lighting is artificial, with neon and ambient streetlight illuminating the scene.",
+        "thinking": "",
+        "vision_modules_executed": [
+          "qwen3vl_4b.transformer.visual.deepstack_merger_list.0",
+          "qwen3vl_4b.transformer.visual.deepstack_merger_list.1",
+          "qwen3vl_4b.transformer.visual.deepstack_merger_list.2",
+          "qwen3vl_4b.transformer.visual"
+        ]
+      },
+      {
+        "index": 1,
+        "reference": "I:\\safetensors2GGUF\\tests\\sdxl-combined-2026-12-07\\original-55139240530687.png",
+        "reference_sha256": "4bf7b4a4b9769e08a4d1cb47c46b704681ee612067d36912b89a6861570c671e",
+        "vision_shape": [
+          1,
+          512,
+          416,
+          3
+        ],
+        "caption": "A woman in a black, shiny mini dress stands on a wet sidewalk at night. Neon \u201cMOTEL\u201d signs glow in blue and orange. The scene features reflective puddles, a dark storefront, and a lit \u201cPUB\u201d sign. Composition centers the woman, with lights casting reflections on the ground. Materials include glossy fabric, wet pavement, and illuminated signage. Lighting is artificial, neon-dominated, with shadows and reflections.",
+        "thinking": "",
+        "vision_modules_executed": [
+          "qwen3vl_4b.transformer.visual.deepstack_merger_list.0",
+          "qwen3vl_4b.transformer.visual.deepstack_merger_list.1",
+          "qwen3vl_4b.transformer.visual.deepstack_merger_list.2",
+          "qwen3vl_4b.transformer.visual"
+        ]
+      },
+      {
+        "index": 2,
+        "reference": "I:\\safetensors2GGUF\\tests\\ernie-combined-2026-12-07\\original-20261016.png",
+        "reference_sha256": "4dcdbccfb07712148719a56d628b42dd0504f8ae10be97e7cf4bde41ce130057",
+        "vision_shape": [
+          1,
+          512,
+          384,
+          3
+        ],
+        "caption": "A woman in a black dress stands in a smoky doorway. Behind her, a neon sign reads \u201cJORDAN WO\u201d in red and blue. The floor is wet, reflecting light. The walls are dark and textured. Smoke fills the air. The composition centers the woman, with the neon sign as a backdrop. Lighting is dim, with neon casting colored reflections.",
+        "thinking": "",
+        "vision_modules_executed": [
+          "qwen3vl_4b.transformer.visual.deepstack_merger_list.0",
+          "qwen3vl_4b.transformer.visual.deepstack_merger_list.1",
+          "qwen3vl_4b.transformer.visual.deepstack_merger_list.2",
+          "qwen3vl_4b.transformer.visual"
+        ]
+      }
+    ],
+    "seconds": 33.00917330000084,
+    "warnings": [],
+    "source_stats_unchanged": true
+  },
+  "q4km": {
+    "mode": "q4km",
+    "encoder": "I:\\safetensors2GGUF\\conversions\\qwen3-vl-full-Q4_K_M-2026-12-07.gguf",
+    "clip_type": "krea2",
+    "instruction": "Describe only the visible subject, setting, materials, composition and lighting in 60 to 90 words. Use plain factual language. Do not invent actions, camera motion, sound or objects. Output only the description.",
+    "instruction_source": "Installed Krea 2 - Inpaint Masked (AusBoss) TextGenerate node",
+    "sampling": "off (greedy), no MTP",
+    "max_length": 180,
+    "vision_long_edge": 512,
+    "scope": "Three image descriptions through native TextGenerateV2 and full vision/DeepStack generation. Subsequent fixed-original-model renders are a separate stage.",
+    "status": "passed",
+    "cases": [
+      {
+        "index": 0,
+        "reference": "I:\\safetensors2GGUF\\tests\\render-validation-2026-12-07\\native.png",
+        "reference_sha256": "f1acbb54271b3d9fcfa87b2eb80538e4b901e702a1f2110fd8e20f40819a2b8b",
+        "vision_shape": [
+          1,
+          512,
+          384,
+          3
+        ],
+        "caption": "A woman in a black dress stands on a wet sidewalk at night. Behind her, a neon sign reads \u201cFORL +POG +protein.\u201d Rain reflects the sign\u2019s glow on the pavement. The scene is framed by a glass door and dark architecture. Lighting is artificial, with the sign\u2019s red glow contrasting against the night. Smoke rises faintly in the background.",
+        "thinking": "",
+        "vision_modules_executed": [
+          "qwen3vl_4b.transformer.visual.deepstack_merger_list.0",
+          "qwen3vl_4b.transformer.visual.deepstack_merger_list.1",
+          "qwen3vl_4b.transformer.visual.deepstack_merger_list.2",
+          "qwen3vl_4b.transformer.visual"
+        ]
+      },
+      {
+        "index": 1,
+        "reference": "I:\\safetensors2GGUF\\tests\\sdxl-combined-2026-12-07\\original-55139240530687.png",
+        "reference_sha256": "4bf7b4a4b9769e08a4d1cb47c46b704681ee612067d36912b89a6861570c671e",
+        "vision_shape": [
+          1,
+          512,
+          416,
+          3
+        ],
+        "caption": "A woman in a black, shiny mini dress stands on a wet sidewalk at night. Neon signs for \u201cMOTEL\u201d and \u201cPUB\u201d illuminate the scene. The pavement reflects the lights. The composition centers her against a dark, urban backdrop. Lighting is artificial, casting vibrant, contrasting colors from the signs. Her posture is static, facing slightly away from the camera.",
+        "thinking": "",
+        "vision_modules_executed": [
+          "qwen3vl_4b.transformer.visual.deepstack_merger_list.0",
+          "qwen3vl_4b.transformer.visual.deepstack_merger_list.1",
+          "qwen3vl_4b.transformer.visual.deepstack_merger_list.2",
+          "qwen3vl_4b.transformer.visual"
+        ]
+      },
+      {
+        "index": 2,
+        "reference": "I:\\safetensors2GGUF\\tests\\ernie-combined-2026-12-07\\original-20261016.png",
+        "reference_sha256": "4dcdbccfb07712148719a56d628b42dd0504f8ae10be97e7cf4bde41ce130057",
+        "vision_shape": [
+          1,
+          512,
+          384,
+          3
+        ],
+        "caption": "A woman in a black dress stands in a smoky doorway. Behind her, a neon sign reads \u201cJORDAN WO\u201d in red and blue. The floor is wet, reflecting light. The setting is dimly lit, with smoke obscuring the background. Composition centers the woman, framed by the doorway. Lighting emphasizes her silhouette and the neon glow.",
+        "thinking": "",
+        "vision_modules_executed": [
+          "qwen3vl_4b.transformer.visual.deepstack_merger_list.0",
+          "qwen3vl_4b.transformer.visual.deepstack_merger_list.1",
+          "qwen3vl_4b.transformer.visual.deepstack_merger_list.2",
+          "qwen3vl_4b.transformer.visual"
+        ]
+      }
+    ],
+    "seconds": 75.72048770000038,
+    "warnings": [],
+    "source_stats_unchanged": true
+  },
+  "instruction_length_checks": [
+    {
+      "mode": "original",
+      "case": 0,
+      "whitespace_word_count": 63,
+      "within_requested_60_90_words": true
+    },
+    {
+      "mode": "original",
+      "case": 1,
+      "whitespace_word_count": 64,
+      "within_requested_60_90_words": true
+    },
+    {
+      "mode": "original",
+      "case": 2,
+      "whitespace_word_count": 59,
+      "within_requested_60_90_words": false
+    },
+    {
+      "mode": "q4km",
+      "case": 0,
+      "whitespace_word_count": 59,
+      "within_requested_60_90_words": false
+    },
+    {
+      "mode": "q4km",
+      "case": 1,
+      "whitespace_word_count": 58,
+      "within_requested_60_90_words": false
+    },
+    {
+      "mode": "q4km",
+      "case": 2,
+      "whitespace_word_count": 55,
+      "within_requested_60_90_words": false
+    }
+  ],
+  "all_instruction_constraints_met": false,
+  "caption_semantic_observation": "Both formats retain the main visible subject, black dress, wet setting and neon lighting in these three descriptions. Phrasing, details and sign transcriptions differ. Accurate OCR is not qualified.",
+  "downstream_render_status": "First native FLUX.3 1024-pixel reference render remains in progress near VRAM capacity; resolution choice requested before changing the test. No image-quality conclusion yet.",
+  "artifact_directory": "I:\\safetensors2GGUF\\tests\\qwen-vl-reference-2026-12-07",
+  "artifact_sha256": {
+    "caption_references.py": "cdd57c6c6ab181c1e255fb9dfe759f5180af0d7de6221d774762da627468b126",
+    "original-captions.json": "6ad2021637c592f66d65cc1b6f11c1f04a8b778f54d76d020ff6970898343d3e",
+    "q4km-captions.json": "c28eb37fd4f498d290b530a69d7c38f887887f163e7c6599173b60c81959f377"
+  },
+  "product_code_changed": false,
+  "installed_files_changed": false
+}

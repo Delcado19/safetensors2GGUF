@@ -36,6 +36,24 @@ def _source(path, *, dtype=np.float16, architecture='flux', alignment=32, extra=
     return arrays
 
 
+def test_original_cap_not_smaller_preparation_controls_publication(tmp_path):
+    source, output = tmp_path / 'prepared.gguf', tmp_path / 'output.gguf'
+    writer = gguf.GGUFWriter(str(source), 'flux')
+    writer.add_tensor('norm.weight', np.ones(8, dtype=np.float32))
+    writer.write_header_to_file()
+    writer.write_kv_data_to_file()
+    writer.write_tensors_to_file()
+    writer.close()
+    before = source.read_bytes()
+    # Quantization metadata can exceed this tiny preparation's header overhead.
+    with pytest.raises(ValueError, match='larger than the original source'):
+        requantize(source, output)
+    original_bytes = source.stat().st_size + 4096
+    requantize(source, output, max_output_bytes=original_bytes)
+    assert source.stat().st_size < output.stat().st_size <= original_bytes
+    assert source.read_bytes() == before
+
+
 @pytest.mark.parametrize('dtype', [np.float16, np.float32])
 @pytest.mark.parametrize('alignment', [32, 64])
 def test_requantizer_preserves_metadata_protection_and_shapes(tmp_path, dtype, alignment):

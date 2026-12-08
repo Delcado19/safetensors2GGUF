@@ -1,0 +1,165 @@
+{
+  "date": "2026-12-07",
+  "scope": "Joint ERNIE Q4_K_M diffusion plus native Ministral INT8_MIXED encoder versus both unquantized, one prompt and three fixed seeds, Windows RTX 5080. Direct node execution, no server or memory qualification.",
+  "repository_head": "8f6efdf5bf670d753ab08cff7200ee7dc84ef190",
+  "artifact_directory": "I:\\safetensors2GGUF\\tests\\ernie-combined-2026-12-07",
+  "reference": {
+    "prompt": "A gorgeous adult woman leaning against a motel doorway at night, full body, both hands visible, wearing a short black dress and heels, neon sign glowing behind her, wet pavement reflections, smoky cinematic atmosphere, sultry expression, dark noir sensuality, realistic skin, premium cover art, masterpiece.",
+    "steps": 9,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "width": 768,
+    "height": 1024,
+    "mode": "original",
+    "seeds": [
+      20261015,
+      20261016,
+      20261017
+    ],
+    "encoder": "G:\\ComfyUI-Easy-Install\\ComfyUI\\models\\text_encoders\\Ernie\\ponpoke-ministral-3-3b-aliterated-comfy.safetensors",
+    "diffusion": "G:\\ComfyUI-Easy-Install\\ComfyUI\\models\\diffusion_models\\Ernie\\BigLoveEryn1_bf16.safetensors",
+    "vae": "G:\\ComfyUI-Easy-Install\\ComfyUI\\models\\vae\\Ernie - Flux.2\\flux2-vae.safetensors",
+    "lora": false,
+    "torch": "2.9.1+cu130",
+    "gpu": "NVIDIA GeForce RTX 5080",
+    "scope": "Direct native ComfyUI node execution, matched settings and seeds; joint ERNIE Q4_K_M plus Ministral INT8_MIXED versus both original. No server/UI or memory qualification.",
+    "status": "passed",
+    "images": [
+      {
+        "seed": 20261015,
+        "path": "I:\\safetensors2GGUF\\tests\\ernie-combined-2026-12-07\\original-20261015.png",
+        "sha256": "826192709ba0a5f1d3ead5cf4f2bf9b3432701573c5a0a5da364ead10bef7a65"
+      },
+      {
+        "seed": 20261016,
+        "path": "I:\\safetensors2GGUF\\tests\\ernie-combined-2026-12-07\\original-20261016.png",
+        "sha256": "4dcdbccfb07712148719a56d628b42dd0504f8ae10be97e7cf4bde41ce130057"
+      },
+      {
+        "seed": 20261017,
+        "path": "I:\\safetensors2GGUF\\tests\\ernie-combined-2026-12-07\\original-20261017.png",
+        "sha256": "4591c4bf434516257aed672ee30d5c2b4dd832cdf0dd69a644a51aa0fde5b122"
+      }
+    ],
+    "seconds": 34.63337020000017,
+    "warnings": [],
+    "source_stats_unchanged": true
+  },
+  "combined_quantized": {
+    "prompt": "A gorgeous adult woman leaning against a motel doorway at night, full body, both hands visible, wearing a short black dress and heels, neon sign glowing behind her, wet pavement reflections, smoky cinematic atmosphere, sultry expression, dark noir sensuality, realistic skin, premium cover art, masterpiece.",
+    "steps": 9,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "width": 768,
+    "height": 1024,
+    "mode": "combined",
+    "seeds": [
+      20261015,
+      20261016,
+      20261017
+    ],
+    "encoder": "I:\\safetensors2GGUF\\conversions\\ministral-3-3b-INT8_MIXED-2026-12-07.safetensors",
+    "diffusion": "I:\\safetensors2GGUF\\conversions\\ernie_image-Q4_K_M-2026-12-07.gguf",
+    "vae": "G:\\ComfyUI-Easy-Install\\ComfyUI\\models\\vae\\Ernie - Flux.2\\flux2-vae.safetensors",
+    "lora": false,
+    "torch": "2.9.1+cu130",
+    "gpu": "NVIDIA GeForce RTX 5080",
+    "scope": "Direct native ComfyUI node execution, matched settings and seeds; joint ERNIE Q4_K_M plus Ministral INT8_MIXED versus both original. No server/UI or memory qualification.",
+    "status": "passed",
+    "images": [
+      {
+        "seed": 20261015,
+        "path": "I:\\safetensors2GGUF\\tests\\ernie-combined-2026-12-07\\combined-20261015.png",
+        "sha256": "38939edbc1927bdfa75dcbde8965db5b140c9a8c03b97bff0e8a6211c0be9fa2"
+      },
+      {
+        "seed": 20261016,
+        "path": "I:\\safetensors2GGUF\\tests\\ernie-combined-2026-12-07\\combined-20261016.png",
+        "sha256": "1ddf3e8e489a339cbd6d09dec2aff0faeb4aefd66e3db1abc1767d6065aa2e70"
+      },
+      {
+        "seed": 20261017,
+        "path": "I:\\safetensors2GGUF\\tests\\ernie-combined-2026-12-07\\combined-20261017.png",
+        "sha256": "63138761338ea5b4da0a17edcdafa17e424c5da205c505f0ba4925ffd3d7bf0a"
+      }
+    ],
+    "seconds": 95.0297516999999,
+    "warnings": [],
+    "source_stats_unchanged": true
+  },
+  "visual_assessment": {
+    "method": "Direct qualitative inspection of all six complete images; not user acceptance or an automated perceptual score.",
+    "overall": "Scene and core subject/pose remain similar across the three pairs, with visible facial-expression/gaze drift in two pairs and no obvious gross image collapse or gross anatomy regression. This is not image or identity equivalence.",
+    "pairs": [
+      {
+        "seed": 20261015,
+        "observation": "Doorway composition, dress and bent-leg stance remain close. Gaze turns downward and eyelids close more; head angle/expression change visibly. Background/signage also change.",
+        "material_subject_drift_observed": true,
+        "obvious_gross_anatomy_regression_observed": false
+      },
+      {
+        "seed": 20261016,
+        "observation": "Frontal doorway composition, black dress and crossed-leg stance remain. Facial appearance/expression and gaze change visibly. Shoe/ankle-strap and signage details differ.",
+        "material_subject_drift_observed": true,
+        "obvious_gross_anatomy_regression_observed": false
+      },
+      {
+        "seed": 20261017,
+        "observation": "Main subject, gaze, leaning posture, dress and leg arrangement remain close. Small face/body contour changes and background/signage differences are visible.",
+        "material_subject_drift_observed": false,
+        "obvious_gross_anatomy_regression_observed": false
+      }
+    ]
+  },
+  "model_checksums": [
+    {
+      "path": "G:\\ComfyUI-Easy-Install\\ComfyUI\\models\\diffusion_models\\Ernie\\BigLoveEryn1_bf16.safetensors",
+      "sha256": "de6755e5e5868ccd441f6e1273e4c5e80697fb465b3c5794c25ec162980caf64",
+      "bytes": 16067034480
+    },
+    {
+      "path": "G:\\ComfyUI-Easy-Install\\ComfyUI\\models\\text_encoders\\Ernie\\ponpoke-ministral-3-3b-aliterated-comfy.safetensors",
+      "sha256": "781061778825703e058fefeb295493dddaf15645c75c9d0f70c778c56ea85a2a",
+      "bytes": 6863603973
+    },
+    {
+      "path": "G:\\ComfyUI-Easy-Install\\ComfyUI\\models\\vae\\Ernie - Flux.2\\flux2-vae.safetensors",
+      "sha256": "d64f3a68e1cc4f9f4e29b6e0da38a0204fe9a49f2d4053f0ec1fa1ca02f9c4b5",
+      "bytes": 336213556
+    },
+    {
+      "path": "I:\\safetensors2GGUF\\conversions\\ernie_image-Q4_K_M-2026-12-07.gguf",
+      "sha256": "70827766b00441a054bab5f3b9af519b9aefad2ad379a0aaeca2b0852ce0d355",
+      "bytes": 5299410112
+    },
+    {
+      "path": "I:\\safetensors2GGUF\\conversions\\ministral-3-3b-INT8_MIXED-2026-12-07.safetensors",
+      "sha256": "f478b96976bfa1fd6c9cf0afaec9b819c9834ddbc69d381e119aa2711b16a407",
+      "bytes": 3840652869
+    }
+  ],
+  "artifact_sha256": {
+    "combined-20261015.png": "38939edbc1927bdfa75dcbde8965db5b140c9a8c03b97bff0e8a6211c0be9fa2",
+    "combined-20261016.png": "1ddf3e8e489a339cbd6d09dec2aff0faeb4aefd66e3db1abc1767d6065aa2e70",
+    "combined-20261017.png": "63138761338ea5b4da0a17edcdafa17e424c5da205c505f0ba4925ffd3d7bf0a",
+    "combined.json": "f9dd10fa34208d86176ddb687648720ce1bd24baeae7a522658612ac8bb229b8",
+    "combined.log": "4408cfa095c517095bf1268ade8bfbf9af38b8f3ce4ea30bd56140ba8c3ae6e3",
+    "original-20261015.png": "826192709ba0a5f1d3ead5cf4f2bf9b3432701573c5a0a5da364ead10bef7a65",
+    "original-20261016.png": "4dcdbccfb07712148719a56d628b42dd0504f8ae10be97e7cf4bde41ce130057",
+    "original-20261017.png": "4591c4bf434516257aed672ee30d5c2b4dd832cdf0dd69a644a51aa0fde5b122",
+    "original.json": "8a4c776fbbb641491692ee3f7bc26434b0f755f127c2f44487f3a403353d2d2e",
+    "original.log": "48c546338e8a96b86209f05a064900654f984c50f52fbbf0b74aab773e0ead9e",
+    "render_pairs.py": "71390aff2dc45572861fbcaaff22f66bfccaf186ef33cd3e14f036b7f45eba1a"
+  },
+  "limitations": [
+    "One portrait prompt, three adjacent seeds and one checkpoint combination",
+    "Nine-step Euler/Simple CFG 1 direct-node probe; no full custom user workflow replay",
+    "No LoRA, offload, additional precisions, scene families or cross-platform qualification",
+    "No universal quality equivalence or memory-saving claim for the combined companion route"
+  ],
+  "product_code_changed": false,
+  "installed_files_changed": false,
+  "shutdown_command_issued": false
+}

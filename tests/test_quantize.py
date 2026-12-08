@@ -204,6 +204,12 @@ def _fake_popen(proc):
 
 
 class TestRunQuantize:
+    @pytest.fixture(autouse=True)
+    def source_checkpoint(self, tmp_path, monkeypatch):
+        # The subprocess is mocked, but the publication cap needs a real source.
+        monkeypatch.chdir(tmp_path)
+        (tmp_path / "src.gguf").write_bytes(b"float source" * 8)
+
     def test_raises_file_not_found_when_exe_missing(self, tmp_path):
         with pytest.raises(FileNotFoundError, match="not found"):
             run_quantize("src.gguf", str(tmp_path / "dst.gguf"), "Q4_K_M", exe=tmp_path / "nope.exe")

@@ -495,6 +495,12 @@ weights, retained-precision weights and scale overhead, and flags savings below
 no storage saving: both store eight bits per weight. See
 [the measured size audit](docs/quantization-size-audit.md).
 
+Quantized Safetensors and GGUF outputs are checked before atomic publication.
+An output larger than its original source is rejected with a size error, keeping
+any existing destination intact. Multi-stage quantization compares against the
+original checkpoint, not a larger F16 intermediate; automatic tensor repairs
+retain that cap. Explicit float-format conversion/preparation is exempt.
+
 Native **INT4 ConvRot** has also passed a full SDXL test with classic/dynamic
 offload and LoRA: 2.00 GiB versus 4.78 GiB source UNet weights. This experimental
 checkpoint was packed using installed Kitchen directly. **INT4 + ConvRot mixed

@@ -1,5 +1,21 @@
 # Complete-checkpoint companion-loader validation
 
+## Scoped inference follow-up (2026-12-07)
+
+The later [joint SDXL encoder comparison](sdxl-combined-image-comparison.md)
+covers both Q4_K_M CLIP-L and bigG together across three fixed seeds. The
+[joint ERNIE comparison](ernie-combined-image-comparison.md) covers quantized
+diffusion and native INT8 Ministral together. Both retain their specific
+settings, observed subject drift and unqualified cases.
+
+The complete Qwen3-VL 4B, SDXL CLIP-L/bigG and ERNIE original-key Q4_K_M paths
+now have direct installed-ComfyUI inference evidence on one Windows CUDA setup.
+This supplements, without rewriting, the historical CPU-only results below.
+Read [the dated inference report](gpu-inference-validation-2026-12-07.md) for
+the actual render settings, full-VL image-forward checks, visible differences,
+retained warnings and untested behavior. No general inference-memory benefit,
+all-precision support or clean-machine qualification is claimed.
+
 ## Local installation and model selection (2026-10-19)
 
 The user requested installation of the missing companion loader. The standalone

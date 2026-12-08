@@ -1,0 +1,232 @@
+{
+  "scope": "Fresh synthetic one-layer Qwen3; real shipped exporter/quantizer, current versus HEAD pre-size-guard text/quantize modules. This recreates a new fixture, not the removed historical source. No inference or full checkpoint claim.",
+  "baseline_revision": "8f6efdf5bf670d753ab08cff7200ee7dc84ef190",
+  "baseline_source_sha256": {
+    "text_encoder_convert": "9835e6c9f5394d2454d98ae285ab5f62bae4ec45b15713ec2659da0891b84b63",
+    "quantize": "dd9b3503e4e9c96115eea8f8c10f8a63994ececcdcc9b9401a167852e172811f"
+  },
+  "architecture": "qwen3",
+  "tensor_count": 14,
+  "tensor_types": {
+    "Q6_K": 3,
+    "F32": 5,
+    "Q4_K": 6
+  },
+  "source_unchanged": true,
+  "source_sha256": "9b575b3c50cadb4b62dcfe727e9dd8b29e5e5d984a0aee4e0fb1f76fbf70149a",
+  "source_bytes": 156896728,
+  "output_bytes": 60142432,
+  "comparison": {
+    "left": "I:\\safetensors2GGUF\\tests\\size-guard-complete-2026-12-08\\current.gguf",
+    "right": "I:\\safetensors2GGUF\\tests\\size-guard-complete-2026-12-08\\baseline.gguf",
+    "tensors": [
+      {
+        "name": "output.weight",
+        "right_name": "output.weight",
+        "type": "Q6_K",
+        "right_type": "Q6_K",
+        "shape": [
+          151936,
+          256
+        ],
+        "bytes": 31906560,
+        "left_sha256": "83987cbbe431983ad9fdaec3d5dcac28574f2ade6cc21235f6f961aa6e432fbd",
+        "right_sha256": "83987cbbe431983ad9fdaec3d5dcac28574f2ade6cc21235f6f961aa6e432fbd",
+        "equal": true
+      },
+      {
+        "name": "output_norm.weight",
+        "right_name": "output_norm.weight",
+        "type": "F32",
+        "right_type": "F32",
+        "shape": [
+          256
+        ],
+        "bytes": 1024,
+        "left_sha256": "893a106828fbdb9521e1d868c985aab7ad2ae2f606edc55329265a5e7676006c",
+        "right_sha256": "893a106828fbdb9521e1d868c985aab7ad2ae2f606edc55329265a5e7676006c",
+        "equal": true
+      },
+      {
+        "name": "token_embd.weight",
+        "right_name": "token_embd.weight",
+        "type": "Q4_K",
+        "right_type": "Q4_K",
+        "shape": [
+          151936,
+          256
+        ],
+        "bytes": 21878784,
+        "left_sha256": "966c7a3e0f7c179a7225e9049b1ef1205261882b6a4bbff88249406e7211727c",
+        "right_sha256": "966c7a3e0f7c179a7225e9049b1ef1205261882b6a4bbff88249406e7211727c",
+        "equal": true
+      },
+      {
+        "name": "blk.0.attn_k.weight",
+        "right_name": "blk.0.attn_k.weight",
+        "type": "Q4_K",
+        "right_type": "Q4_K",
+        "shape": [
+          256,
+          256
+        ],
+        "bytes": 36864,
+        "left_sha256": "28f4566eb3e8ba50fb9fc532712fd4e5a06c2416ca457f82cb5e3b43c3e92610",
+        "right_sha256": "28f4566eb3e8ba50fb9fc532712fd4e5a06c2416ca457f82cb5e3b43c3e92610",
+        "equal": true
+      },
+      {
+        "name": "blk.0.attn_k_norm.weight",
+        "right_name": "blk.0.attn_k_norm.weight",
+        "type": "F32",
+        "right_type": "F32",
+        "shape": [
+          128
+        ],
+        "bytes": 512,
+        "left_sha256": "02722f124d0f1736a9dd7c4ddcd05630dcf16ee1ce3454e9a876005ce005d4ac",
+        "right_sha256": "02722f124d0f1736a9dd7c4ddcd05630dcf16ee1ce3454e9a876005ce005d4ac",
+        "equal": true
+      },
+      {
+        "name": "blk.0.attn_norm.weight",
+        "right_name": "blk.0.attn_norm.weight",
+        "type": "F32",
+        "right_type": "F32",
+        "shape": [
+          256
+        ],
+        "bytes": 1024,
+        "left_sha256": "893a106828fbdb9521e1d868c985aab7ad2ae2f606edc55329265a5e7676006c",
+        "right_sha256": "893a106828fbdb9521e1d868c985aab7ad2ae2f606edc55329265a5e7676006c",
+        "equal": true
+      },
+      {
+        "name": "blk.0.attn_output.weight",
+        "right_name": "blk.0.attn_output.weight",
+        "type": "Q4_K",
+        "right_type": "Q4_K",
+        "shape": [
+          256,
+          256
+        ],
+        "bytes": 36864,
+        "left_sha256": "28f4566eb3e8ba50fb9fc532712fd4e5a06c2416ca457f82cb5e3b43c3e92610",
+        "right_sha256": "28f4566eb3e8ba50fb9fc532712fd4e5a06c2416ca457f82cb5e3b43c3e92610",
+        "equal": true
+      },
+      {
+        "name": "blk.0.attn_q.weight",
+        "right_name": "blk.0.attn_q.weight",
+        "type": "Q4_K",
+        "right_type": "Q4_K",
+        "shape": [
+          256,
+          256
+        ],
+        "bytes": 36864,
+        "left_sha256": "28f4566eb3e8ba50fb9fc532712fd4e5a06c2416ca457f82cb5e3b43c3e92610",
+        "right_sha256": "28f4566eb3e8ba50fb9fc532712fd4e5a06c2416ca457f82cb5e3b43c3e92610",
+        "equal": true
+      },
+      {
+        "name": "blk.0.attn_q_norm.weight",
+        "right_name": "blk.0.attn_q_norm.weight",
+        "type": "F32",
+        "right_type": "F32",
+        "shape": [
+          128
+        ],
+        "bytes": 512,
+        "left_sha256": "02722f124d0f1736a9dd7c4ddcd05630dcf16ee1ce3454e9a876005ce005d4ac",
+        "right_sha256": "02722f124d0f1736a9dd7c4ddcd05630dcf16ee1ce3454e9a876005ce005d4ac",
+        "equal": true
+      },
+      {
+        "name": "blk.0.attn_v.weight",
+        "right_name": "blk.0.attn_v.weight",
+        "type": "Q6_K",
+        "right_type": "Q6_K",
+        "shape": [
+          256,
+          256
+        ],
+        "bytes": 53760,
+        "left_sha256": "e3ede6bd3bfc7e61bf01ac8da7a648ace5be1d36ae05daa7ad8b62cdc749f78c",
+        "right_sha256": "e3ede6bd3bfc7e61bf01ac8da7a648ace5be1d36ae05daa7ad8b62cdc749f78c",
+        "equal": true
+      },
+      {
+        "name": "blk.0.ffn_down.weight",
+        "right_name": "blk.0.ffn_down.weight",
+        "type": "Q6_K",
+        "right_type": "Q6_K",
+        "shape": [
+          256,
+          512
+        ],
+        "bytes": 107520,
+        "left_sha256": "16fd357e0e65ae7bf65918532b607d0c93c3daefaf9abffc10d1e3f56f2d39d3",
+        "right_sha256": "16fd357e0e65ae7bf65918532b607d0c93c3daefaf9abffc10d1e3f56f2d39d3",
+        "equal": true
+      },
+      {
+        "name": "blk.0.ffn_gate.weight",
+        "right_name": "blk.0.ffn_gate.weight",
+        "type": "Q4_K",
+        "right_type": "Q4_K",
+        "shape": [
+          512,
+          256
+        ],
+        "bytes": 73728,
+        "left_sha256": "4b68652c412fef8c6c0e30f8094452a308a26958efa030ee0f1cdb661d8fb538",
+        "right_sha256": "4b68652c412fef8c6c0e30f8094452a308a26958efa030ee0f1cdb661d8fb538",
+        "equal": true
+      },
+      {
+        "name": "blk.0.ffn_norm.weight",
+        "right_name": "blk.0.ffn_norm.weight",
+        "type": "F32",
+        "right_type": "F32",
+        "shape": [
+          256
+        ],
+        "bytes": 1024,
+        "left_sha256": "893a106828fbdb9521e1d868c985aab7ad2ae2f606edc55329265a5e7676006c",
+        "right_sha256": "893a106828fbdb9521e1d868c985aab7ad2ae2f606edc55329265a5e7676006c",
+        "equal": true
+      },
+      {
+        "name": "blk.0.ffn_up.weight",
+        "right_name": "blk.0.ffn_up.weight",
+        "type": "Q4_K",
+        "right_type": "Q4_K",
+        "shape": [
+          512,
+          256
+        ],
+        "bytes": 73728,
+        "left_sha256": "4b68652c412fef8c6c0e30f8094452a308a26958efa030ee0f1cdb661d8fb538",
+        "right_sha256": "4b68652c412fef8c6c0e30f8094452a308a26958efa030ee0f1cdb661d8fb538",
+        "equal": true
+      }
+    ],
+    "comparison_source_sha256": "47d87b0ba88efed711d69d91cc67697ecdfa4848a1541d0c06ccebbf55162f25",
+    "metadata_equal": false,
+    "alignment_equal": true,
+    "tensor_counts_equal": true,
+    "left_sha256": "680d07266d6a28c8861ec7dac108ef25b1b2e9b9e7c1fc826a349a14965a794d",
+    "right_sha256": "db8e70789581c8d8dc661916e71feececc549f046f37eb880129d0574d469444",
+    "all_equal": false
+  },
+  "metadata_equal_except_temporary_name": true,
+  "source_code_sha256": {
+    "text_encoder_convert.py": "5197a15e58e21a8b4f5789705389e20affcd0b75fb334fe9c70a0657c2e8e1f9",
+    "quantize.py": "b25150ca174a350881f19d88019e5c8de4cf78819f8c2a88c415ed94c7587242",
+    "conversion_io.py": "7adb82c01d6c223b23b6a49153ef02170ff84fd69f58d404fffb1c355580aa7c",
+    "bundled_tools.py": "a8ea1a551a38eb53ed62c363dfd7ab0d16159299792291b7fddaa9472f5ae2cf"
+  },
+  "artifact_directory": "I:\\safetensors2GGUF\\tests\\size-guard-complete-2026-12-08",
+  "runner_sha256": "2476b249f6777fd25cde6769c518e95d986f8e04d3ad580fa2a57fab217e0744"
+}

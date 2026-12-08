@@ -101,7 +101,9 @@ def convert_diffusion(source, destination, preset, kernel, *, keep_intermediate=
     if (before.st_size, before.st_mtime_ns) != (after.st_size, after.st_mtime_ns):
         raise ValueError('Source changed during retained preparation')
     # Consume only this preparation's sidecar; never discover another checkpoint's file.
-    with open_gguf(intermediate) as reader, atomic_output(destination, overwrite) as temporary:
+    with open_gguf(intermediate) as reader, atomic_output(
+        destination, overwrite, max_bytes=before.st_size,
+    ) as temporary:
         writer = factory(None, arch.arch, True)
         with tempfile.TemporaryFile(dir=Path(destination).parent) as spool:
             writer.temp_file = spool

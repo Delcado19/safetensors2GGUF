@@ -34,14 +34,10 @@ class ModelTemplate:
     keys_hiprec = []
     keys_ignore = []
     keys_unsqueeze = []  # 1D tensors that must be reshaped to [1, D] before writing
-    # Tensors whose raw on-disk shape ComfyUI's model_detection.py reads directly
-    # to infer architecture hyperparameters (e.g. Lumina2's cap_feat_dim from
-    # cap_embedder.1.weight.shape[1], Flux's in_channels from img_in.weight.shape[1]),
-    # BEFORE any dequantization happens. NVFP4 packs 2 values per uint8 byte, halving
-    # the on-disk last dimension, which corrupts that inference and crashes model
-    # loading (see docs/issues_analysis.md #9). Must be excluded from NVFP4 packing
-    # unconditionally — not just in *_MIXED mode, since this is a shape-safety
-    # constraint, not a precision one (FP8 is unaffected: it changes dtype, not shape).
+    # Tensors ComfyUI reads directly rather than through a quantization-aware
+    # module, plus tensors whose raw shape model_detection reads before
+    # dequantization. Keep them out of scaled/packed Safetensors formats in every
+    # mode: FP8/INT8 scales would be ignored, while NVFP4 can also change shape.
     keys_shape_critical = []
 
     def handle_nd_tensor(self, key, data):
@@ -185,8 +181,10 @@ class CosmosPredict2(ModelTemplate):
     keys_ignore = ["_extra_state", "accum_"]
     # ComfyUI's model_detection.py infers in_channels/model_channels from
     # x_embedder.proj.1.weight.shape[1]/.shape[0] (a genuine nn.Linear inside the
-    # PatchEmbed Sequential, index 1 after the Rearrange at index 0)
-    keys_shape_critical = ["x_embedder.proj.1.weight"]
+    # PatchEmbed Sequential, index 1 after the Rearrange at index 0). Optional
+    # extra_pos_embedder.pos_emb_{h,w,t} are direct Parameters too, so no scaled
+    # Safetensors loader can restore them.
+    keys_shape_critical = ["x_embedder.proj.1.weight", "extra_pos_embedder.pos_emb_"]
 
 
 class ModelQwenImage(ModelTemplate):
@@ -436,6 +434,9 @@ class ModelKrea2(ModelTemplate):
     keys_shape_critical = [
         "first.weight",
         "txtfusion.projector.weight",
+        # SimpleModulation.lin is read as a raw Parameter; ComfyUI casts it
+        # directly and never consumes FP8/INT8/NVFP4 scale metadata.
+        "last.modulation.lin",
     ]
 
 

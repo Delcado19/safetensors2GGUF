@@ -569,7 +569,15 @@ def convert_file(
         _info("Writing GGUF file…")
         sidecar_published = False
         try:
-            with atomic_output(dst_path, overwrite) as temporary:
+            # K writers receive F16 preparation but emit low-bit payloads.
+            quantized = (getattr(writer, 'preset', None) is not None or
+                         (target_quant is not None and target_quant not in (
+                             gguf.GGMLQuantizationType.F32, gguf.GGMLQuantizationType.F16,
+                             gguf.GGMLQuantizationType.BF16)))
+            size_limit = Path(path).stat().st_size if quantized else None
+            companions = (model_arch.fix_path,) if getattr(model_arch, "_nd_tensors", None) else ()
+            with atomic_output(dst_path, overwrite, max_bytes=size_limit,
+                               additional_paths=companions) as temporary:
                 try:
                     writer.write_header_to_file(path=temporary)
                     writer.write_kv_data_to_file()

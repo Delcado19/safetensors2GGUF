@@ -6,6 +6,14 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+- Fix: Keep Krea 2's raw `last.modulation.lin` and Cosmos/Anima's optional
+  learnable extra position embeddings out of scaled/packed Safetensors formats,
+  where ComfyUI's direct-parameter loading path cannot consume quantization scales.
+
+- Fix: Reject quantized Safetensors/GGUF files larger than their original source
+  before publication. Preserve existing destinations and carry the source-size
+  cap through float staging and automatic GGUF tensor repairs.
+
 - Add: FLUX.3 Klein detection and a separately pinned complete Molbal source snapshot,
   preserving existing adapters, owned CPU K math, progress and atomic readback.
 - Add: Existing-model tokenizer inspection in Extract & repair, UMT5 SentencePiece
