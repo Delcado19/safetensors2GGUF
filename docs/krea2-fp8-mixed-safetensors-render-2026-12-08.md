@@ -1,5 +1,9 @@
 # Krea 2 FP8_MIXED Safetensors test
 
+I: artifact paths below are historical; the user requested cleanup of the
+remaining Krea-specific models and test artifacts after this documentation is
+pushed.
+
 Date: 2026-12-08. This is a one-seed conversion, load and render check of the
 installed Krea 2 RAW BF16 diffusion model. It is not a family-wide quality or
 runtime-memory qualification.
@@ -36,8 +40,9 @@ confirmed smaller on disk; comparative inference VRAM was not measured.
 | Existing BF16 reference | `I:\safetensors2GGUF\tests\krea2-raw-molbal-2026-12-08\output\Krea2_TestWF_BF16__seed_684225190733_00001_.png` | `b787f1ab-fab1-4fde-a1f1-e60e7de9b440` |
 | FP8_MIXED Safetensors | `I:\safetensors2GGUF\tests\krea2-raw-molbal-2026-12-08\output\Krea2_TestWF_FP8_MIXED__seed_684225190733_00001_.png` | `b7e7a68b-7b78-44cf-8b40-3474da120a6d` |
 
-The conversion output, isolated-profile copy, run script and API record remain
-under `I:\safetensors2GGUF`. The isolated ComfyUI server remains on port 8192.
+The conversion output, isolated-profile copy, run script and API record were
+stored under `I:\safetensors2GGUF` at run time. Cleanup follows the documentation
+push; the isolated server is shut down.
 
 ## Artifact cleanup
 

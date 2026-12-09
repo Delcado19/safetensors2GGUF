@@ -91,13 +91,15 @@ is the separate path with measured encoder memory savings.
     user the Molbal loader is currently installed.
   - Krea conversion is implemented through the project-owned pinned Molbal
     worker `5a0a3ffa0e3eae5c6af8b0b981b660a24d5fbc04`; the ordinary city96 native
-    writer intentionally rejects Krea. The exact Krea GGUF was rejected by the
-    stock city96 loader and rendered in an isolated profile with pinned Molbal.
-    The tested source was already INT8 ConvRot and output Q4_0, compared against
-    that quantized source; common mosaic artifacts were found and the user has
-    not approved broad Krea quality. Do not present this as source-precision
-    parity or as installed-loader support. Evidence:
-    `docs/krea2-backend-preparation.md`, `docs/krea2-render-validation.md`.
+    writer intentionally rejects Krea. Stock city96 rejects Krea GGUF, so the
+    successful renders used the pinned Molbal loader in an isolated profile;
+    Molbal is not installed into the normal ComfyUI node tree. The scoped Krea 2
+    RAW compression and motif task is complete: Q4_0 is the user-approved GGUF
+    sweet spot, Q5_1 is an approved additional render, and native NVFP4 and
+    NVFP4_MIXED are approved. Q8_0 was exploratory and is not required. The
+    tracked result records all file sizes against BF16. The separate older
+    Lustify INT8 ConvRot test is not a source-precision comparison. See
+    `docs/krea2-raw-compression-qualification-2026-12-09.md`.
   - Installed Krea-associated Qwen3-VL-4B text encoder has an existing separate
     original-key GGUF route and accepted direct-conditioning/image-reference
     tests. The ordinary text-only Qwen3 family path is not a substitute for this
@@ -127,23 +129,31 @@ is the separate path with measured encoder memory savings.
     user requests the actual comparison. Compare against original at identical
     workflow/settings/seeds if quality is the question. Preserve originals.
 
-- **Krea 2 RAW comparison checkpoint (2026-12-08):** the BF16 source
-  (`f99bb0ff8e362b77342bc4994e0c50906fe7ef7074864b181b7d48d2fa6d03d7`) has
-  same-seed comparisons for Molbal GGUF Q4_0/Q5_0/Q8_0, native Safetensors
-  FP8_MIXED, and repaired plain FP8/INT8. The user reviewed the images and
-  accepted the visible differences; the intended subject/motif remains intact.
-  FP8 is closest to BF16 in the fixed FP8/INT8 pair; INT8 changes pose and
-  composition more. This is one checkpoint/seed, not a general fidelity or VRAM
-  claim. Only the BF16 reference image is retained; generated comparison images
-  were deleted at the user's request. Keep the dated reports and JSON run records:
-  `docs/krea2-raw-test-workflow-bf16-q4_0-comparison-2026-12-08.md`,
+- **Krea 2 RAW compression checkpoint (2026-12-09):** source hash
+  `f99bb0ff8e362b77342bc4994e0c50906fe7ef7074864b181b7d48d2fa6d03d7`,
+  26,283,332,608 bytes. Q4_0 (8,316,720,160 bytes) is the user-approved GGUF
+  sweet spot with the pinned Molbal loader. Q5_1 (10,660,189,216 bytes) is an
+  additional approved render. NVFP4 (7,217,122,456 bytes) and NVFP4_MIXED
+  (8,810,461,264 bytes) preserved the motif and were approved. Q8_0 was
+  exploratory and is not required. The new WF was used for Q5_1/NVFP4 variants;
+  Q4_0 evidence is from the prior Testing WF revision. All selected files are
+  smaller than BF16; VRAM is outside scope. Exact Raw/Turbo provenance and
+  broader checkpoints/seeds are not required for this completed comparison.
+  Full record: `docs/krea2-raw-compression-qualification-2026-12-09.md` and
+  `data/krea2-raw-compression-qualification-2026-12-09.json`.
+  Historical FP8/INT8, Q5_0 and Q8_0 records remain in the dated reports:
   `docs/krea2-fp8-mixed-safetensors-render-2026-12-08.md`,
-  `docs/krea2-fixed-fp8-int8-render-comparison-2026-12-08.md` and
-  `docs/krea2-raw-bf16-q4_0-render-comparison-2026-12-08.md`.
-  The earlier 52-step simplified graph report is retained as superseded
-  diagnostic evidence. The fixed FP8/INT8 API replay matched saved workflow
-  settings but replaced two custom nodes; literal UI-graph execution remains
-  unverified. The exact Raw/Turbo provenance is also unresolved.
+  `docs/krea2-fixed-fp8-int8-render-comparison-2026-12-08.md`,
+  `docs/krea2-raw-test-workflow-bf16-q4_0-comparison-2026-12-08.md` and
+  `docs/krea2-raw-bf16-q4_0-render-comparison-2026-12-08.md`. Their I: paths
+  are historical; the tracked summaries preserve settings, IDs and findings.
+  The selected Krea 2 RAW storage/quality task completed on 2026-12-09: Q4_0
+  is the preferred GGUF sweet spot and was approved with the pinned Molbal
+  loader; Q5_1 is an additional approved GGUF render. NVFP4 and NVFP4_MIXED
+  were approved against the same saved workflow and seed. Q8_0 was exploratory
+  and is not a completion requirement. All selected files are smaller than the
+  26,283,332,608-byte BF16 source; VRAM is outside this qualification. See
+  `docs/krea2-raw-compression-qualification-2026-12-09.md` and its data record.
 - First close model-coverage gaps, not optional workflow expansion. The installed
   baseline is recorded in `docs/installed-model-coverage-2026-12-08.md` and the
   associated complete JSON/CSV audit snapshot: 225 files, originally 82 candidates after
@@ -173,14 +183,6 @@ is the separate path with measured encoder memory savings.
 - Continue unified-converter consolidation without replacing working routes.
   Retain model-specific precision policies and explicit backend/language choices.
   Selective consolidation or maintained forks remain alternatives to assess.
-- Krea 2 remaining checks, if broader qualification is wanted: (1) resolve the
-  checkpoint's Raw/Turbo provenance from authoritative model metadata/source;
-  (2) repeat fixed FP8/INT8 through the literal saved Testing WF with its custom
-  nodes enabled, since the current API replay substituted latent/output nodes;
-  (3) use a second seed or checkpoint only if confidence beyond the already
-  accepted one-seed comparisons is needed. The corrected BF16/GGUF comparison
-  is complete; do not repeat it by default. Stock city96 rejection and the
-  Molbal-loader requirement remain in `docs/krea2-render-validation.md`.
 - Retain the deferred ZIT portrait comparison; do not incur reconversion costs
   without a new request. Historical still-life evidence remains valid.
 - Retained roadmap items whose completion is not established by this handoff:

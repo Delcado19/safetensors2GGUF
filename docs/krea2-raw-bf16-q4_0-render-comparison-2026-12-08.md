@@ -1,5 +1,9 @@
 # Krea 2 RAW BF16 versus Molbal Q4_0
 
+The I: paths below are historical run locations. The user requested removal of
+the remaining Krea-specific test directory and conversion outputs after this
+documentation is pushed.
+
 Date: 2026-12-08. This is one same-seed diagnostic pair, not broad quality
 qualification.
 

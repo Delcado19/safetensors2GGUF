@@ -107,16 +107,10 @@ _STRUCTURALLY_IMPOSSIBLE: dict[tuple[str, str], str] = {
         "Source: docs/companion-loader-validation.md."
     ),
     ("krea2", "GGUF"): (
-        "Krea 2 GGUF requires the Krea-capable molbal/ComfyUI-GGUF loader "
-        "according to the published model instructions. The source snapshot "
-        "is secured at 5a0a3ffa0e3eae5c6af8b0b981b660a24d5fbc04, but our "
-        "native city96 conversion path cannot export this architecture. The "
-        "Workbench's pinned molbal adapter exports an explicit non-K allowlist, "
-        "and Q4_0 has a two-prompt molbal render test with visible drift versus one INT8 ConvRot checkpoint. Loader requirement is "
-        "tested for the recorded city96/molbal revisions; other scopes and coexistence with "
-        "the city96 workflow remain pending. Existing safetensors conversion "
-        "is a separate path. Source: docs/krea2-backend-preparation.md and "
-        "https://huggingface.co/molbal/krea2-gguf."
+        "Krea GGUF uses the pinned Molbal adapter and loader; the stock city96 "
+        "path rejects this architecture. For the Krea 2 RAW BF16 checkpoint, "
+        "Q4_0 is the user-approved GGUF sweet spot and Q5_1 is an additional "
+        "approved render. Source: docs/krea2-raw-compression-qualification-2026-12-09.md."
     ),
 }
 
@@ -1069,7 +1063,30 @@ def build_support_table() -> list[dict]:
             if instance.arch == 'ernie_image' and format_key == 'INT8_MIXED':
                 row[f'{format_key}__scope'] = 'BigLoveEryn1 / native CPU load'
             if instance.arch == 'krea2' and format_key == 'GGUF':
-                row[f'{format_key}__scope'] = 'Requires molbal · tests pending'
+                row[format_key] = SUPPORT_CAUTION
+                row[f'{format_key}__scope'] = 'Q4_0 / molbal loader'
+                row[f'{format_key}__format'] = 'Q4_0'
+                row[f'{format_key}__reason'] = (
+                    'Krea 2 RAW BF16: Q4_0 GGUF is the user-selected storage/quality '
+                    'sweet spot (8,316,720,160 bytes versus 26,283,332,608 bytes BF16); '
+                    'the motif remained stable and the user approved it. Q5_1 was also '
+                    'rendered and approved (10,660,189,216 bytes). Q8_0 was an exploratory '
+                    'render only and is not required for the selected route. GGUF requires '
+                    'the pinned Molbal loader; stock city96 rejects Krea2. Older separate '
+                    'Lustify Q4_0 runs used a reconstructed F16 from an INT8 ConvRot source, '
+                    'not an unquantized-original comparison. Four successful renders had '
+                    'shared mosaic texture. Source: docs/krea2-raw-compression-qualification-2026-12-09.md '
+                    'and docs/krea2-render-validation.md.')
+            if instance.arch == 'krea2' and format_key in ('NVFP4', 'NVFP4_MIXED'):
+                size = '7,217,122,456' if format_key == 'NVFP4' else '8,810,461,264'
+                row[format_key] = SUPPORT_VERIFIED
+                row[f'{format_key}__scope'] = 'Krea 2 RAW / motif approved'
+                row[f'{format_key}__reason'] = (
+                    f'Krea 2 RAW BF16, same saved workflow and seed: {format_key} '
+                    f'file is {size} bytes versus 26,283,332,608-byte BF16 source. '
+                    'The user approved the stable motif. Evidence is scoped to this '
+                    'checkpoint, workflow and seed; no VRAM claim. Source: '
+                    'docs/krea2-raw-compression-qualification-2026-12-09.md.')
         rows.append(row)
     rows.sort(key=lambda r: r["display_name"])
     return rows
@@ -1093,25 +1110,6 @@ def build_workbench_support_tables() -> dict:
             key = row.get('arch', row.get('family'))
             row['id'] = key
             row['display_name'] = row['display_name'].rsplit(' (', 1)[0].replace(' Family', '').replace('Lumina-Image 2.0', 'Lumina 2.0')
-            if key == 'krea2':
-                # Native city96 stays guarded; evidence belongs to the molbal path.
-                row['GGUF'] = SUPPORT_CAUTION
-                row['GGUF__scope'] = 'Q4_0 / molbal loader'
-                row['GGUF__format'] = 'Q4_0'
-                row['GGUF__reason'] = (
-                    'Lustify Krea 2, Q4_0 via the pinned molbal adapter/loader: two '
-                    'same-seed cat/hat and dog/scarf comparisons produced usable images '
-                    'with small changes in eyes, muzzle, fur and scarf detail versus the '
-                    'installed INT8 ConvRot source. A temporary reconstructed F16 source '
-                    'was used for export; this is not an unquantized-original comparison. '
-                    'ComfyUI 0.38.0, Kitchen 0.2.36, RTX 5080; 512px, eight Euler/simple '
-                    'steps, CFG 1, seed 1212121. Four successful renders, but both source and '
-                    'GGUF had shared mosaic texture. A controlled 52-step source follow-up '
-                    'substantially reduced it; the original recipe is not a clean quality '
-                    'baseline. Raw/Turbo identity and a corrected quality comparison remain '
-                    'pending. Molbal loader '
-                    'required; other checkpoints/precisions, LoRA, forced offload and '
-                    'Linux remain untested. Source: docs/krea2-render-validation.md.')
             if key == 'lumina2':
                 row.update(id='lumina2_base', display_name='Z-Image Base / Lumina 2.0', precision_profile='auto')
                 # User review rejects the large motif changes at every saved stage.

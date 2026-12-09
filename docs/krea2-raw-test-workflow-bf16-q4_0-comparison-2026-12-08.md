@@ -1,5 +1,9 @@
 # Krea 2 RAW with the user's Testing WF
 
+The I: paths below are historical run locations. The user requested removal of
+the remaining Krea-specific test directory and conversion outputs after this
+documentation is pushed.
+
 Date: 2026-12-08. This is the corrected same-seed BF16/Q4_0 pair, using the
 user's `Krea 2 - Testing WF.json`. It supersedes the earlier simplified-workflow
 pair for image-quality assessment; that first pair had severe shared artifacts.
@@ -33,8 +37,9 @@ tested levels; this single seed does not locate a general threshold or prove
 that Q8_0 always matches BF16. The conceptual motif is preserved in these
 images, while exact composition is not. Q8_0 GGUF is 14,565,970,976 bytes.
 
-Run scripts, API records, logs and images are retained in the same test folder.
-The original model, previous diagnostic pair and final conversions remain intact.
+Run scripts, API records, logs and images were stored in the same test folder at
+run time; cleanup follows the documentation push. The original source model and
+user workflow on G: remain intact.
 
 ## Artifact cleanup
 

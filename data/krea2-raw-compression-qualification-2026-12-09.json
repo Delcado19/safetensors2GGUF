@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-09",
+  "scope": "Installed Krea 2 RAW BF16 diffusion checkpoint",
+  "criterion": "Converted model file is smaller than source; motif stability judged by user. VRAM is out of scope.",
+  "source": {
+    "filename": "krea2_raw_bf16.safetensors",
+    "bytes": 26283332608,
+    "sha256": "f99bb0ff8e362b77342bc4994e0c50906fe7ef7074864b181b7d48d2fa6d03d7"
+  },
+  "conversions": [
+    {"filename": "krea2_raw_bf16_q4_0_2026-12-08.gguf", "format": "Q4_0", "container": "GGUF", "bytes": 8316720160, "selected": true, "decision": "Preferred sweet spot; motif approved"},
+    {"filename": "krea2_raw_bf16_q5_1_2026-12-09.gguf", "format": "Q5_1", "container": "GGUF", "bytes": 10660189216, "selected": true, "decision": "Additional render approved"},
+    {"filename": "krea2_raw_bf16_nvfp4_2026-12-09.safetensors", "format": "NVFP4", "container": "Safetensors", "bytes": 7217122456, "selected": true, "decision": "Motif stable; approved"},
+    {"filename": "krea2_raw_bf16_nvfp4_mixed_2026-12-09.safetensors", "format": "NVFP4_MIXED", "container": "Safetensors", "bytes": 8810461264, "selected": true, "decision": "Motif stable; approved"},
+    {"filename": "krea2_raw_bf16_q8_0_2026-12-08.gguf", "format": "Q8_0", "container": "GGUF", "bytes": 14565970976, "selected": false, "decision": "Exploratory; unnecessary for selected route"},
+    {"filename": "krea2_raw_bf16_q5_0_2026-12-08.gguf", "format": "Q5_0", "container": "GGUF", "bytes": 9879032864, "selected": false},
+    {"filename": "krea2_raw_bf16_FP8_fixed_lastmodulation_2026-12-08.safetensors", "format": "FP8_FIXED", "container": "Safetensors", "bytes": 12825025656, "selected": false},
+    {"filename": "krea2_raw_bf16_fp8_mixed_2026-12-08.safetensors", "format": "FP8_MIXED", "container": "Safetensors", "bytes": 14128290288, "selected": false},
+    {"filename": "krea2_raw_bf16_INT8_fixed_lastmodulation_2026-12-08.safetensors", "format": "INT8_FIXED", "container": "Safetensors", "bytes": 12832507360, "selected": false},
+    {"filename": "krea2_raw_bf16_INT8_MIXED_2026-12-08.safetensors", "format": "INT8_MIXED", "container": "Safetensors", "bytes": 14135058728, "selected": false}
+  ],
+  "workflow": {
+    "filename": "Krea 2 - Testing WF.json",
+    "sha256": "9dfa6781c51d77c6359eb3dfcd0459275cd4e52bf6c58905a47c2eaa629ddb72",
+    "seed": 5708343898117045,
+    "width": 768,
+    "height": 1344,
+    "steps": 25,
+    "cfg": 3.5,
+    "sampler": "er_sde",
+    "scheduler": "beta",
+    "shift": 4.0,
+    "sampling": "flow"
+  },
+  "renders": [
+    {"variant": "BF16", "bytes": 1427446, "sha256": "6cdcb2909bad3ea7da19ec7dacbd5eddf5522908119cd824072675c5a8864d6c"},
+    {"variant": "NVFP4", "seconds": 93.42, "bytes": 1376305, "sha256": "4c84a2e807a88cb6e74a0f54b9f7b95b8869edc8d606737098e832c7e5b94285", "prompt_id": "d908548b-e8fa-44df-96db-7b8c4c10dd1a"},
+    {"variant": "NVFP4_MIXED", "seconds": 93.7, "bytes": 1355297, "sha256": "17d00cfdfb2b4783f482dc05b7e88402c86798021ac0f9590925f9783f45b0db", "prompt_id": "181ec8cd-8da0-4d09-9776-a892e6c0fb3f"},
+    {"variant": "Q5_1", "loader": "Pinned Molbal ComfyUI-GGUF UnetLoaderGGUF", "seconds": 132.62, "bytes": 1409272, "sha256": "04e9c0f76ca03791dca19a8bbe2ee26fe20596a32b6204bfcb9f05e8386e9cd0", "prompt_id": "ea42f9e6-2fe0-45db-b9b1-4c2403d08356", "execution_note": "Pixaroma latent, seed and output helpers replayed with ComfyUI core nodes using saved workflow values"},
+    {"variant": "Q4_0", "seed": 684225190733, "width": 1024, "height": 1024, "seconds": 104.29, "loader": "Pinned Molbal ComfyUI-GGUF UnetLoaderGGUF", "prompt_id": "e2b086c5-3a98-4b62-aa63-796a51d5e1c1", "workflow_note": "2026-12-08 Testing WF settings; separate revision from 2026-12-09 runs", "user_approved": true}
+  ],
+  "cleanup": {
+    "i_drive_krea_specific_test_directories": ["tests/krea2-raw-molbal-2026-12-08", "tests/krea2-testing-wf-literal-2026-12-09"],
+    "i_drive_krea_conversion_outputs": 10,
+    "shared_flux3_vendor_snapshots_and_mixed_scope_audits_preserved": true
+  }
+}

@@ -252,9 +252,13 @@ their existing spellings for compatibility.
 Krea GGUF now uses the project-owned pinned molbal source. Inspect the source
 to expose FP16/BF16/Q8_0/Q5_1/Q5_0/Q4_1/Q4_0, then choose explicitly. No
 llama-quantize or upstream fetch is required for these exports. A Krea-capable
-ComfyUI core and molbal loader are required. Q4_0 has a two-prompt render test
-with visible drift versus one installed INT8 ConvRot checkpoint; other scopes
-remain untested. See [runtime evidence](docs/krea2-render-validation.md) and
+ComfyUI core and molbal loader are required. For the tested Krea 2 RAW BF16
+checkpoint, Q4_0 is the user-approved GGUF sweet spot; Q5_1 is an additional
+approved render. Native NVFP4 and NVFP4_MIXED renders also preserved the motif
+and were approved. All four outputs are smaller than the 26,283,332,608-byte
+BF16 source. Q8_0 was explored but is not needed for the selected GGUF route.
+See [qualification and file sizes](docs/krea2-raw-compression-qualification-2026-12-09.md),
+[legacy runtime evidence](docs/krea2-render-validation.md) and
 [adapter restrictions](docs/krea2-backend-preparation.md).
 
 ### Python environment

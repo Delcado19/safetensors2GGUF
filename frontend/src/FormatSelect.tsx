@@ -35,7 +35,7 @@ export function FormatSelect({
       ? ["F16", "F32", "BF16"].includes(value)
         ? `Floating-point GGUF. ${formatName(value)} uses the internal GGUF type ${value}.`
         : /^Q[45]_[01]$/.test(value)
-          ? `GGUF ${value}. Krea uses the pinned streaming converter and requires a matching molbal loader. Q4_0 has a scoped render test with visible drift; this does not validate every model or precision.`
+          ? `GGUF ${value}. For Krea 2 RAW, Q4_0 is the user-approved sweet spot; Q5_1 is an additional approved render. Both require the pinned Molbal loader. Evidence covers one checkpoint and workflow; it does not qualify other Krea precisions.`
           : `GGUF ${value}. Q8_0 is written directly; K-quants use llama-quantize by default; FLUX Q6_K/Q5_K_M also offer an experimental Python backend. Bit width alone does not predict visual fidelity.`
       : (
           {

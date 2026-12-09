@@ -1,5 +1,9 @@
 # Krea 2 RAW fixed FP8 and INT8 comparison
 
+I: paths below are historical run locations. The user requested that remaining
+Krea-specific test folders and conversion outputs be removed after this
+documentation is pushed.
+
 Date: 2026-12-08. The BF16 source was converted to native ComfyUI Safetensors
 FP8 and INT8 after protecting `last.modulation.lin` from scaled quantization.
 Both outputs were accepted by the isolated native `UNETLoader` and rendered
@@ -40,8 +44,9 @@ collapse. This is one seed and one RAW checkpoint; it does not establish a
 general fidelity threshold or VRAM reduction. No second BF16 render was made.
 
 Immutable run details are in
-`data/krea2-fixed-fp8-int8-render-comparison-2026-12-08.json`; the per-run API
-records and images are under `I:\safetensors2GGUF\tests\krea2-raw-molbal-2026-12-08`.
+`data/krea2-fixed-fp8-int8-render-comparison-2026-12-08.json`; per-run API
+records and image copies were stored under `I:\safetensors2GGUF\tests\krea2-raw-molbal-2026-12-08`
+at run time; cleanup follows the documentation push.
 
 ## Artifact cleanup
 
