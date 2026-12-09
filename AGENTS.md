@@ -81,6 +81,8 @@ the I: requirement applies to this workstation.
 
 ## Runtime test defaults
 
+For requested visual comparisons, follow `docs/comfyui-render-comparison-runbook.md`.
+
 Native `INT4_CONVROT_MIXED` is a production diffusion safetensors target.
 Keep eligibility/planning/writing consistent and preserve source precision on
 fallback. Use `scripts/check_int4_native.py` with the installed ComfyUI Python

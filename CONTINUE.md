@@ -159,7 +159,10 @@ is the separate path with measured encoder memory savings.
   associated complete JSON/CSV audit snapshot: 225 files, originally 82 candidates after
   deferring 114 LoRAs, 14 upscalers and separating 15 quarantined entries.
   Confirmed first gaps are unknown MOSS diffusion and hybrid Qwen3.5 encoder
-  misclassification. Anima variant contracts, full
+  misclassification. The DaSiWa Anima v2 diffusion and Qwen3-0.6B-Base
+  encoder comparisons are recorded in
+  [Anima render validation](docs/anima-render-validation-2026-12-09.md).
+  Other Anima variant contracts, full
   Wan video qualification and GGUF application inputs follow. This is static
   evidence, not 82 working quantization routes. Matching output loaders and
   local hardware feasibility are gates. Target consumer gaming GPUs (16 GB main

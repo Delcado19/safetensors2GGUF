@@ -37,7 +37,7 @@ MODEL_DISPLAY_NAMES: dict[str, str] = {
     "sd3": "Stable Diffusion 3 / 3.5 (sd3)",
     "aura": "AuraFlow (aura)",
     "hidream": "HiDream-I1 (hidream)",
-    "cosmos": "Cosmos-Predict2 (cosmos)",
+    "cosmos": "Anima / Cosmos-Predict2 (cosmos)",
     "ltxv": "LTX-Video (ltxv)",
     "hyvid": "HunyuanVideo (hyvid)",
     "wan": "Wan Family (wan)",
@@ -174,6 +174,12 @@ _COMPANION_CONSTRUCTION_NOTES = {
 def text_encoder_support_reason(family: str, format_key: str) -> str | None:
     """Tooltip text for a text-encoder support-table cell, or None if the
     cell needs no extra explanation beyond its symbol."""
+    if family == 'qwen3-0.6b':
+        source = ' Source: docs/anima-render-validation-2026-12-09.md.'
+        if format_key == 'F16_MIXED':
+            return 'Output rejected by the size guard: 2,512 additional header bytes, identical tensor payload size. No render.' + source
+        route = ' Q4_K_M only, via CLIPLoaderGGUF with Qwen/Qwen3-0.6B metadata.' if format_key == 'GGUF' else ''
+        return 'User-approved render with Qwen3-0.6B-Base and DaSiWa Anima in BF16.' + route + source
     if format_key == 'GGUF' and family in {'clip-l', 'clip-bigg', 'qwen2.5-vl-7b', 'qwen3-vl', 'minimax-music3'}:
         reason = 'Original-key GGUF requires S2GGUFTextEncoderLoader, which retains vision and reconstructs weights in CPU RAM. Runtime inference remains untested; historical stock-loader failures do not qualify this new route.'
         if family in _COMPANION_CONSTRUCTION_NOTES:
@@ -563,6 +569,10 @@ def support_level(arch_key: str, keys_hiprec_nonempty: bool, format_key: str) ->
       cleanly, so this reads as prompt-dependent severity of an accepted
       tradeoff, not a bug.
     """
+    if arch_key == 'cosmos' and format_key in dict(TABLE_FORMATS).values():
+        if format_key in {'INT4_CONVROT_MIXED', 'NVFP4', 'NVFP4_MIXED'}:
+            return SUPPORT_BAD
+        return SUPPORT_VERIFIED
     if arch_key in {'flux3', 'ernie_image', 'ideogram', 'ltxv_upscaler', 'minimax_h3', 'minimax_h3_vae', 'minimax_music3', 'qwen_image21'}:
         # Export/fixture qualification does not constitute native runtime evidence.
         return SUPPORT_UNKNOWN
@@ -636,10 +646,12 @@ TEXT_ENCODER_TABLE_FORMATS: list[tuple[str, str]] = [
     # SUPPORT_VERIFIED for this column, mirroring TABLE_FORMATS' own F16
     # column for diffusion models.
     (_format_header_label("F16"), "F16"),
+    (_format_header_label("F16_MIXED"), "F16_MIXED"),
     (_format_header_label("FP8"), "FP8"),
     (_format_header_label("FP8_MIXED"), "FP8_MIXED"),
     (_format_header_label("INT8"), "INT8"),
     (_format_header_label("INT8_MIXED"), "INT8_MIXED"),
+    (_format_header_label("INT4_CONVROT_MIXED"), "INT4_CONVROT_MIXED"),
     (_format_header_label("NVFP4"), "NVFP4"),
     (_format_header_label("NVFP4_MIXED"), "NVFP4_MIXED"),
 ]
@@ -648,6 +660,7 @@ TEXT_ENCODER_TABLE_FORMATS: list[tuple[str, str]] = [
 # _FAMILY_SIGNATURES in text_encoder_convert.py). Format matches
 # MODEL_DISPLAY_NAMES above: "<public name> (<short name>)".
 TEXT_ENCODER_FAMILY_DISPLAY_NAMES: dict[str, str] = {
+    'qwen3-0.6b': 'Qwen3 0.6B Base / Anima (qwen3-0.6b)',
     'qwen3-vl': 'Qwen3-VL Full encoder (qwen3-vl)',
     'minimax-music3': 'MiniMax Music 3 Text (minimax-music3)',
     "qwen3-4b": "Qwen3 4B — Z-Image / FLUX.2 klein 4B (qwen3-4b)",
@@ -672,6 +685,14 @@ TEXT_ENCODER_FAMILY_DISPLAY_NAMES: dict[str, str] = {
 # unquantized F16 baseline too (see CHANGELOG's "Corrected" entry), so it's
 # base-model prompt-adherence noise, not evidence against any format here.
 _TE_RENDER_VERIFIED: set[tuple[str, str]] = {
+    ('qwen3-0.6b', 'GGUF'),
+    ('qwen3-0.6b', 'FP8'),
+    ('qwen3-0.6b', 'FP8_MIXED'),
+    ('qwen3-0.6b', 'INT8'),
+    ('qwen3-0.6b', 'INT8_MIXED'),
+    ('qwen3-0.6b', 'INT4_CONVROT_MIXED'),
+    ('qwen3-0.6b', 'NVFP4'),
+    ('qwen3-0.6b', 'NVFP4_MIXED'),
     ("qwen3-4b", "GGUF"),
     ("qwen3-4b", "FP8"),
     ("qwen3-4b", "FP8_MIXED"),
@@ -1028,6 +1049,10 @@ def build_text_encoder_support_table() -> list[dict]:
             # Construction is useful evidence but cannot promote an unrendered route.
             row['GGUF__scope'] = 'Q4_K_M / CPU construction'
             row['GGUF__format'] = 'Q4_K_M'
+        if family == 'qwen3-0.6b':
+            row['GGUF__scope'] = 'Q4_K_M / CLIPLoaderGGUF'
+            row['GGUF__format'] = 'Q4_K_M'
+            row['F16_MIXED__label'] = 'Rejected by size guard'
         rows.append(row)
     rows.sort(key=lambda r: r["display_name"])
     return rows
@@ -1053,6 +1078,18 @@ def build_support_table() -> list[dict]:
         for _, format_key in TABLE_FORMATS:
             row[format_key] = support_level(instance.arch, sensitive, format_key)
             row[f"{format_key}__reason"] = support_reason(instance.arch, format_key)
+            if instance.arch == 'cosmos':
+                row[f'{format_key}__scope'] = 'DaSiWa Anima v2 / fixed seed'
+                result = 'User approved the rendered image.'
+                if row[format_key] == SUPPORT_BAD:
+                    result = 'Rendered successfully, but the user rejected its soft, unfinished appearance.'
+                if format_key == 'GGUF':
+                    row['GGUF__format'] = 'Q4_K_M'
+                    row['GGUF__scope'] = 'Q4_K_M / UnetLoaderGGUF'
+                row[f'{format_key}__reason'] = (
+                    'DaSiWa-ANIMA-ObsidianArchives-v2, BF16 reference. ' + result
+                    + ' Source: docs/anima-render-validation-2026-12-09.md.'
+                )
             if instance.arch == 'lumina2' and format_key == 'NVFP4_MIXED':
                 row[f'{format_key}__scope'] = 'Profile-dependent drift'
             if instance.arch == 'qwen_image' and format_key == 'GGUF':

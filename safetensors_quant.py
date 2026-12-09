@@ -514,6 +514,12 @@ def is_hiprec_st(key: str, data: torch.Tensor, model_arch, old_dtype: torch.dtyp
     return _is_hiprec_shape(key, tuple(data.shape), old_dtype, model_arch)
 
 
+def _keep_nvfp4_tensor_in_f16(key: str, model_arch) -> bool:
+    return key.endswith(getattr(model_arch, "keys_no_nvfp4", ())) or any(
+        part in key for part in getattr(model_arch, "keys_shape_critical", [])
+    )
+
+
 def plan_tensor_output(
     key: str,
     shape: tuple[int, ...],
@@ -592,7 +598,7 @@ def plan_tensor_output(
         return entries, layer_conf
 
     if base == "NVFP4":
-        if shape_critical or shape[-1] % 16 != 0:
+        if _keep_nvfp4_tensor_in_f16(key, model_arch) or shape[-1] % 16 != 0:
             return [(key, "F16", tuple(shape))], None
         out_f, in_f = shape
         k_blocks = in_f // 16
@@ -749,7 +755,7 @@ def quantize_tensor_st(
         # corrupts the inferred config and crashes model loading downstream —
         # confirmed for Lumina2/Z-Image's cap_embedder.1.weight against a live
         # ComfyUI install (docs/issues_analysis.md #9).
-        if any(x in key for x in getattr(model_arch, "keys_shape_critical", [])):
+        if _keep_nvfp4_tensor_in_f16(key, model_arch):
             return {key: data.to(torch.float16)}
 
         try:

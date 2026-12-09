@@ -39,6 +39,7 @@ class ModelTemplate:
     # dequantization. Keep them out of scaled/packed Safetensors formats in every
     # mode: FP8/INT8 scales would be ignored, while NVFP4 can also change shape.
     keys_shape_critical = []
+    keys_no_nvfp4 = ()
 
     def handle_nd_tensor(self, key, data):
         """Handle tensors exceeding MAX_TENSOR_DIMS dimensions.
@@ -185,6 +186,8 @@ class CosmosPredict2(ModelTemplate):
     # extra_pos_embedder.pos_emb_{h,w,t} are direct Parameters too, so no scaled
     # Safetensors loader can restore them.
     keys_shape_critical = ["x_embedder.proj.1.weight", "extra_pos_embedder.pos_emb_"]
+    # ComfyUI's Anima embedding loads FP8/INT8, but cannot unpack NVFP4.
+    keys_no_nvfp4 = ("llm_adapter.embed.weight",)
 
 
 class ModelQwenImage(ModelTemplate):

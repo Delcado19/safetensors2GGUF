@@ -1,0 +1,481 @@
+{
+  "date": "2026-12-09",
+  "workflow": {
+    "8": {
+      "inputs": {
+        "samples": [
+          "19",
+          0
+        ],
+        "vae": [
+          "15",
+          0
+        ]
+      },
+      "class_type": "VAEDecode",
+      "_meta": {
+        "title": "VAE Decode",
+        "cnr_id": "comfy-core",
+        "ver": "0.3.40"
+      }
+    },
+    "11": {
+      "inputs": {
+        "text": "long forgotten art created by undead artist illustrating  @bismuthstyle and @sakimichan, big long brushstrokes of  japanese traditional art, brush and ink, rough sketch, one point red ink, spattering,\n1girl mage hair, samurai, holding katana, taking action, fighting stance, face focus, spot color, one arm stretched out toward viewer, kote, dougi, A moment of silence,and she's about to slash the sword, dynamism , reaching for viewer, red Blood spatters as the sword comes down.\n, tribute to the death and decay. miserable art of the damned. wretched and decaying world. best quality, high resolution...",
+        "clip": [
+          "65",
+          1
+        ]
+      },
+      "class_type": "CLIPTextEncode",
+      "_meta": {
+        "title": "📝 CLIP Text Encode (Positive Prompt)",
+        "cnr_id": "comfy-core",
+        "ver": "0.3.65"
+      }
+    },
+    "12": {
+      "inputs": {
+        "text": "worst quality, low quality, score_1, score_2, score_3, blurry, jpeg artifacts, split view, , alive, playful, living. low quality, low resolution",
+        "clip": [
+          "45",
+          0
+        ]
+      },
+      "class_type": "CLIPTextEncode",
+      "_meta": {
+        "title": "📝 CLIP Text Encode (Negative Prompt)",
+        "cnr_id": "comfy-core",
+        "ver": "0.3.65"
+      }
+    },
+    "15": {
+      "inputs": {
+        "vae_name": "Krea 2 - Qwen Image Edit 2509\\qwen_image_vae.safetensors"
+      },
+      "class_type": "VAELoader",
+      "_meta": {
+        "title": "Load VAE",
+        "cnr_id": "comfy-core",
+        "ver": "0.3.40"
+      }
+    },
+    "19": {
+      "inputs": {
+        "seed": 558045531390184,
+        "steps": 20,
+        "cfg": 4,
+        "sampler_name": "euler_ancestral",
+        "scheduler": "simple",
+        "denoise": 1,
+        "model": [
+          "65",
+          0
+        ],
+        "positive": [
+          "11",
+          0
+        ],
+        "negative": [
+          "12",
+          0
+        ],
+        "latent_image": [
+          "28",
+          0
+        ]
+      },
+      "class_type": "KSampler",
+      "_meta": {
+        "title": "🔧 KSampler",
+        "cnr_id": "comfy-core",
+        "ver": "0.3.40"
+      }
+    },
+    "28": {
+      "inputs": {
+        "width": 832,
+        "height": 1216,
+        "batch_size": 1
+      },
+      "class_type": "EmptyLatentImage",
+      "_meta": {
+        "title": "Empty Latent Image",
+        "cnr_id": "comfy-core",
+        "ver": "0.3.40"
+      }
+    },
+    "45": {
+      "inputs": {
+        "clip_name": "Anima\\Josiefied-Qwen3-0.6B-abliterated-v1.safetensors",
+        "type": "stable_diffusion",
+        "device": "default"
+      },
+      "class_type": "CLIPLoader",
+      "_meta": {
+        "title": "Load CLIP",
+        "cnr_id": "comfy-core",
+        "ver": "0.11.0"
+      }
+    },
+    "65": {
+      "inputs": {
+        "__lm_autocomplete_meta_text": {
+          "version": 1,
+          "textWidgetName": "text"
+        },
+        "text": "<lora:Anima/anima_classica_comfy:0.50> <lora:Anima/Fezat1:0.50> <lora:Anima/The-Look-Anima3-800:0.80>",
+        "loras": {
+          "__value__": [
+            {
+              "name": "Anima/anima_classica_comfy",
+              "strength": "0.50",
+              "active": true,
+              "expanded": false,
+              "clipStrength": "0.50",
+              "selected": false,
+              "locked": false
+            },
+            {
+              "name": "Anima/Fezat1",
+              "strength": "0.50",
+              "active": true,
+              "expanded": false,
+              "clipStrength": "0.50",
+              "selected": false,
+              "locked": false
+            },
+            {
+              "name": "Anima/The-Look-Anima3-800",
+              "strength": "0.80",
+              "active": true,
+              "expanded": false,
+              "clipStrength": "0.80",
+              "selected": false,
+              "locked": false
+            }
+          ]
+        },
+        "model": [
+          "70",
+          0
+        ],
+        "clip": [
+          "45",
+          0
+        ]
+      },
+      "class_type": "Lora Loader (LoraManager)",
+      "_meta": {
+        "title": "Lora Loader (LoraManager)",
+        "cnr_id": "comfyui-lora-manager",
+        "ver": "e67a017e3e152dcc276da3c4ac9386ad2b603fde"
+      }
+    },
+    "70": {
+      "inputs": {
+        "unet_name": "Anima\\DaSiWa-ANIMA-ObsidianArchives-v2.safetensors",
+        "weight_dtype": "default"
+      },
+      "class_type": "UNETLoader",
+      "_meta": {
+        "title": "Load Diffusion Model",
+        "cnr_id": "comfy-core",
+        "ver": "0.45.0"
+      }
+    },
+    "72": {
+      "inputs": {
+        "path_template": "Anima-Base-Comparison/%FILENAME%",
+        "model_source": "Friendly",
+        "clip_source": "Friendly",
+        "filename_datetime": "Anima-Base-BF16",
+        "collision_mode": "increment",
+        "detection_info": "Verbose",
+        "export_workflow_metadata": true,
+        "subfolder": "",
+        "model_folder": "",
+        "clip_folder": "",
+        "image_format": "PNG",
+        "image_quality": 95,
+        "loader_priority": "Nearest",
+        "save_mode": "Save",
+        "counter_digits": 3,
+        "counter_start": 1,
+        "step_preview": false,
+        "images": [
+          "8",
+          0
+        ]
+      },
+      "class_type": "SaveImageClean",
+      "_meta": {
+        "title": "Save Image Organized",
+        "cnr_id": "save-image-organized",
+        "ver": "7810a6bc6f97887d8dde789215dc8b72a066a4cd"
+      }
+    }
+  },
+  "artifacts": [
+    {
+      "filename": "Anima - Base WF.json",
+      "bytes": 5643,
+      "sha256": "1d3ad494447c0b7eb9281f75a3534841013b799233b23f5792c78f79efd5786a"
+    },
+    {
+      "filename": "DaSiWa-ANIMA-ObsidianArchives-v2.safetensors",
+      "bytes": 4182243200,
+      "sha256": "b2f482280f140372e85f72d56202c9b498044c03d834d789e6d0ae509d24e9e3"
+    },
+    {
+      "filename": "Qwen3-0.6B-Base.safetensors",
+      "bytes": 1192135096,
+      "sha256": "cd2a512003e2f9f3cd3c32a9c3573f820bb28c940f73c57b1ddaa983d9223eba"
+    },
+    {
+      "filename": "Josiefied-Qwen3-0.6B-abliterated-v1.safetensors",
+      "bytes": 1192135096,
+      "sha256": "538d7e689b6a57aed42139298d88a3876634e2dd583a3f6b5c381ba60c640e67"
+    },
+    {
+      "filename": "DaSiWa-ANIMA-ObsidianArchives-v2-F16.safetensors",
+      "bytes": 4182221000,
+      "sha256": "6b59feb6552a0d84e7e3755f7bb5e6b207087d5ed4ddff84c9f1928bf318383b"
+    },
+    {
+      "filename": "DaSiWa-ANIMA-ObsidianArchives-v2-F16_MIXED.safetensors",
+      "bytes": 4182221240,
+      "sha256": "4260432960d065cf09236b468480d2c0faab751aadeecc8a03daff14bb9ffe17"
+    },
+    {
+      "filename": "DaSiWa-ANIMA-ObsidianArchives-v2-FP8.safetensors",
+      "bytes": 2091619644,
+      "sha256": "4eece7259699e0b0cb9ed2d458404d9fed58d082f23a2e562281f900e2a11391"
+    },
+    {
+      "filename": "DaSiWa-ANIMA-ObsidianArchives-v2-FP8_MIXED.safetensors",
+      "bytes": 2244557408,
+      "sha256": "4aee5f20ce63d08428111f41980a5d147b6ddbb96d37a065c0a1fcc9c7a119e9"
+    },
+    {
+      "filename": "DaSiWa-ANIMA-ObsidianArchives-v2-INT4_CONVROT_MIXED.safetensors",
+      "bytes": 1280809168,
+      "sha256": "cdba54d664528df48acfe31b08bb4368dec6b70b2a398a4b010b03b30934687b"
+    },
+    {
+      "filename": "DaSiWa-ANIMA-ObsidianArchives-v2-INT8.safetensors",
+      "bytes": 2097258488,
+      "sha256": "4ea43d15b5d2822e956ff7dd386f4bf3b35250093af1f282f5f7b662261df967"
+    },
+    {
+      "filename": "DaSiWa-ANIMA-ObsidianArchives-v2-INT8_MIXED.safetensors",
+      "bytes": 2249693192,
+      "sha256": "65965a5acf86a7546d68d29d00b8d65819198e49d6dcb46480078e665ea99a8c"
+    },
+    {
+      "filename": "DaSiWa-ANIMA-ObsidianArchives-v2-NVFP4-fixed.safetensors",
+      "bytes": 1224229168,
+      "sha256": "9f36c8dae856140fc8e092f8b54a4c74e86f7c898d1d3eecb25daebd2dc5db71"
+    },
+    {
+      "filename": "DaSiWa-ANIMA-ObsidianArchives-v2-NVFP4.safetensors",
+      "bytes": 1176937068,
+      "sha256": "d2c4add013743c7f22f713b5df5351e694f28570488f7a09f510889a190fe6df"
+    },
+    {
+      "filename": "DaSiWa-ANIMA-ObsidianArchives-v2-NVFP4_MIXED-block0-BF16.safetensors",
+      "bytes": 1496314712,
+      "sha256": "0880a5d4b9e7fc77e2022fccf4b0ac0f8729d8de6e3e174d5d17558c63d8dafe"
+    },
+    {
+      "filename": "DaSiWa-ANIMA-ObsidianArchives-v2-NVFP4_MIXED-block1-AdaLN-BF16.safetensors",
+      "bytes": 1405877912,
+      "sha256": "b0ff4a89a95f639f8e6d1b1016ea20c5939bcb0054a50c5e10141ce617e2e529"
+    },
+    {
+      "filename": "DaSiWa-ANIMA-ObsidianArchives-v2-NVFP4_MIXED.safetensors",
+      "bytes": 1396836112,
+      "sha256": "f32b3cb5f4fd6374c41d15d28f6cc98873723494391253fe6e1189cd93ac75c8"
+    },
+    {
+      "filename": "DaSiWa-ANIMA-ObsidianArchives-v2-Q4_K_M.gguf",
+      "bytes": 1421648000,
+      "sha256": "bac9136b1ce507292e4afbe997f9c5ec28f3f655c71eb271c28a53c1cbdbd4a6"
+    },
+    {
+      "filename": "Qwen3-0.6B-Base-F16.safetensors",
+      "bytes": 1192137496,
+      "sha256": "3d949314dfbdc182dad2074435a6cfa5ad909f58038c746abe56aed3a9804c7c"
+    },
+    {
+      "filename": "Qwen3-0.6B-Base-FP8.safetensors",
+      "bytes": 751912480,
+      "sha256": "2f5df1852b58dae66ee780a2a10a5836833ddac9e2edb4cc0b4b43c28508309c"
+    },
+    {
+      "filename": "Qwen3-0.6B-Base-FP8_MIXED.safetensors",
+      "bytes": 751781520,
+      "sha256": "42ba1ad834caa15d97bbd68941fce37bedc023eba2090ccf3eb6faf50ab0ecf2"
+    },
+    {
+      "filename": "Qwen3-0.6B-Base-INT4_CONVROT_MIXED.safetensors",
+      "bytes": 532958832,
+      "sha256": "274131295572d5022fd65b750d00ede34792470851d000dbdd3287281746b935"
+    },
+    {
+      "filename": "Qwen3-0.6B-Base-INT8.safetensors",
+      "bytes": 753290304,
+      "sha256": "1734cedf5756c3f91520ffc8fe4e214b927f2f461a6149afb4e1cea98b901ff0"
+    },
+    {
+      "filename": "Qwen3-0.6B-Base-INT8_MIXED.safetensors",
+      "bytes": 753159344,
+      "sha256": "509c2406ed27ebb1deb68d19b5aa90cec29a14817a67fe7aa16e5c927a3906c1"
+    },
+    {
+      "filename": "Qwen3-0.6B-Base-NVFP4.safetensors",
+      "bytes": 559259888,
+      "sha256": "2d2428fcc36376cf861eae824dc81869476688fe658c8f9e2ed0b4a76ade3587"
+    },
+    {
+      "filename": "Qwen3-0.6B-Base-NVFP4_MIXED.safetensors",
+      "bytes": 559128936,
+      "sha256": "967f9d8c2fc56eb427554908f0e74ad6cb95a587a5cf8ca42314033b083e739a"
+    },
+    {
+      "filename": "Qwen3-0.6B-Base-Q4_K_M.gguf",
+      "bytes": 396704384,
+      "sha256": "ddcda785eab4d883685f9fe4e70cc72cb2caa8e6be4dd1d859b4ae6b27572f8d"
+    },
+    {
+      "filename": "Anima-Base-BF16.png",
+      "bytes": 1588350,
+      "sha256": "c52ebd681fe39512a674a7332cb65f980dd2554a7837c19b2ef324bf319d7cfb"
+    },
+    {
+      "filename": "Anima-Base-F16.png",
+      "bytes": 1569458,
+      "sha256": "41fb0499d57e87582e1b8d970b6bc4fe2082e2083cbdab999876092cc560b1de"
+    },
+    {
+      "filename": "Anima-Base-F16_MIXED.png",
+      "bytes": 1569470,
+      "sha256": "dad2c463710211cb1f64cdadabd34d5674b9302b5a67762df2671612d6522bc8"
+    },
+    {
+      "filename": "Anima-Base-FP8.png",
+      "bytes": 1650382,
+      "sha256": "0de401cfbf30dbb4142bccc73af6290495f3b6c2d71109a1c66e117eaf0a8c98"
+    },
+    {
+      "filename": "Anima-Base-FP8_MIXED.png",
+      "bytes": 1622774,
+      "sha256": "9aacadd7ead6dc06feffed5c55b9155c14a9b43371b314339fa2a2ebe170ee94"
+    },
+    {
+      "filename": "Anima-Base-INT4_CONVROT_MIXED.png",
+      "bytes": 2033225,
+      "sha256": "36f5166dd7440f8bfeaeca84a72a7fe814a9f6d62ff2fdeb25a62d18e017f859"
+    },
+    {
+      "filename": "Anima-Base-INT8.png",
+      "bytes": 1586969,
+      "sha256": "17ba22be4a23ee4bf207eef6a2a90476af00ff6d238da0171c62b872342055f5"
+    },
+    {
+      "filename": "Anima-Base-INT8_MIXED.png",
+      "bytes": 1606941,
+      "sha256": "004fd95fe8fa033ac825a491df802967018a065e9782dece5eb90acb945c8262"
+    },
+    {
+      "filename": "Anima-Base-NVFP4.png",
+      "bytes": 1717424,
+      "sha256": "3d41e72e0af33a6e6305a6be89b9a302efa087cafa052603878535c3001bde7f"
+    },
+    {
+      "filename": "Anima-Base-NVFP4_MIXED-block0-BF16.png",
+      "bytes": 1431062,
+      "sha256": "ff3e4617dddaa48560b9e8d8d8b1ff0bd8c1abcb0c4852150229fd24872c595c"
+    },
+    {
+      "filename": "Anima-Base-NVFP4_MIXED-block1-AdaLN-BF16.png",
+      "bytes": 1680343,
+      "sha256": "0787ca9648620ce27e76751514c32a5162f10310e7f614be5c9e7880d75a07d9"
+    },
+    {
+      "filename": "Anima-Base-NVFP4_MIXED.png",
+      "bytes": 1608051,
+      "sha256": "5ab11849dabbcfe4a62c74ec658c91e7fdf82b5d3458bacb3c04f8380f7e3260"
+    },
+    {
+      "filename": "Anima-Base-Q4_K_M.png",
+      "bytes": 1545917,
+      "sha256": "a4e2d55e4e6ab46c2496e8c764a2ba340c450a9e72299bc5179260d89af5a629"
+    },
+    {
+      "filename": "CyberRealistic-Anima-V8-BF16.png",
+      "bytes": 1792606,
+      "sha256": "79a01ef50166930b353c5ba753224a4f8fcf047eae2085fa37d6e03f23097df2"
+    },
+    {
+      "filename": "CyberRealistic-Anima-V8-NVFP4.png",
+      "bytes": 1545337,
+      "sha256": "5b367ff0be1662e09f8f92adbe9e49c22f36b238a2e5176367fe0f4edc811115"
+    },
+    {
+      "filename": "Anima-Qwen3-06B-BF16.png",
+      "bytes": 1586459,
+      "sha256": "ad6a58a3f3893b2bba83d38f53e2bd2b4a29707a3f7f8337bf2ec719fc99c00d"
+    },
+    {
+      "filename": "Anima-Qwen3-06B-F16.png",
+      "bytes": 1577915,
+      "sha256": "e9c8e5cd5bc0055f786877faf1fb7e5b9982e1cdc2aa79b05d5deefdef62446d"
+    },
+    {
+      "filename": "Anima-Qwen3-06B-FP8.png",
+      "bytes": 1586538,
+      "sha256": "233f649c7ebcf9d501fc459d888fc6ddb0d8af553967783f3ed7e221d97d08d6"
+    },
+    {
+      "filename": "Anima-Qwen3-06B-FP8_MIXED.png",
+      "bytes": 1586550,
+      "sha256": "67c6a45b7b094e852eb466f1a1c9dcb2b22500ae23ce6a792d2fd937008e0381"
+    },
+    {
+      "filename": "Anima-Qwen3-06B-INT4_CONVROT_MIXED.png",
+      "bytes": 1529116,
+      "sha256": "6d1be7b423f93b446dc9cedf8eb2bee18731fb6f8008809d6c57d9604f52d226"
+    },
+    {
+      "filename": "Anima-Qwen3-06B-INT8.png",
+      "bytes": 1542272,
+      "sha256": "314f63b941a9d8d7626563dc6518fb886454f047be73652ec07f473ff0bd1fb9"
+    },
+    {
+      "filename": "Anima-Qwen3-06B-INT8_MIXED.png",
+      "bytes": 1542284,
+      "sha256": "2dd7ee2e487e5467c4ef68f9486aed9e25d02d4ba661bf25f36fdf20f6d72678"
+    },
+    {
+      "filename": "Anima-Qwen3-06B-NVFP4.png",
+      "bytes": 1602787,
+      "sha256": "22141c32d417bf96bac365f3814cd0fc1a50019319dd5ca40193034bf490122b"
+    },
+    {
+      "filename": "Anima-Qwen3-06B-NVFP4_MIXED.png",
+      "bytes": 1602799,
+      "sha256": "4613c514990d76446c7dc89f5d10548058581e2eda7c867cdc22207518de0485"
+    },
+    {
+      "filename": "Anima-Qwen3-06B-Q4_K_M.png",
+      "bytes": 1538805,
+      "sha256": "29778a37559537adc7136a1ac46d04b46080464d8ab00fad8d1cb01213ee6eb5"
+    }
+  ],
+  "qwen3_06b_f16_mixed": {
+    "status": "size_guard_rejected",
+    "planned_bytes": 1192137608,
+    "source_bytes": 1192135096
+  }
+}

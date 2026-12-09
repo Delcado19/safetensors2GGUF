@@ -77,8 +77,12 @@ class TestSupportLevel:
             assert support_level(arch_key, True, "GGUF") == expected
             assert support_reason(arch_key, "GGUF") is not None
             row = next(r for r in build_support_table() if r["arch"] == arch_key)
-            assert row["GGUF"] == expected
-            assert row["GGUF__reason"] == support_reason(arch_key, "GGUF")
+            assert row["GGUF"] == (SUPPORT_CAUTION if arch_key == "krea2" else expected)
+            if arch_key == "krea2":
+                assert row["GGUF__format"] == "Q4_0"
+                assert "pinned Molbal loader" in row["GGUF__reason"]
+            else:
+                assert row["GGUF__reason"] == support_reason(arch_key, "GGUF")
 
     def test_gguf_reason_none_when_not_structurally_impossible(self):
         assert support_reason("qwen_image", "NVFP4") is None
@@ -110,15 +114,11 @@ class TestSupportLevel:
         assert support_level("lumina2", True, "F16") == SUPPORT_VERIFIED
         assert support_level("lumina2", True, "F16_MIXED") == SUPPORT_VERIFIED
 
-    def test_fp8_unknown_except_lumina2_and_flux(self):
-        # full_precision_matrix_mult=true fixes ComfyUI's compute path by
-        # code reading (comfy/utils.py, comfy/ops.py), but no FP8_MIXED
-        # output from this tool has ever been convert+load+render confirmed
-        # in ComfyUI on architectures other than lumina2/flux (see
-        # test_flux_fp8_int8_verified_render_tested below) -- UNKNOWN (never
-        # rendered), not VERIFIED, under the same bar INT8_MIXED is held to.
-        assert support_level("cosmos", True, "FP8_MIXED") == SUPPORT_UNKNOWN
-        assert support_level("cosmos", False, "FP8") == SUPPORT_UNKNOWN
+    def test_anima_diffusion_render_results(self):
+        for fmt in ("GGUF", "F16", "F16_MIXED", "FP8", "FP8_MIXED", "INT8", "INT8_MIXED"):
+            assert support_level("cosmos", True, fmt) == SUPPORT_VERIFIED
+        for fmt in ("NVFP4", "NVFP4_MIXED", "INT4_CONVROT_MIXED"):
+            assert support_level("cosmos", True, fmt) == SUPPORT_BAD
 
     def test_flux_fp8_int8_verified_render_tested(self):
         # FLUX.2 Klein 9B, 2026-08-12: 3 same-seed/prompt comparisons (5
@@ -178,7 +178,6 @@ class TestSupportLevel:
         # end-to-end (docs/issues_analysis.md #15; flux: see
         # test_flux_fp8_int8_verified_render_tested above).
         assert support_level("lumina2", True, "INT8_MIXED") == SUPPORT_VERIFIED
-        assert support_level("cosmos", True, "INT8_MIXED") == SUPPORT_UNKNOWN
 
     def test_plain_int8_bad_on_lumina2_unknown_elsewhere(self):
         # lumina2 has direct render-test evidence of corruption with plain
@@ -188,7 +187,6 @@ class TestSupportLevel:
         # (flux is the one exception -- render-tested clean, see
         # test_flux_fp8_int8_verified_render_tested above).
         assert support_level("lumina2", True, "INT8") == SUPPORT_BAD
-        assert support_level("cosmos", True, "INT8") == SUPPORT_UNKNOWN
 
     def test_nvfp4_bad_on_lumina2_verified_on_flux_unknown_elsewhere(self):
         # lumina2's original BAD verdict (full-image noise, #15) was from a
@@ -206,7 +204,6 @@ class TestSupportLevel:
         # alone.
         assert support_level("lumina2", True, "NVFP4") == SUPPORT_BAD
         assert support_level("lumina2", True, "NVFP4_MIXED") == SUPPORT_BAD
-        assert support_level("cosmos", False, "NVFP4_MIXED") == SUPPORT_UNKNOWN
         assert support_level("flux", True, "NVFP4") == SUPPORT_VERIFIED
         assert support_level("flux", True, "NVFP4_MIXED") == SUPPORT_VERIFIED
 
@@ -361,7 +358,10 @@ class TestBuildSupportTable:
             for _, format_key in TABLE_FORMATS:
                 if format_key == "GGUF":
                     continue
-                assert row[format_key] == SUPPORT_UNKNOWN
+                expected = SUPPORT_VERIFIED if arch_key == "krea2" and format_key in {
+                    "NVFP4", "NVFP4_MIXED",
+                } else SUPPORT_UNKNOWN
+                assert row[format_key] == expected
 
 class TestTextEncoderSupport:
     def test_companion_construction_does_not_claim_inference(self):
@@ -376,8 +376,16 @@ class TestTextEncoderSupport:
     def test_covers_gguf_and_safetensors_formats(self):
         keys = {key for _, key in TEXT_ENCODER_TABLE_FORMATS}
         assert keys == {
-            "GGUF", "F16", "FP8", "FP8_MIXED", "INT8", "INT8_MIXED", "NVFP4", "NVFP4_MIXED",
+            "GGUF", "F16", "F16_MIXED", "FP8", "FP8_MIXED", "INT8", "INT8_MIXED",
+            "INT4_CONVROT_MIXED", "NVFP4", "NVFP4_MIXED",
         }
+
+    def test_anima_text_encoder_render_results(self):
+        row = next(r for r in build_text_encoder_support_table() if r["family"] == "qwen3-0.6b")
+        for _, fmt in TEXT_ENCODER_TABLE_FORMATS:
+            assert row[fmt] == (SUPPORT_UNKNOWN if fmt == "F16_MIXED" else SUPPORT_VERIFIED)
+        assert row["GGUF__format"] == "Q4_K_M"
+        assert "size guard" in row["F16_MIXED__reason"]
 
     def test_headers_match_diffusion_table_convention(self):
         diffusion_labels = {key: label for label, key in TABLE_FORMATS}
@@ -520,7 +528,8 @@ class TestTextEncoderSupport:
         # breakage; that was a workflow error, not a conversion defect --
         # see _TE_RENDER_CONFIRMED_BAD's docstring.)
         for _, format_key in TEXT_ENCODER_TABLE_FORMATS:
-            assert text_encoder_support_level("qwen3-4b", format_key) == SUPPORT_VERIFIED
+            expected = SUPPORT_UNKNOWN if format_key in {"F16_MIXED", "INT4_CONVROT_MIXED"} else SUPPORT_VERIFIED
+            assert text_encoder_support_level("qwen3-4b", format_key) == expected
 
     def test_qwen3_8b_gguf_visible_drift_other_formats_verified(self):
         # 2026-08-13 (FLUX.2 Klein 9B's own text encoder): 3 same-seed/
@@ -534,6 +543,8 @@ class TestTextEncoderSupport:
         # subject/composition both times -- usable but visible drift.
         for _, format_key in TEXT_ENCODER_TABLE_FORMATS:
             expected = SUPPORT_CAUTION if format_key == 'GGUF' else SUPPORT_VERIFIED
+            if format_key in {'F16_MIXED', 'INT4_CONVROT_MIXED'}:
+                expected = SUPPORT_UNKNOWN
             assert text_encoder_support_level("qwen3-8b", format_key) == expected
 
     def test_hidream_llama_and_t5xxl_verified_on_every_format(self):
@@ -544,8 +555,9 @@ class TestTextEncoderSupport:
         # ComfyUI-GGUF's QuadrupleCLIPLoaderGGUF alongside the other 3
         # HiDream encoders, render-tested clean against the FP8 baseline.
         for _, format_key in TEXT_ENCODER_TABLE_FORMATS:
-            assert text_encoder_support_level("llama-3.1-8b", format_key) == SUPPORT_VERIFIED
-            assert text_encoder_support_level("t5-xxl", format_key) == SUPPORT_VERIFIED
+            expected = SUPPORT_UNKNOWN if format_key in {"F16_MIXED", "INT4_CONVROT_MIXED"} else SUPPORT_VERIFIED
+            assert text_encoder_support_level("llama-3.1-8b", format_key) == expected
+            assert text_encoder_support_level("t5-xxl", format_key) == expected
 
     def test_umt5_xxl_verified_except_plain_int8_caution(self):
         # 2026-08-19: Wan 2.2's umt5-xxl encoder, 9 same-seed I2V renders
