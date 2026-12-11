@@ -1161,8 +1161,6 @@ def build_workbench_support_tables() -> dict:
                         'See docs/zimage-base-render-validation.md.'
                     )
                 tested['GGUF__format'] = 'Q4_K_M'
-                # The native writer can produce INT4, but the encoder format dispatcher cannot select it.
-                tested['INT4_CONVROT_MIXED__selectable'] = 'false'
                 rows.append(tested)
             if key == 'lumina2':
                 row.update(id='lumina2_base', display_name='Z-Image Base / Lumina 2.0', precision_profile='auto')

@@ -156,5 +156,6 @@ The follow-up used the Aesthetic Ultra portrait, seed 693757180346688, at
 (2,497,280,224 bytes, CLIPLoaderGGUF) retained the scene with a changed leg pose.
 INT4 ConvRot Mixed (2,599,497,488 bytes, native CLIPLoader, 252 W4A4 layers)
 changed the mirror placement, upholstery and lighting. The user approved both
-exports after reviewing this comparison. The INT4 export used the native
-Safetensors writer directly. The encoder format dispatcher does not offer it.
+exports after reviewing this comparison. The INT4 render used an export from
+the native Safetensors writer. The Workbench text-encoder format selector
+and the table's **Use format** action now route to the same writer.

@@ -70,7 +70,7 @@ _GGUF_DIRECT_OUTTYPES: dict[str, str] = {
 # path. See model_support._TE_RENDER_CONFIRMED_BAD's docstring for the
 # render-test history that uncovered this.
 TEXT_ENCODER_SAFETENSORS_FORMATS: frozenset[str] = frozenset(
-    {"FP8", "FP8_MIXED", "INT8", "INT8_MIXED", "NVFP4", "NVFP4_MIXED", "F16_ST"}
+    {"FP8", "FP8_MIXED", "INT8", "INT8_MIXED", "INT4_CONVROT_MIXED", "NVFP4", "NVFP4_MIXED", "F16_ST"}
 )
 
 # GUI-facing dropdown key -> real safetensors_quant.py target_key. Only needed
@@ -147,6 +147,7 @@ TEXT_ENCODER_FORMAT_CHOICES: list[tuple[str, str]] = [
     ("fp8 mix · fp8, hiprec stays F32", "FP8_MIXED"),
     ("int8 · tensorwise, ConvRot-rotated where possible", "INT8"),
     ("int8 mix · int8/ConvRot, hiprec stays F32", "INT8_MIXED"),
+    ("int4 convrot mix \u00b7 native W4A4, requires compatible ComfyUI/Kitchen", "INT4_CONVROT_MIXED"),
     ("nvfp4 · NVIDIA FP4, needs Blackwell GPU", "NVFP4"),
     ("nvfp4 mix · nvfp4, hiprec stays F32, needs Blackwell GPU", "NVFP4_MIXED"),
 ]
@@ -806,7 +807,8 @@ def convert_text_encoder_to_safetensors(
     overwrite: bool = False,
 ) -> str:
     """Convert a text-encoder checkpoint to a quantized .safetensors file
-    (FP8/FP8_MIXED/INT8/INT8_MIXED/NVFP4/NVFP4_MIXED).
+    including native INT4 ConvRot Mixed. The installed ComfyUI/Kitchen loader
+    must support W4A4 to render those exports.
 
     No HuggingFace download or llama.cpp involved — ComfyUI's text-encoder
     loaders build models from fixed config presets rather than inferring
