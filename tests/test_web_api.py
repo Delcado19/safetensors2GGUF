@@ -117,14 +117,15 @@ def test_support_matrix_uses_shared_classifications_and_reasons():
     assert qwen['NVFP4_MIXED'] == 'caution' and 'whiskers' in qwen['NVFP4_MIXED__reason']
     assert qwen['INT8_MIXED'] == 'caution' and 'small visible detail' in qwen['INT8_MIXED__reason']
     lumina = next(row for row in data['diffusion']['rows'] if row['id'] == 'lumina2_base')
-    assert lumina['NVFP4_MIXED'] == 'bad'
-    assert 'Default/Base policy' in lumina['NVFP4_MIXED__reason']
-    for fmt in ('INT8', 'NVFP4'):
-        assert lumina[fmt] == 'bad'
-        assert lumina[fmt + '__label'] == 'Severe visual drift'
-        assert lumina[fmt + '__scope'] == 'Base portrait / all stages'
-        assert 'user rejected all three stages' in lumina[fmt + '__reason']
-        assert 'successful loading' in lumina[fmt + '__reason']
+    verified = ('F16', 'FP8', 'FP8_MIXED', 'INT8_MIXED')
+    drift = ('GGUF', 'INT8', 'INT4_CONVROT_MIXED', 'NVFP4_MIXED')
+    assert all(lumina[fmt] == 'verified' for fmt in verified)
+    assert all(lumina[fmt] == 'caution' for fmt in drift)
+    assert all(lumina[fmt + '__scope'] == 'Aesthetic Ultra portrait / PiD off'
+               for fmt in (*verified, *drift, 'NVFP4'))
+    assert lumina['NVFP4'] == 'bad' and lumina['NVFP4__label'] == 'Failed visual fidelity'
+    assert lumina['F16_MIXED'] == 'bad' and lumina['F16_MIXED__oversize'] == 'true'
+    assert lumina['GGUF__format'] == 'Q4_K_M'
     turbo = next(row for row in data['diffusion']['rows'] if row['id'] == 'lumina2_turbo')
     assert turbo['NVFP4_MIXED'] == 'verified' and turbo['precision_profile'] == 'z_image_turbo'
     assert all(turbo[fmt] == 'verified' for fmt in ('FP8', 'FP8_MIXED', 'INT8', 'INT8_MIXED', 'NVFP4'))
@@ -143,9 +144,9 @@ def test_support_matrix_uses_shared_classifications_and_reasons():
     assert qwen_encoder['GGUF'] == 'caution' and 'Q5_K_M' in qwen_encoder['GGUF__reason']
     prototype = 'INT4_CONVROT_MIXED'
     assert prototype in data['diffusion']['formats']
-    assert prototype not in data['text_encoder']['formats']
+    assert prototype in data['text_encoder']['formats']
     for row in data['diffusion']['rows']:
-        assert row[prototype] == ('verified' if row['id'] == 'lumina2_turbo' else 'caution' if row['arch'] == 'sdxl' else 'unknown')
+        assert row[prototype] == ('verified' if row['id'] == 'lumina2_turbo' else 'caution' if row['id'] in {'sdxl', 'lumina2_base'} else 'unknown')
         assert row[prototype + '__selectable'] == 'true'
         assert row[prototype + '__reason']
     sdxl = next(row for row in data['diffusion']['rows'] if row['arch'] == 'sdxl')

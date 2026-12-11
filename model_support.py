@@ -1149,31 +1149,32 @@ def build_workbench_support_tables() -> dict:
             row['display_name'] = row['display_name'].rsplit(' (', 1)[0].replace(' Family', '').replace('Lumina-Image 2.0', 'Lumina 2.0')
             if key == 'lumina2':
                 row.update(id='lumina2_base', display_name='Z-Image Base / Lumina 2.0', precision_profile='auto')
-                # User review rejects the large motif changes at every saved stage.
-                for fmt, finding in (
-                    ('INT8', 'Strong pose/face drift: crouched raised-leg posture, right-facing '
-                     'profile and flattened gray/green lighting replace the reference motif.'),
-                    ('NVFP4', 'Severe anatomy breakdown: contorted/inverted torso and '
-                     'apparent extra/fused limb structures.')):
-                    row[fmt] = SUPPORT_BAD
-                    row[fmt + '__label'] = 'Severe visual drift'
-                    row[fmt + '__scope'] = 'Base portrait / all stages'
+                # The Base row reflects the latest reviewed setup. Earlier drift remains documented.
+                for fmt, status, finding in (
+                    ('F16', SUPPORT_VERIFIED, 'Close to BF16, with small gaze and boot-position changes.'),
+                    ('FP8', SUPPORT_VERIFIED, 'Subject, pose and outfit remain close; the mirror changes sides.'),
+                    ('FP8_MIXED', SUPPORT_VERIFIED, 'Pose, outfit, mirror placement and lighting remain close.'),
+                    ('INT8_MIXED', SUPPORT_VERIFIED, 'Close to BF16 with a cleaner background than plain INT8.'),
+                    ('GGUF', SUPPORT_CAUTION, 'Q4_K_M exposes a thigh where BF16 has a trouser leg.'),
+                    ('INT8', SUPPORT_CAUTION, 'Subject and outfit remain close, but wall and spotlight look mottled.'),
+                    ('INT4_CONVROT_MIXED', SUPPORT_CAUTION, 'Motif holds with a different camera angle and sitting pose.'),
+                    ('NVFP4_MIXED', SUPPORT_CAUTION, 'Sharp render with changes in framing, pose and mirror placement.'),
+                    ('NVFP4', SUPPORT_BAD, 'Render completed, but face and fabric look smeared and the rear leg is unclear.'),
+                ):
+                    row[fmt] = status
+                    row[fmt + '__scope'] = 'Aesthetic Ultra portrait / PiD off'
                     row[fmt + '__reason'] = (
-                        'Z-Image Base, conservative profile: ' + finding + ' These changes '
-                        'occur in the Base image and persist through Turbo refinement and '
-                        'final upscaling. The user rejected all three stages as unusable. '
-                        'This is failed visual fidelity despite successful loading, not an '
-                        'unsupported file format. Fixed seed 3626416340707206, stored FameGrid '
-                        'workflow, 23 res_2s/beta57 steps, CFG 3.5; independent BF16 Base '
-                        'repeat was pixel-identical. ComfyUI 0.39.0, Kitchen 0.2.37, RTX 5080. '
-                        'Scoped to this checkpoint/prompt/workflow; not the Turbo profile or '
-                        'mixed variants. Source: docs/zimage-base-render-validation.md.')
-                row['NVFP4_MIXED__reason'] = (
-                    'Default/Base policy: older comparisons substantially changed composition, '
-                    'pose and outfit. The newer usable Turbo-profile result belongs to the '
-                    'separate Z-Image Turbo row, not this policy. Source: model_support.py '
-                    'and docs/quantization-size-audit.md.')
-                row.pop('NVFP4_MIXED__scope', None)
+                        finding + ' See docs/zimage-base-render-validation.md for this run and earlier workflow results.'
+                    )
+                row['NVFP4__label'] = 'Failed visual fidelity'
+                row['GGUF__format'] = 'Q4_K_M'
+                row['F16_MIXED'] = SUPPORT_BAD
+                row['F16_MIXED__oversize'] = 'true'
+                row['F16_MIXED__label'] = 'Larger than source'
+                row['F16_MIXED__scope'] = 'Installed BF16 checkpoint'
+                row['F16_MIXED__reason'] = (
+                    'The size guard blocked publication: 12,309,870,248 bytes versus 12,309,866,400 source bytes.'
+                )
                 turbo = {'id': 'lumina2_turbo', 'arch': key,
                          'display_name': 'Z-Image Turbo · Turbo profile',
                          'precision_profile': 'z_image_turbo'}
@@ -1259,6 +1260,10 @@ def build_workbench_support_tables() -> dict:
             # Native mixed INT4 is selectable; runtime evidence remains model-specific.
             fmt = 'INT4_CONVROT_MIXED'
             for row in rows:
+                if row['id'] == 'lumina2_base':
+                    # Preserve the reviewed Base INT4 render classification.
+                    row[fmt + '__selectable'] = 'true'
+                    continue
                 zit = row['id'] == 'lumina2_turbo'
                 row[fmt] = SUPPORT_VERIFIED if zit else SUPPORT_CAUTION if row['arch'] == 'sdxl' else SUPPORT_UNKNOWN
                 row[fmt + '__selectable'] = 'true'

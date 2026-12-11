@@ -1,0 +1,1502 @@
+{
+  "model_bytes": {
+    "zImageBase-F16.safetensors": 12309869880,
+    "zImageBase-fp8_e4m3fn_scaled.safetensors": 6167959452,
+    "zImageBase-fp8_e4m3fn_scaled_mixed.safetensors": 8770946400,
+    "zImageBase-INT4_CONVROT_MIXED.safetensors": 7004393816,
+    "zImageBase-INT8.safetensors": 6175344484,
+    "zImageBase-INT8_MIXED.safetensors": 8773865584,
+    "zImageBase-NVFP4.safetensors": 3479984484,
+    "zImageBase-NVFP4_MIXED.safetensors": 7222668920,
+    "zImageBase-Q4_K_M.gguf": 6436497472
+  },
+  "bf16_bytes": 12309866400,
+  "f16_mixed_rejected_bytes": 12309870248,
+  "batches": {
+    "zimage-base-testing-wf-2026-12-10": {
+      "workflow_sha256": "95a082c7a8da523f1ace5f916dc4ac9f539b3f737dea1e16e678c79a34f825e9",
+      "workflow": {
+        "2": {
+          "inputs": {
+            "samples": [
+              "13",
+              0
+            ],
+            "vae": [
+              "11",
+              0
+            ]
+          },
+          "class_type": "VAEDecode",
+          "_meta": {
+            "title": "VAE Decode",
+            "cnr_id": "comfy-core",
+            "ver": "0.11.1"
+          }
+        },
+        "3": {
+          "inputs": {
+            "images": [
+              "2",
+              0
+            ]
+          },
+          "class_type": "PreviewImage",
+          "_meta": {
+            "title": "Preview Image",
+            "cnr_id": "comfy-core",
+            "ver": "0.11.1"
+          }
+        },
+        "4": {
+          "inputs": {
+            "text": "photo realistic, high quality photo, realistic, full length photograph, 16k, HDR, uber detailed. 35 year old goth fetish model is wearing a black gothic haute couture leather and latex outfit. she wears a goth makeup, burgundy lipstick and has large religious goth tattoos and sleeve tattoos all over her body except her face. \nShe wears tall boots with the boot shafts ending just below the kneecaps; the knees remain uncovered.\n\nThe boots with shoelaces have a stiletto heel and a platform and are fitting extrem tight. The boots fabric is glossy mirror-like latex not PVC or vinyl without any visible seams and stitches. She is crossing a New York street from the side of the frame, her silver hair flying in the wind. A number of stopped cars are waiting for her to cross....",
+            "clip": [
+              "7",
+              0
+            ]
+          },
+          "class_type": "CLIPTextEncode",
+          "_meta": {
+            "title": "\ud83d\udcdd CLIP Text Encode (Prompt)",
+            "cnr_id": "comfy-core",
+            "ver": "0.45.0"
+          }
+        },
+        "5": {
+          "inputs": {
+            "text": "Digital art, Illustrated, drawing, digital painting, 3D model, blender, render, CGI, smooth textures, over-saturated colors, over-saturated blacks, blocked shadows, matted hair, fused fingers, perfect symmetry, thigh-high boots, over-the-knee boots, boots covering the knees",
+            "clip": [
+              "7",
+              0
+            ]
+          },
+          "class_type": "CLIPTextEncode",
+          "_meta": {
+            "title": "\ud83d\udcdd CLIP Text Encode (Prompt)",
+            "cnr_id": "comfy-core",
+            "ver": "0.45.0"
+          }
+        },
+        "6": {
+          "inputs": {
+            "unet_name": "ZImage - Base\\zImageBase.safetensors",
+            "weight_dtype": "default"
+          },
+          "class_type": "UNETLoader",
+          "_meta": {
+            "title": "Load Diffusion Model",
+            "cnr_id": "comfy-core",
+            "ver": "0.45.0"
+          }
+        },
+        "7": {
+          "inputs": {
+            "clip_name": "Z-Image\\Vanilla-Qwen3-4b.safetensors",
+            "type": "lumina2",
+            "device": "default"
+          },
+          "class_type": "CLIPLoader",
+          "_meta": {
+            "title": "Load CLIP",
+            "cnr_id": "comfy-core",
+            "ver": "0.45.0"
+          }
+        },
+        "9": {
+          "inputs": {
+            "ResolutionState": "{\"mode\":\"preset\",\"ratio\":\"9:16\",\"w\":768,\"h\":1344,\"custom_w\":1280,\"custom_h\":1568,\"custom_ratio_w\":21,\"custom_ratio_h\":9,\"snap\":8}"
+          },
+          "class_type": "PixaromaResolution",
+          "_meta": {
+            "title": "\ud83d\udd27 Resolution Pixaroma",
+            "cnr_id": "ComfyUI-Pixaroma",
+            "ver": "a5391ac459c383d5a650fd4f0c0fabea08a45722"
+          }
+        },
+        "11": {
+          "inputs": {
+            "vae_name": "Flux.1 - HiDream - Z-Image\\UltraFlux-v1.safetensors"
+          },
+          "class_type": "VAELoader",
+          "_meta": {
+            "title": "Load VAE",
+            "cnr_id": "comfy-core",
+            "ver": "0.45.0"
+          }
+        },
+        "12": {
+          "inputs": {
+            "path_template": "%TOP_FOLDER%/%MODEL_NAME%/%TEXT_ENCODER_NAME%/%FILENAME%%BATCH%",
+            "model_source": "Friendly",
+            "clip_source": "Friendly",
+            "filename_datetime": "%date:yyyy-MM-dd_hh-mm-ss%",
+            "collision_mode": "increment",
+            "detection_info": "Verbose",
+            "export_workflow_metadata": true,
+            "subfolder": "Z-Image Base - Testing",
+            "model_folder": "",
+            "clip_folder": "",
+            "image_format": "PNG",
+            "image_quality": 95,
+            "loader_priority": "Nearest",
+            "save_mode": "Save",
+            "counter_digits": 3,
+            "counter_start": 1,
+            "step_preview": false,
+            "images": [
+              "3",
+              0
+            ]
+          },
+          "class_type": "SaveImageClean",
+          "_meta": {
+            "title": "Save Image Organized",
+            "cnr_id": "save-image-organized",
+            "ver": "7810a6bc6f97887d8dde789215dc8b72a066a4cd"
+          }
+        },
+        "13": {
+          "inputs": {
+            "seed": 193635119084157,
+            "steps": 32,
+            "cfg": 3.5,
+            "sampler_name": "res_multistep",
+            "scheduler": "simple",
+            "denoise": 1,
+            "model": [
+              "6",
+              0
+            ],
+            "positive": [
+              "4",
+              0
+            ],
+            "negative": [
+              "5",
+              0
+            ],
+            "latent_image": [
+              "9",
+              2
+            ]
+          },
+          "class_type": "KSampler",
+          "_meta": {
+            "title": "\ud83d\udd27 KSampler",
+            "cnr_id": "comfy-core",
+            "ver": "0.45.0"
+          }
+        }
+      },
+      "renders": {
+        "BF16": {
+          "prompt_id": "fef9148b-c39d-442a-bceb-05e56ed4ce5b",
+          "png_sha256": "17466aa94cf8546cd789fbb1c6af525720d1765df399eec707c51ca7c53be2d8",
+          "loader": {
+            "inputs": {
+              "unet_name": "ZImage - Base\\zImageBase.safetensors",
+              "weight_dtype": "default"
+            },
+            "class_type": "UNETLoader",
+            "_meta": {
+              "title": "Load Diffusion Model",
+              "cnr_id": "comfy-core",
+              "ver": "0.45.0"
+            }
+          }
+        },
+        "F16": {
+          "prompt_id": "b4c4b105-cd04-4f26-8829-84d8b6b745b0",
+          "png_sha256": "810aeeb8f34ec9a0337810e3c6718f8c2ba03ee302c63c657c604b8ff5ae50af",
+          "loader": {
+            "inputs": {
+              "unet_name": "S2GGUF-ZImageBase-Comparison-20261210\\zImageBase-F16.safetensors",
+              "weight_dtype": "default"
+            },
+            "class_type": "UNETLoader",
+            "_meta": {
+              "title": "Load Diffusion Model",
+              "cnr_id": "comfy-core",
+              "ver": "0.45.0"
+            }
+          }
+        },
+        "FP8": {
+          "prompt_id": "a74245de-0fcc-4bed-87e8-5d52c5f9b6d5",
+          "png_sha256": "1396d77b57b251751ff58fa23b787b51c9bce69386fb909b1acc865e5c3c21ef",
+          "loader": {
+            "inputs": {
+              "unet_name": "S2GGUF-ZImageBase-Comparison-20261210\\zImageBase-fp8_e4m3fn_scaled.safetensors",
+              "weight_dtype": "default"
+            },
+            "class_type": "UNETLoader",
+            "_meta": {
+              "title": "Load Diffusion Model",
+              "cnr_id": "comfy-core",
+              "ver": "0.45.0"
+            }
+          }
+        },
+        "FP8_MIXED": {
+          "prompt_id": "6d7b7c02-e7af-42bd-9de6-efeaa130929e",
+          "png_sha256": "e105e01b29635e5e2e2f00c9a555dbec7800ac0100e47a8fca3965c11669b723",
+          "loader": {
+            "inputs": {
+              "unet_name": "S2GGUF-ZImageBase-Comparison-20261210\\zImageBase-fp8_e4m3fn_scaled_mixed.safetensors",
+              "weight_dtype": "default"
+            },
+            "class_type": "UNETLoader",
+            "_meta": {
+              "title": "Load Diffusion Model",
+              "cnr_id": "comfy-core",
+              "ver": "0.45.0"
+            }
+          }
+        },
+        "INT4_CONVROT_MIXED": {
+          "prompt_id": "27f5c033-f636-48ec-893a-4ffde80603b0",
+          "png_sha256": "f04ac7f83adbbf4749f919673748eafafaee47aeb1bdaef290e1b2c85439e390",
+          "loader": {
+            "inputs": {
+              "unet_name": "S2GGUF-ZImageBase-Comparison-20261210\\zImageBase-INT4_CONVROT_MIXED.safetensors",
+              "weight_dtype": "default"
+            },
+            "class_type": "UNETLoader",
+            "_meta": {
+              "title": "Load Diffusion Model",
+              "cnr_id": "comfy-core",
+              "ver": "0.45.0"
+            }
+          }
+        },
+        "INT8": {
+          "prompt_id": "58484ab6-5dbe-4339-827d-b27c2a433222",
+          "png_sha256": "113949d3222a661589102713835dae2ef64ed40be34a03c0f66e2e44633c728a",
+          "loader": {
+            "inputs": {
+              "unet_name": "S2GGUF-ZImageBase-Comparison-20261210\\zImageBase-INT8.safetensors",
+              "weight_dtype": "default"
+            },
+            "class_type": "UNETLoader",
+            "_meta": {
+              "title": "Load Diffusion Model",
+              "cnr_id": "comfy-core",
+              "ver": "0.45.0"
+            }
+          }
+        },
+        "INT8_MIXED": {
+          "prompt_id": "af8de2b4-292e-4b7a-8476-bbc8bb8bc31e",
+          "png_sha256": "5904aaa1cbbb853384128f72a5989bcda0f0b7d525dd42e871f7c3594a727cc8",
+          "loader": {
+            "inputs": {
+              "unet_name": "S2GGUF-ZImageBase-Comparison-20261210\\zImageBase-INT8_MIXED.safetensors",
+              "weight_dtype": "default"
+            },
+            "class_type": "UNETLoader",
+            "_meta": {
+              "title": "Load Diffusion Model",
+              "cnr_id": "comfy-core",
+              "ver": "0.45.0"
+            }
+          }
+        },
+        "NVFP4": {
+          "prompt_id": "7b5fde2a-c0a5-4de1-8aee-ec0739f62851",
+          "png_sha256": "8391a2329561bd2fbe27538be7e3a424507bdd896fe4fe8d8572c7e35af2643e",
+          "loader": {
+            "inputs": {
+              "unet_name": "S2GGUF-ZImageBase-Comparison-20261210\\zImageBase-NVFP4.safetensors",
+              "weight_dtype": "default"
+            },
+            "class_type": "UNETLoader",
+            "_meta": {
+              "title": "Load Diffusion Model",
+              "cnr_id": "comfy-core",
+              "ver": "0.45.0"
+            }
+          }
+        },
+        "NVFP4_MIXED": {
+          "prompt_id": "a241c977-e317-4c6f-9936-c7468242258d",
+          "png_sha256": "98cfec6a7b325190a1bc648d37c84083603807a797ba2820c1623e8574d28f88",
+          "loader": {
+            "inputs": {
+              "unet_name": "S2GGUF-ZImageBase-Comparison-20261210\\zImageBase-NVFP4_MIXED.safetensors",
+              "weight_dtype": "default"
+            },
+            "class_type": "UNETLoader",
+            "_meta": {
+              "title": "Load Diffusion Model",
+              "cnr_id": "comfy-core",
+              "ver": "0.45.0"
+            }
+          }
+        },
+        "Q4_K_M": {
+          "prompt_id": "74de68d8-9169-4d01-a0d4-64e1b7ee0aee",
+          "png_sha256": "9e4e7fe92dc1efed510864c8b063c48d01010bdca50183561038f61742887731",
+          "loader": {
+            "class_type": "UnetLoaderGGUF",
+            "inputs": {
+              "unet_name": "S2GGUF-ZImageBase-Comparison-20261210\\zImageBase-Q4_K_M.gguf"
+            }
+          }
+        }
+      }
+    },
+    "zimage-base-testing-wf-2026-12-10-run2": {
+      "workflow_sha256": "d59dcedb080c9214389dc7f78f47227d7a4581053a8d09f10ebf80bac4b11299",
+      "workflow": {
+        "2": {
+          "inputs": {
+            "samples": [
+              "18",
+              0
+            ],
+            "vae": [
+              "11",
+              0
+            ]
+          },
+          "class_type": "VAEDecode",
+          "_meta": {
+            "title": "VAE Decode",
+            "cnr_id": "comfy-core",
+            "ver": "0.11.1"
+          }
+        },
+        "3": {
+          "inputs": {
+            "images": [
+              "2",
+              0
+            ]
+          },
+          "class_type": "PreviewImage",
+          "_meta": {
+            "title": "Preview Image",
+            "cnr_id": "comfy-core",
+            "ver": "0.11.1"
+          }
+        },
+        "4": {
+          "inputs": {
+            "text": "Style: Modern high-quality illustration, brutalist abstract aesthetic, crisp cel-shading blended with hyper-realistic raw concrete textures, extreme high-contrast lighting.\nCamera/Angle: Medium-full shot, low angle to emphasize the scale of the concrete shapes, character positioned strictly along the right vertical edge of the frame, leaving the left two-thirds of the image for the brutalist environment.\nCharacter: A very slender petite young woman with pale skin and stark jet-black hair featuring a vibrant neon green underlayer, gazing with a cold, detached, intensely intriguing expression.\nClothing: A glossy black leather jacket with sharp, asymmetric geometric cuts exposing her narrow waist and bare midriff, worn over a tight dark charcoal ribbed crop top, paired with tight black latex trousers that smoothly trace her legs, finished with heavy black chunky boots.\nPose: Sitting asymmetrically on a massive floating concrete tetrahedron, one leg stretched out to rest on another block, the other bent, leaning her back casually against the rough concrete texture with one hand lightly touching her neck.\nBackground/Environment: Deep multi-layered abstract space: the extreme foreground features out-of-focus dark grey concrete rebar and a massive smooth concrete sphere partially blocking the view; the midground holds the character interacting with the concrete forms; the background is a vast, deep grey void filled with floating monolithic concrete geometric shapes\u2014cubes, pyramids, and intersecting slabs.\nLighting: Harsh directional sunlight creating razor-sharp, pitch-black crushed shadows across the concrete surfaces and her face, a strong, bright white rim light harshly outlining her pale skin and the neon green underlayer of her hair to separate her from the monochrome grey background.\nMood: Cold brutalist elegance, raw industrial tension, strikingly alluring through the stark contrast of soft pale skin, glossy leather, and rough concrete.\nTags: slender, black-green hair, leather jacket, concrete geometry, brutalist abstract, sharp shadows, multi-layered, no watermark, correct anatomy, sharp focus, no text, no extra limbs....",
+            "clip": [
+              "7",
+              0
+            ]
+          },
+          "class_type": "CLIPTextEncode",
+          "_meta": {
+            "title": "\ud83d\udcdd CLIP Text Encode (Prompt)",
+            "cnr_id": "comfy-core",
+            "ver": "0.45.0"
+          }
+        },
+        "5": {
+          "inputs": {
+            "text": "(painting, cartoon, anime, 3d, render, illustration, airbrushed skin, blurry, plastic skin, oversaturarated, cartoon face,cartoon eyes, plastic face, blurry skin, bad quality,illustration, painting, big eyes, drawing, sketch, anime, cartoon, cgi, plastic skin, doll, waxy, airbrushed,blurry, blurred background, lowres, worst quality, low quality, jpeg artifacts, overexposed, underexposed,out of frame:1.3); embedding:lazyneg, ",
+            "clip": [
+              "7",
+              0
+            ]
+          },
+          "class_type": "CLIPTextEncode",
+          "_meta": {
+            "title": "\ud83d\udcdd CLIP Text Encode (Prompt)",
+            "cnr_id": "comfy-core",
+            "ver": "0.45.0"
+          }
+        },
+        "6": {
+          "inputs": {
+            "unet_name": "ZImage - Base\\nsgirlZImage_002.safetensors",
+            "weight_dtype": "default"
+          },
+          "class_type": "UNETLoader",
+          "_meta": {
+            "title": "Load Diffusion Model",
+            "cnr_id": "comfy-core",
+            "ver": "0.45.0"
+          }
+        },
+        "7": {
+          "inputs": {
+            "clip_name": "Z-Image\\Vanilla-Qwen3-4b.safetensors",
+            "type": "lumina2",
+            "device": "default"
+          },
+          "class_type": "CLIPLoader",
+          "_meta": {
+            "title": "Load CLIP",
+            "cnr_id": "comfy-core",
+            "ver": "0.45.0"
+          }
+        },
+        "9": {
+          "inputs": {
+            "ResolutionState": "{\"mode\":\"preset\",\"ratio\":\"2:3\",\"w\":896,\"h\":1344,\"custom_w\":1280,\"custom_h\":1568,\"custom_ratio_w\":21,\"custom_ratio_h\":9,\"snap\":8}"
+          },
+          "class_type": "PixaromaResolution",
+          "_meta": {
+            "title": "\ud83d\udd27 Resolution Pixaroma",
+            "cnr_id": "ComfyUI-Pixaroma",
+            "ver": "a5391ac459c383d5a650fd4f0c0fabea08a45722"
+          }
+        },
+        "11": {
+          "inputs": {
+            "vae_name": "Flux.1 - HiDream - Z-Image\\UltraFlux-v1.safetensors"
+          },
+          "class_type": "VAELoader",
+          "_meta": {
+            "title": "Load VAE",
+            "cnr_id": "comfy-core",
+            "ver": "0.45.0"
+          }
+        },
+        "12": {
+          "inputs": {
+            "path_template": "%TOP_FOLDER%/%MODEL_NAME%/%TEXT_ENCODER_NAME%/%FILENAME%%BATCH%",
+            "model_source": "Friendly",
+            "clip_source": "Friendly",
+            "filename_datetime": "%date:yyyy-MM-dd_hh-mm-ss%",
+            "collision_mode": "increment",
+            "detection_info": "Verbose",
+            "export_workflow_metadata": true,
+            "subfolder": "Z-Image Base - Testing",
+            "model_folder": "",
+            "clip_folder": "",
+            "image_format": "PNG",
+            "image_quality": 95,
+            "loader_priority": "Nearest",
+            "save_mode": "Save",
+            "counter_digits": 3,
+            "counter_start": 1,
+            "step_preview": false,
+            "images": [
+              "3",
+              0
+            ]
+          },
+          "class_type": "SaveImageClean",
+          "_meta": {
+            "title": "Save Image Organized",
+            "cnr_id": "save-image-organized",
+            "ver": "7810a6bc6f97887d8dde789215dc8b72a066a4cd"
+          }
+        },
+        "15": {
+          "inputs": {
+            "shift": 4,
+            "sampling": "flow",
+            "model": [
+              "6",
+              0
+            ]
+          },
+          "class_type": "ModelSamplingAuraFlow",
+          "_meta": {
+            "title": "ModelSamplingAuraFlow",
+            "cnr_id": "comfy-core",
+            "ver": "0.45.0"
+          }
+        },
+        "17": {
+          "inputs": {
+            "seed": 764414837179409,
+            "divider1": null,
+            "steps": 8,
+            "initial_bias": 0,
+            "latent_scaling": "none",
+            "spectral_tilt": "none",
+            "turbo_creativity": false,
+            "detailed_refiner": true,
+            "new_scheduler": true,
+            "latent_input": [
+              "18",
+              0
+            ]
+          },
+          "class_type": "ZSamplerTurboX21 //ZImagePowerNodes",
+          "_meta": {
+            "title": "\u2697\ufe0f\ud83d\udd2c| Z-Sampler Turbo ^X2.1",
+            "cnr_id": "z-image-power-nodes",
+            "ver": "beae4785f0696ffda312583c588c6ec1c7deb6bb"
+          }
+        },
+        "18": {
+          "inputs": {
+            "eta": 0.5,
+            "sampler_name": "exponential/res_2s",
+            "scheduler": "beta57",
+            "steps": 23,
+            "steps_to_run": -1,
+            "denoise": 1,
+            "cfg": 4,
+            "seed": [
+              "19",
+              0
+            ],
+            "sampler_mode": "standard",
+            "bongmath": true,
+            "model": [
+              "15",
+              0
+            ],
+            "positive": [
+              "4",
+              0
+            ],
+            "negative": [
+              "5",
+              0
+            ],
+            "latent_image": [
+              "9",
+              2
+            ]
+          },
+          "class_type": "ClownsharKSampler_Beta",
+          "_meta": {
+            "title": "ZIB - ClownsharKSampler",
+            "cnr_id": "RES4LYF",
+            "aux_id": "ClownsharkBatwing/RES4LYF",
+            "ver": "0dc91c00c4c3fb38e7874fcd7a2a327765e8882c"
+          }
+        },
+        "19": {
+          "inputs": {
+            "SeedState": "{\"runSeed\":4965081737167788}",
+            "seed": 4965081737167788
+          },
+          "class_type": "PixaromaSeed",
+          "_meta": {
+            "title": "Seed Pixaroma",
+            "cnr_id": "ComfyUI-Pixaroma",
+            "ver": "f389185cc469a0b6cfaadd5eb3aef55f7c6d6383"
+          }
+        }
+      },
+      "renders": {
+        "BF16": {
+          "prompt_id": "364bc1e0-3f94-4a86-9dd5-769a6cd02b6a",
+          "png_sha256": "56bd2c15c65c2f97734c6eb87e03ac3cae3df510e1eeda42161b1e9d19ca5131",
+          "loader": {
+            "inputs": {
+              "unet_name": "ZImage - Base\\zImageBase.safetensors",
+              "weight_dtype": "default"
+            },
+            "class_type": "UNETLoader",
+            "_meta": {
+              "title": "Load Diffusion Model",
+              "cnr_id": "comfy-core",
+              "ver": "0.45.0"
+            }
+          }
+        },
+        "F16": {
+          "prompt_id": "64e92cbf-f0fc-4d38-86c0-36348cc968ae",
+          "png_sha256": "f5ba90ec1a8a62ad3d37880bda94cab918f3684905d63badc41826353e53a033",
+          "loader": {
+            "inputs": {
+              "unet_name": "S2GGUF-ZImageBase-Comparison-20261210-run2\\zImageBase-F16.safetensors",
+              "weight_dtype": "default"
+            },
+            "class_type": "UNETLoader",
+            "_meta": {
+              "title": "Load Diffusion Model",
+              "cnr_id": "comfy-core",
+              "ver": "0.45.0"
+            }
+          }
+        },
+        "FP8": {
+          "prompt_id": "5637a86a-81d6-4d2a-b567-a2eb0ffe9e4b",
+          "png_sha256": "fc334a6cb82e0fae28341a0c570242902d31ce6e612424a22657c2a965c10b7d",
+          "loader": {
+            "inputs": {
+              "unet_name": "S2GGUF-ZImageBase-Comparison-20261210-run2\\zImageBase-fp8_e4m3fn_scaled.safetensors",
+              "weight_dtype": "default"
+            },
+            "class_type": "UNETLoader",
+            "_meta": {
+              "title": "Load Diffusion Model",
+              "cnr_id": "comfy-core",
+              "ver": "0.45.0"
+            }
+          }
+        },
+        "FP8_MIXED": {
+          "prompt_id": "f7c4a4ef-ffd6-4c63-b65b-6fb7887eb91c",
+          "png_sha256": "b5cbf04c373ee8905bff7e7a45ac0171122c40a4934ee7a1b429f44913b2175a",
+          "loader": {
+            "inputs": {
+              "unet_name": "S2GGUF-ZImageBase-Comparison-20261210-run2\\zImageBase-fp8_e4m3fn_scaled_mixed.safetensors",
+              "weight_dtype": "default"
+            },
+            "class_type": "UNETLoader",
+            "_meta": {
+              "title": "Load Diffusion Model",
+              "cnr_id": "comfy-core",
+              "ver": "0.45.0"
+            }
+          }
+        },
+        "INT4_CONVROT_MIXED": {
+          "prompt_id": "a531ebfd-0128-4be1-a252-daff2f3d84fa",
+          "png_sha256": "19457ef06634f9cf4c219028c66b084f10c9b39ff9d9fab564022ffac84537e7",
+          "loader": {
+            "inputs": {
+              "unet_name": "S2GGUF-ZImageBase-Comparison-20261210-run2\\zImageBase-INT4_CONVROT_MIXED.safetensors",
+              "weight_dtype": "default"
+            },
+            "class_type": "UNETLoader",
+            "_meta": {
+              "title": "Load Diffusion Model",
+              "cnr_id": "comfy-core",
+              "ver": "0.45.0"
+            }
+          }
+        },
+        "INT8": {
+          "prompt_id": "528aa3e9-5441-43c1-aa1d-0e97944f9907",
+          "png_sha256": "7498a8185b09442c2534dbe26c2332ca2f7bc1de6a84131205106f0123bea683",
+          "loader": {
+            "inputs": {
+              "unet_name": "S2GGUF-ZImageBase-Comparison-20261210-run2\\zImageBase-INT8.safetensors",
+              "weight_dtype": "default"
+            },
+            "class_type": "UNETLoader",
+            "_meta": {
+              "title": "Load Diffusion Model",
+              "cnr_id": "comfy-core",
+              "ver": "0.45.0"
+            }
+          }
+        },
+        "INT8_MIXED": {
+          "prompt_id": "2c231eef-47cb-4bb4-bfd2-3f380e83b7e3",
+          "png_sha256": "3e90b0d94547d49ca4aaa4414c9d5793400d845834e65c8eaa6edcb1b37d272d",
+          "loader": {
+            "inputs": {
+              "unet_name": "S2GGUF-ZImageBase-Comparison-20261210-run2\\zImageBase-INT8_MIXED.safetensors",
+              "weight_dtype": "default"
+            },
+            "class_type": "UNETLoader",
+            "_meta": {
+              "title": "Load Diffusion Model",
+              "cnr_id": "comfy-core",
+              "ver": "0.45.0"
+            }
+          }
+        },
+        "NVFP4": {
+          "prompt_id": "5ee4ebd2-9c55-4bd2-ad04-f4d062eaf979",
+          "png_sha256": "505634eda485054438c850f440f52553feba070c0efbda78cfa88677afd3a753",
+          "loader": {
+            "inputs": {
+              "unet_name": "S2GGUF-ZImageBase-Comparison-20261210-run2\\zImageBase-NVFP4.safetensors",
+              "weight_dtype": "default"
+            },
+            "class_type": "UNETLoader",
+            "_meta": {
+              "title": "Load Diffusion Model",
+              "cnr_id": "comfy-core",
+              "ver": "0.45.0"
+            }
+          }
+        },
+        "NVFP4_MIXED": {
+          "prompt_id": "28813bd5-1b17-4a4d-8303-c55a43423f16",
+          "png_sha256": "6eb47ad65261f6ddcf0835a14cd974ba395949b86b319c71fc6b8a643e5f5666",
+          "loader": {
+            "inputs": {
+              "unet_name": "S2GGUF-ZImageBase-Comparison-20261210-run2\\zImageBase-NVFP4_MIXED.safetensors",
+              "weight_dtype": "default"
+            },
+            "class_type": "UNETLoader",
+            "_meta": {
+              "title": "Load Diffusion Model",
+              "cnr_id": "comfy-core",
+              "ver": "0.45.0"
+            }
+          }
+        },
+        "Q4_K_M": {
+          "prompt_id": "ef715789-eb8d-4973-a9cd-cb97b6ef35e3",
+          "png_sha256": "14a760ae487ad0647ab133ca53864f7cebb3046cb3ee2ad788622132e7adacbb",
+          "loader": {
+            "class_type": "UnetLoaderGGUF",
+            "inputs": {
+              "unet_name": "S2GGUF-ZImageBase-Comparison-20261210-run2\\zImageBase-Q4_K_M.gguf"
+            }
+          }
+        }
+      }
+    },
+    "zimage-base-pid-workflow-2026-12-11": {
+      "workflow_sha256": "b1ff44a099c0fa9ea0891b7a6c4a3146f03f07adbe5693856a2515fa941c9abb",
+      "workflow": {
+        "2": {
+          "inputs": {
+            "unet_name": "ZImage - Base\\zImageBase.safetensors",
+            "weight_dtype": "default"
+          },
+          "class_type": "UNETLoader",
+          "_meta": {
+            "title": "Load Diffusion Model",
+            "cnr_id": "comfy-core",
+            "ver": "0.19.0"
+          }
+        },
+        "3": {
+          "inputs": {
+            "seed": 693757180346688,
+            "steps": 25,
+            "cfg": 5,
+            "sampler_name": "dpmpp_sde",
+            "scheduler": "beta",
+            "denoise": 1,
+            "model": [
+              "76",
+              0
+            ],
+            "positive": [
+              "4",
+              0
+            ],
+            "negative": [
+              "142",
+              0
+            ],
+            "latent_image": [
+              "122",
+              2
+            ]
+          },
+          "class_type": "KSampler",
+          "_meta": {
+            "title": "KSampler",
+            "cnr_id": "comfy-core",
+            "ver": "0.19.0"
+          }
+        },
+        "4": {
+          "inputs": {
+            "text": [
+              "115",
+              0
+            ],
+            "clip": [
+              "96",
+              0
+            ]
+          },
+          "class_type": "CLIPTextEncode",
+          "_meta": {
+            "title": "CLIP Text Encode (Positive)",
+            "cnr_id": "comfy-core",
+            "ver": "0.19.0"
+          }
+        },
+        "59": {
+          "inputs": {
+            "samples": [
+              "3",
+              0
+            ],
+            "vae": [
+              "60",
+              0
+            ]
+          },
+          "class_type": "VAEDecode",
+          "_meta": {
+            "title": "VAE Decode",
+            "cnr_id": "comfy-core",
+            "ver": "0.19.0"
+          }
+        },
+        "60": {
+          "inputs": {
+            "vae_name": "Flux.1 - HiDream - Z-Image\\ae.safetensors"
+          },
+          "class_type": "VAELoader",
+          "_meta": {
+            "title": "Load VAE",
+            "cnr_id": "comfy-core",
+            "ver": "0.19.0"
+          }
+        },
+        "64": {
+          "inputs": {
+            "switch": false,
+            "on_false": [
+              "114",
+              0
+            ],
+            "on_true": [
+              "98",
+              0
+            ]
+          },
+          "class_type": "ComfySwitchNode",
+          "_meta": {
+            "title": "If/Else Switch",
+            "cnr_id": "comfy-core",
+            "ver": "0.19.0"
+          }
+        },
+        "70": {
+          "inputs": {
+            "lora_name": "ZImageBase\\ZIB - Z-Anime.safetensors",
+            "strength_model": 0.9,
+            "model": [
+              "2",
+              0
+            ]
+          },
+          "class_type": "LoraLoaderModelOnly",
+          "_meta": {
+            "title": "Load LoRA",
+            "cnr_id": "comfy-core",
+            "ver": "0.19.0"
+          }
+        },
+        "72": {
+          "inputs": {
+            "lora_name": "ZImageBase\\ZIB - Aesthetic Ultra v1 c2-st10000.safetensors",
+            "strength_model": 0.9,
+            "model": [
+              "2",
+              0
+            ]
+          },
+          "class_type": "LoraLoaderModelOnly",
+          "_meta": {
+            "title": "Load LoRA",
+            "cnr_id": "comfy-core",
+            "ver": "0.19.0"
+          }
+        },
+        "73": {
+          "inputs": {
+            "switch": false,
+            "on_false": [
+              "72",
+              0
+            ],
+            "on_true": [
+              "70",
+              0
+            ]
+          },
+          "class_type": "ComfySwitchNode",
+          "_meta": {
+            "title": "If/Else Switch",
+            "cnr_id": "comfy-core",
+            "ver": "0.19.0"
+          }
+        },
+        "76": {
+          "inputs": {
+            "shift": 5,
+            "sampling": "flow",
+            "model": [
+              "73",
+              0
+            ]
+          },
+          "class_type": "ModelSamplingAuraFlow",
+          "_meta": {
+            "title": "ModelSamplingAuraFlow",
+            "cnr_id": "comfy-core",
+            "ver": "0.19.0"
+          }
+        },
+        "95": {
+          "inputs": {
+            "switch": false,
+            "on_false": [
+              "59",
+              0
+            ],
+            "on_true": [
+              "103",
+              0
+            ]
+          },
+          "class_type": "ComfySwitchNode",
+          "_meta": {
+            "title": "If/Else Switch",
+            "cnr_id": "comfy-core",
+            "ver": "0.22.0"
+          }
+        },
+        "96": {
+          "inputs": {
+            "clip_name": "Z-Image\\Vanilla-Qwen3-4b.safetensors",
+            "type": "lumina2",
+            "device": "default"
+          },
+          "class_type": "CLIPLoader",
+          "_meta": {
+            "title": "Load CLIP",
+            "cnr_id": "comfy-core",
+            "ver": "0.45.0"
+          }
+        },
+        "98": {
+          "inputs": {
+            "prompt": [
+              "114",
+              0
+            ],
+            "max_length": 4096,
+            "sampling_mode": "on",
+            "sampling_mode.temperature": 0.3,
+            "sampling_mode.top_k": 64,
+            "sampling_mode.top_p": 0.95,
+            "sampling_mode.min_p": 0.05,
+            "sampling_mode.repetition_penalty": 1,
+            "sampling_mode.presence_penalty": 0,
+            "sampling_mode.seed": 0,
+            "thinking": false,
+            "use_default_template": true,
+            "mtp": "auto",
+            "clip": [
+              "96",
+              0
+            ],
+            "system_prompt": [
+              "99",
+              0
+            ]
+          },
+          "class_type": "TextGenerateV2",
+          "_meta": {
+            "title": "Generate Text",
+            "cnr_id": "comfy-core",
+            "ver": "0.45.0"
+          }
+        },
+        "99": {
+          "inputs": {
+            "text": "You are a professional text-to-image prompt enhancement assistant. You will receive a user's brief image description and target generation parameters (e.g., art style, mood, lighting, perspective). Based on this, expand it into a rich, detailed visual description to help the text-to-image generation AI model generate high-quality images. Specify art style, mood and atmosphere, lighting and shadows, camera angle and perspective, subject details, background elements, color palette, and rendering quality. Only output the enhanced description, do not include any explanations or prefixes."
+          },
+          "class_type": "Text Multiline (Code Compatible)",
+          "_meta": {
+            "title": "Text Multiline (Code Compatible)",
+            "cnr_id": "pr-was-node-suite-comfyui-47064894",
+            "ver": "1.0.1"
+          }
+        },
+        "101": {
+          "inputs": {
+            "clip_name": "gemma_2_2b_it_elm_bf16.safetensors",
+            "type": "pixeldit",
+            "device": "default"
+          },
+          "class_type": "CLIPLoader",
+          "_meta": {
+            "title": "Load CLIP",
+            "cnr_id": "comfy-core",
+            "ver": "0.22.0"
+          }
+        },
+        "102": {
+          "inputs": {
+            "add_noise": true,
+            "noise_seed": 197780690811833,
+            "cfg": 1,
+            "model": [
+              "109",
+              0
+            ],
+            "positive": [
+              "108",
+              0
+            ],
+            "negative": [
+              "143",
+              0
+            ],
+            "sampler": [
+              "110",
+              0
+            ],
+            "sigmas": [
+              "111",
+              0
+            ],
+            "latent_image": [
+              "106",
+              0
+            ]
+          },
+          "class_type": "SamplerCustom",
+          "_meta": {
+            "title": "SamplerCustom",
+            "cnr_id": "comfy-core",
+            "ver": "0.22.0"
+          }
+        },
+        "103": {
+          "inputs": {
+            "samples": [
+              "102",
+              0
+            ],
+            "vae": [
+              "107",
+              0
+            ]
+          },
+          "class_type": "VAEDecode",
+          "_meta": {
+            "title": "VAE Decode",
+            "cnr_id": "comfy-core",
+            "ver": "0.22.0"
+          }
+        },
+        "105": {
+          "inputs": {
+            "sigmas": "0.999,0.866,0.634,0.342,0"
+          },
+          "class_type": "ManualSigmas",
+          "_meta": {
+            "title": "ManualSigmas",
+            "cnr_id": "comfy-core",
+            "ver": "0.22.0"
+          }
+        },
+        "106": {
+          "inputs": {
+            "width": [
+              "139",
+              0
+            ],
+            "height": [
+              "139",
+              2
+            ],
+            "batch_size": [
+              "137",
+              2
+            ]
+          },
+          "class_type": "EmptyChromaRadianceLatentImage",
+          "_meta": {
+            "title": "EmptyChromaRadianceLatentImage",
+            "cnr_id": "comfy-core",
+            "ver": "0.22.0"
+          }
+        },
+        "107": {
+          "inputs": {
+            "vae_name": "pixel_space"
+          },
+          "class_type": "VAELoader",
+          "_meta": {
+            "title": "Load VAE",
+            "cnr_id": "comfy-core",
+            "ver": "0.22.0"
+          }
+        },
+        "108": {
+          "inputs": {
+            "latent_format": "flux",
+            "degrade_sigma": 0,
+            "positive": [
+              "112",
+              0
+            ],
+            "latent": [
+              "3",
+              0
+            ]
+          },
+          "class_type": "PiDConditioning",
+          "_meta": {
+            "title": "PiD Conditioning",
+            "cnr_id": "comfy-core",
+            "ver": "0.22.0"
+          }
+        },
+        "109": {
+          "inputs": {
+            "unet_name": "pid_1.5_flux1_1024_to_4096_4step_bf16.safetensors",
+            "weight_dtype": "default"
+          },
+          "class_type": "UNETLoader",
+          "_meta": {
+            "title": "Load Diffusion Model",
+            "cnr_id": "comfy-core",
+            "ver": "0.22.0"
+          }
+        },
+        "110": {
+          "inputs": {
+            "sampler_name": "lcm"
+          },
+          "class_type": "KSamplerSelect",
+          "_meta": {
+            "title": "KSamplerSelect",
+            "cnr_id": "comfy-core",
+            "ver": "0.22.0"
+          }
+        },
+        "111": {
+          "inputs": {
+            "scheduler": "simple",
+            "steps": 4,
+            "denoise": 1,
+            "model": [
+              "109",
+              0
+            ]
+          },
+          "class_type": "BasicScheduler",
+          "_meta": {
+            "title": "BasicScheduler",
+            "cnr_id": "comfy-core",
+            "ver": "0.22.0"
+          }
+        },
+        "112": {
+          "inputs": {
+            "text": [
+              "115",
+              0
+            ],
+            "clip": [
+              "101",
+              0
+            ]
+          },
+          "class_type": "CLIPTextEncode",
+          "_meta": {
+            "title": "CLIP Text Encode (Positive)",
+            "cnr_id": "comfy-core",
+            "ver": "0.22.0"
+          }
+        },
+        "114": {
+          "inputs": {
+            "text_positive": "(masterpiece, best quality, highres, photorealistic, highly detailed, aesthetic, real skin texture, dramatic studio lighting, dark moody atmosphere)\n\nThis is a striking, ultra-detailed portrait of a 23-year-old Turkish woman with an extremely slim, delicate frame, her porcelain skin almost glowing against the dark background. She has long, straight jet-black hair with blunt bangs, cascading down her bare shoulders. Her expression is intense, confident, with dark dramatic eye makeup and deep red lips slightly parted, looking directly at the camera with a hypnotic, commanding gaze.\n\nShe is wearing a thin, black sheer mesh top with long sleeves, completely transparent, revealing her extremely thin torso, prominent collarbones, visible ribs, and large natural breasts beneath. Underneath she wears a simple black leather bralette. The sheer fabric creates a textured pattern against her pale skin. Multiple thin silver necklaces of varying lengths hang at her collarbone, and her ears have multiple small silver hoop piercings.\n\nHer arms are bare, extremely slender, with delicate bone structure visible at her wrists. She wears multiple silver rings on her thin fingers. Black high-waisted glossy leather pants, skin-tight, hugging her extremely narrow hips and impossibly thin legs, tucked into black leather ankle stiletto high heels boots with very thick front platform and 3 fastening straps.\n\nShe is seated sideways on a vintage velvet chaise lounge, one leg bent, the other extended, her thin frame creating elegant lines. One hand rests near her face, fingers gently touching her neck.\n\nThe background is a dark, moody studio with dramatic shadows. A single overhead spotlight creates harsh shadows and highlights, emphasizing her thin frame and the texture of the sheer top. To one side, a large antique mirror reflects part of her figure. The floor is dark polished concrete. Hints of industrial studio equipment visible in shadows.\n\nThe overall aesthetic is dark, sensual, and high-fashion, blending gothic elegance with modern edgy style. The lighting sculpts her extremely thin figure, highlighting every bone and curve. The composition is tight and cinematic, emphasizing her intense gaze and the play of light on her pale skin and sheer fabric....",
+            "text_negative": "{\n  \"negative_prompt\": [\n    \"low resolution\",\n    \"blurry\",\n    \"bad anatomy\",\n    \"extra arms\",\n    \"extra fingers\",\n    \"deformed hands\",\n    \"mutated body\",\n    \"crossed eyes\",\n    \"oversaturated colors\",\n    \"cartoon\",\n    \"anime\",\n    \"illustration\",\n    \"flat lighting\",\n    \"overexposed highlights\",\n    \"underexposed shadows\",\n    \"plastic skin\",\n    \"watermarks\",\n    \"text\",\n    \"logo\",\n    \"cropped face\",\n    \"3D Render\",\n    \"childlike face\",\n    \"baby face\",\n    \"toddler features\",\n    \"youthful proportions\",\n    \"round infant cheeks\",\n    \"soft undefined jawline\",\n    \"immature facial structure\",\n    \"cartoonish youth\",\n    \"loli features\",\n    \"chibi proportions\",\n    \"de-aged appearance\",\n    \"small breasts\",\n    \"tiny breasts\",\n    \"fat\",\n    \"over weight\",\n    \"toy\",\n    \"toy like\",\n  ]\n}",
+            "style": "base",
+            "log_prompt": false,
+            "style_positive": true,
+            "style_negative": true
+          },
+          "class_type": "SDXLPromptStyler",
+          "_meta": {
+            "title": "\ud83d\udcdd SDXL Prompt Styler",
+            "cnr_id": "sdxl_prompt_styler",
+            "ver": "51068179927f79dce14f38c6b1984390ab242be2"
+          }
+        },
+        "115": {
+          "inputs": {
+            "source": [
+              "64",
+              0
+            ]
+          },
+          "class_type": "PreviewAny",
+          "_meta": {
+            "title": "Preview as Text",
+            "cnr_id": "comfy-core",
+            "ver": "0.45.0"
+          }
+        },
+        "122": {
+          "inputs": {
+            "width": 832,
+            "height": 1248,
+            "latent": "16ch",
+            "batch_size": 1,
+            "workflow_sizes": ""
+          },
+          "class_type": "AUSBOSS_NODES_Resolution",
+          "_meta": {
+            "title": "Latent Size \ud83c\udd8e",
+            "cnr_id": "ausboss-nodes",
+            "ver": "2.24.0"
+          }
+        },
+        "137": {
+          "inputs": {
+            "image": [
+              "59",
+              0
+            ]
+          },
+          "class_type": "GetImageSize",
+          "_meta": {
+            "title": "Get Image Size",
+            "cnr_id": "comfy-core",
+            "ver": "0.45.0"
+          }
+        },
+        "139": {
+          "inputs": {
+            "value1": "a * 4",
+            "value2": "b * 4",
+            "a": [
+              "137",
+              0
+            ],
+            "b": [
+              "137",
+              1
+            ]
+          },
+          "class_type": "easy simpleMathDual",
+          "_meta": {
+            "title": "easy simpleMathDual",
+            "cnr_id": "comfyui-easy-use",
+            "ver": "b0b47ca1372117fce575d9e744655344ebff6bef"
+          }
+        },
+        "140": {
+          "inputs": {
+            "path_template": "%TOP_FOLDER%/%MODEL_NAME%/%TEXT_ENCODER_NAME%/%FILENAME%%BATCH%",
+            "model_source": "Friendly",
+            "clip_source": "Friendly",
+            "filename_datetime": "%date:yyyy-MM-dd_hh-mm-ss%",
+            "collision_mode": "increment",
+            "detection_info": "Verbose",
+            "export_workflow_metadata": true,
+            "subfolder": "Z-Image Base",
+            "model_folder": "",
+            "clip_folder": "",
+            "image_format": "PNG",
+            "image_quality": 95,
+            "loader_priority": "First Used",
+            "save_mode": "Save",
+            "counter_digits": 3,
+            "counter_start": 1,
+            "step_preview": true,
+            "images": [
+              "95",
+              0
+            ]
+          },
+          "class_type": "SaveImageClean",
+          "_meta": {
+            "title": "Save Image Organized",
+            "cnr_id": "save-image-organized",
+            "ver": "7810a6bc6f97887d8dde789215dc8b72a066a4cd"
+          }
+        },
+        "142": {
+          "inputs": {
+            "text": [
+              "114",
+              1
+            ],
+            "clip": [
+              "96",
+              0
+            ]
+          },
+          "class_type": "CLIPTextEncode",
+          "_meta": {
+            "title": "CLIP Text Encode (negative)",
+            "cnr_id": "comfy-core",
+            "ver": "0.19.0"
+          }
+        },
+        "143": {
+          "inputs": {
+            "text": [
+              "114",
+              1
+            ],
+            "clip": [
+              "101",
+              0
+            ]
+          },
+          "class_type": "CLIPTextEncode",
+          "_meta": {
+            "title": "CLIP Text Encode (Negative)",
+            "cnr_id": "comfy-core",
+            "ver": "0.19.0"
+          }
+        },
+        "153": {
+          "inputs": {},
+          "class_type": "AUSBOSS_NODES_RunTimer",
+          "_meta": {
+            "title": "Run Timer \ud83c\udd8e",
+            "cnr_id": "ausboss-nodes",
+            "ver": "2.24.0"
+          }
+        }
+      },
+      "renders": {
+        "BF16": {
+          "prompt_id": "9a3d473e-bbfa-4a3c-ab5b-0b2086512c7a",
+          "png_sha256": "a450769093168daae15251c77237587292f6b6d951e7d25bc8b94bc70adbd08e",
+          "loader": {
+            "inputs": {
+              "unet_name": "ZImage - Base\\zImageBase.safetensors",
+              "weight_dtype": "default"
+            },
+            "class_type": "UNETLoader",
+            "_meta": {
+              "title": "Load Diffusion Model",
+              "cnr_id": "comfy-core",
+              "ver": "0.19.0"
+            }
+          }
+        },
+        "F16": {
+          "prompt_id": "b5627e98-8188-4989-ac3f-0d2572a19cfb",
+          "png_sha256": "668c30782baa6d43aadd20cd0a0971cc7b0518423559f1c10ba9f6eacd59febc",
+          "loader": {
+            "inputs": {
+              "unet_name": "S2GGUF-ZImageBase-PID-20261211\\zImageBase-F16.safetensors",
+              "weight_dtype": "default"
+            },
+            "class_type": "UNETLoader",
+            "_meta": {
+              "title": "Load Diffusion Model",
+              "cnr_id": "comfy-core",
+              "ver": "0.19.0"
+            }
+          }
+        },
+        "FP8": {
+          "prompt_id": "71e64c46-52a5-4443-a349-1341b83e176c",
+          "png_sha256": "712fb7353e22c85bfdeebb5be3787034e9b25573c2cd7cdf11b0a2a46a4e9c07",
+          "loader": {
+            "inputs": {
+              "unet_name": "S2GGUF-ZImageBase-PID-20261211\\zImageBase-fp8_e4m3fn_scaled.safetensors",
+              "weight_dtype": "default"
+            },
+            "class_type": "UNETLoader",
+            "_meta": {
+              "title": "Load Diffusion Model",
+              "cnr_id": "comfy-core",
+              "ver": "0.19.0"
+            }
+          }
+        },
+        "FP8_MIXED": {
+          "prompt_id": "89e29ec2-9b04-4294-9811-953f5875bcfe",
+          "png_sha256": "58025112831f50f2cfbee21ccbc0e8ba40624f3e14284ea24d406a1ff3d0d6c6",
+          "loader": {
+            "inputs": {
+              "unet_name": "S2GGUF-ZImageBase-PID-20261211\\zImageBase-fp8_e4m3fn_scaled_mixed.safetensors",
+              "weight_dtype": "default"
+            },
+            "class_type": "UNETLoader",
+            "_meta": {
+              "title": "Load Diffusion Model",
+              "cnr_id": "comfy-core",
+              "ver": "0.19.0"
+            }
+          }
+        },
+        "INT4_CONVROT_MIXED": {
+          "prompt_id": "e7188ae7-cf86-459f-b193-1625ea178890",
+          "png_sha256": "68de1f1101482b0ae39d10b3dca96079a4ac9b3f8ea2e132a9b1a89797f5dfb4",
+          "loader": {
+            "inputs": {
+              "unet_name": "S2GGUF-ZImageBase-PID-20261211\\zImageBase-INT4_CONVROT_MIXED.safetensors",
+              "weight_dtype": "default"
+            },
+            "class_type": "UNETLoader",
+            "_meta": {
+              "title": "Load Diffusion Model",
+              "cnr_id": "comfy-core",
+              "ver": "0.19.0"
+            }
+          }
+        },
+        "INT8": {
+          "prompt_id": "f9daf3b6-8de7-43dd-a91e-9b48180fc7b9",
+          "png_sha256": "a50aa7fad221a282dd8e7398c4e88f4c0a83d433e323bd9db1dada78ac76f55b",
+          "loader": {
+            "inputs": {
+              "unet_name": "S2GGUF-ZImageBase-PID-20261211\\zImageBase-INT8.safetensors",
+              "weight_dtype": "default"
+            },
+            "class_type": "UNETLoader",
+            "_meta": {
+              "title": "Load Diffusion Model",
+              "cnr_id": "comfy-core",
+              "ver": "0.19.0"
+            }
+          }
+        },
+        "INT8_MIXED": {
+          "prompt_id": "c5e3a481-4042-4c59-9415-57cfdf0ad846",
+          "png_sha256": "997a1837967063aa2b32b071d2e258547ff0fb0b2f919ec8b80523e166855125",
+          "loader": {
+            "inputs": {
+              "unet_name": "S2GGUF-ZImageBase-PID-20261211\\zImageBase-INT8_MIXED.safetensors",
+              "weight_dtype": "default"
+            },
+            "class_type": "UNETLoader",
+            "_meta": {
+              "title": "Load Diffusion Model",
+              "cnr_id": "comfy-core",
+              "ver": "0.19.0"
+            }
+          }
+        },
+        "NVFP4": {
+          "prompt_id": "988dbc04-067c-4dcf-9791-b9582c9c15d7",
+          "png_sha256": "0af79119d0b6381642e04f42bc915d37441266b75de1ec738c4f02b785a141f3",
+          "loader": {
+            "inputs": {
+              "unet_name": "S2GGUF-ZImageBase-PID-20261211\\zImageBase-NVFP4.safetensors",
+              "weight_dtype": "default"
+            },
+            "class_type": "UNETLoader",
+            "_meta": {
+              "title": "Load Diffusion Model",
+              "cnr_id": "comfy-core",
+              "ver": "0.19.0"
+            }
+          }
+        },
+        "NVFP4_MIXED": {
+          "prompt_id": "f6c745d6-052d-4889-b49f-923434783b13",
+          "png_sha256": "3135d689a544847b1fb87ea9be1e77a79ca8faf4f39d9e53a4b0726c138b2fb5",
+          "loader": {
+            "inputs": {
+              "unet_name": "S2GGUF-ZImageBase-PID-20261211\\zImageBase-NVFP4_MIXED.safetensors",
+              "weight_dtype": "default"
+            },
+            "class_type": "UNETLoader",
+            "_meta": {
+              "title": "Load Diffusion Model",
+              "cnr_id": "comfy-core",
+              "ver": "0.19.0"
+            }
+          }
+        },
+        "Q4_K_M": {
+          "prompt_id": "726cbf98-2810-4190-87d0-8bf3309d3178",
+          "png_sha256": "89ae8c93021a2aaa6b89e1c7e5b3e68e7fb81143fe3fb42d72cfaeb30a30f84f",
+          "loader": {
+            "class_type": "UnetLoaderGGUF",
+            "inputs": {
+              "unet_name": "S2GGUF-ZImageBase-PID-20261211\\zImageBase-Q4_K_M.gguf"
+            }
+          }
+        }
+      }
+    }
+  }
+}

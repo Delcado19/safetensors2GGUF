@@ -1408,23 +1408,15 @@ input[type="checkbox"] {
 }
 .support-cell {
   display: flex;
-  flex-direction: column;
-  gap: 4px;
+  justify-content: center;
+  align-items: center;
   width: 100%;
   min-width: 0;
-  min-height: 60px;
+  min-height: 36px;
   padding: 8px;
   border: 1px solid transparent;
   border-radius: 8px;
   background: transparent;
-  font-size: 0.78571rem;
-  white-space: normal;
-}
-.support-cell small {
-  max-width: 9rem;
-  font-size: 0.78571rem;
-  line-height: 1.35;
-  color: var(--muted);
 }
 .support-cell.pending,
 .support-level.pending {
@@ -1449,6 +1441,10 @@ input[type="checkbox"] {
 .support-cell.unknown,
 .support-level.unknown {
   color: var(--muted);
+}
+.support-cell.oversize,
+.support-level.oversize {
+  color: var(--accent);
 }
 :root[data-theme="light"] .support-cell.verified,
 :root[data-theme="light"] .support-level.verified {

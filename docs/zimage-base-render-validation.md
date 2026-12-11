@@ -93,10 +93,8 @@ requirement that quantized images must match pixels.
 All 12 jobs (original, ten conversions, repeated original) completed successfully
 and produced all three stages. Technical success is not a quality pass: plain
 NVFP4 has severe anatomy failure in this prompt/seed. On 2026-10-10 the user also
-rejected plain INT8's three stages due to severe visual drift. Both plain INT8
-and plain NVFP4 are recorded as **Severe visual drift** with a failed-support
-classification in the Workbench Base row. The eight other conversions remain
-usable within this assessment, with the larger deviations listed above. Do not infer universal
+rejected plain INT8's three stages due to severe visual drift. Both were classified as failed visual fidelity for this batch. The remaining
+eight conversions produced usable images with the deviations recorded above. Do not infer universal
 rankings or support for other checkpoints/workflows from this one sample.
 
 Descriptive raw-Base mean absolute RGB differences versus source are retained
@@ -110,3 +108,36 @@ A temporary native Windows sleep-inhibition process now protects the remaining
 authorized render/review task, without changing permanent energy settings.
 Shutdown is requested only after saving the final findings and verifying the
 retained gallery. Model files on I: and the source workflow remain unchanged.
+
+
+## 2026-12-11 Aesthetic Ultra portrait (PiD off)
+
+The user approved this batch as the basis for the Workbench Base row. Results
+apply to the installed BF16 Z-Image Base checkpoint, seed 693757180346688,
+832 x 1248, DPM++ SDE / beta, 25 steps, CFG 5, AuraFlow shift 5, and Aesthetic
+Ultra v1 c2-st10000 at strength 0.9. The workflow kept PiD off, with the
+original Vanilla Qwen3-4B encoder and ae.safetensors VAE for every run.
+Q4_K_M used the GGUF UNet loader. All ten jobs, including BF16, completed.
+
+| Format | Status | Observation versus BF16 |
+| --- | --- | --- |
+| F16 | Verified | Small gaze and boot-position changes. |
+| FP8 | Verified | Subject, pose and outfit hold. The mirror changes sides. |
+| FP8 Mixed | Verified | Pose, outfit, mirror placement and lighting stay close. |
+| INT8 | Visual drift | Subject and outfit hold. The wall and spotlight look mottled. |
+| INT8 Mixed | Verified | Close to BF16 with a cleaner background than plain INT8. |
+| INT4 ConvRot Mixed | Visual drift | The motif holds with a different camera angle and sitting pose. |
+| NVFP4 | Failed visual fidelity | Face and fabric look smeared, and the rear leg is unclear. |
+| NVFP4 Mixed | Visual drift | Sharp, with changed framing, pose and mirror placement. |
+| Q4_K_M | Visual drift | The exposed thigh replaces the trouser leg on the left side of the image. |
+| F16 Mixed | Larger than source | The guard blocked 12,309,870,248 bytes versus 12,309,866,400 bytes in BF16. |
+
+The earlier FameGrid findings remain valid for that setup, including the
+rejection of plain INT8. The December classifications describe visual fidelity
+for this workflow, not a workflow-independent quality guarantee. The three
+December batches each completed ten jobs. Workflow snapshots, job IDs, model
+file sizes and PNG checksums are recorded in
+[data/zimage-base-render-validation-2026-12-11.json](../data/zimage-base-render-validation-2026-12-11.json).
+The December batches held the original text encoder fixed. The Qwen3-4B family
+has earlier quantized render evidence, but these batches do not qualify every
+offered format for the exact installed Vanilla Qwen3-4B file.

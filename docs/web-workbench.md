@@ -106,7 +106,10 @@ Centered headers split format and policy: `FP16` / `mixed precision`, `INT8` /
 `+ConvRot`, and `INT8 + ConvRot` / `mixed precision`. This is presentation only;
 API conversion keys, writer metadata and file naming are unchanged.
 
-Z-Image Base / Lumina 2.0 retains the recorded default-policy classifications.
+Z-Image Base / Lumina 2.0 shows the user-approved classifications for the
+2026-12-11 Aesthetic Ultra portrait with PiD off. Earlier workflow findings
+remain in [the render report](zimage-base-render-validation.md). F16 Mixed
+shows the oversized-output indicator for the installed BF16 checkpoint.
 The separate Z-Image Turbo row scopes evidence to `z_image_turbo`: NVFP4_MIXED
 shows visible drift from the recorded two-prompt test; the other quantized
 formats/GGUF remain untested for that scoped policy, while FP16 precision casts

@@ -6,6 +6,11 @@ There is no active shutdown instruction or automatic publication step.
 
 ## Current acceptance and evidence
 
+- Z-Image Base: the 2026-12-11 Aesthetic Ultra portrait (PiD off) sets the
+  Workbench Base row. See `docs/zimage-base-render-validation.md` for current
+  and historical results and the linked run record. The original Vanilla
+  Qwen3-4B encoder was fixed throughout the December diffusion comparisons.
+
 The user's priority is image fidelity against the unquantized reference. They
 accept variations in execution when the motif remains intact. Acceptance below
 applies to the displayed pairs, not all models, prompts or precisions.

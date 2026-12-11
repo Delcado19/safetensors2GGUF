@@ -3,13 +3,13 @@ import { formatName } from "./FormatSelect";
 import {
   ArrowRight,
   CheckCircle2,
+  CircleArrowUp,
   CircleHelp,
   TriangleAlert,
   XCircle,
-  Clock3,
 } from "lucide-react";
 
-type Level = "verified" | "caution" | "bad" | "unknown" | "pending";
+type Level = "verified" | "caution" | "bad" | "unknown" | "pending" | "oversize";
 type Kind = "diffusion" | "text_encoder";
 type Row = {
   id: string;
@@ -22,7 +22,6 @@ type Matrix = Record<Kind, { formats: string[]; rows: Row[] }>;
 const levels = {
   pending: {
     label: "Integration pending",
-    icon: Clock3,
     note: "Local integration or validation is pending. This is not a claim that the format is fundamentally unsupported.",
   },
   verified: {
@@ -31,12 +30,12 @@ const levels = {
     note: "The project classifies this combination as supported based on tests or implementation reasoning. It does not cover every model release, quantization level or runtime configuration.",
   },
   caution: {
-    label: "Visible drift",
+    label: "Visual drift",
     icon: TriangleAlert,
     note: "Project render tests found visible but tolerable deviations from the baseline. Compare results in your own workflow.",
   },
   bad: {
-    label: "Not supported",
+    label: "Failed / Not supported",
     icon: XCircle,
     note: "The project records a tooling limitation or failed render evidence for this combination. Choose a supported alternative.",
   },
@@ -45,10 +44,17 @@ const levels = {
     icon: CircleHelp,
     note: "No confirmed project render evidence for this combination. This is neither a success nor a failure claim.",
   },
+  oversize: {
+    label: "Larger than source",
+    icon: CircleArrowUp,
+    note: "The size guard rejected the export because it would be larger than its source.",
+  },
 };
+const visibleLevels = ["verified", "caution", "bad", "unknown", "oversize"] as const;
 const label = formatName;
 const cellLevel = (row: Row, format: string): Level =>
-  row[format + "__pending"] === "true" ? "pending" : (row[format] as Level);
+  row[format + "__oversize"] === "true" ? "oversize" :
+    row[format + "__pending"] === "true" ? "pending" : (row[format] as Level);
 const cellLabel = (row: Row, format: string) =>
   row[format + "__label"] || levels[cellLevel(row, format)].label;
 function headerLines(key: string) {
@@ -159,9 +165,9 @@ export function SupportMatrix({
             onChange={(event) => setFilter(event.target.value as typeof filter)}
           >
             <option value="all">All classifications</option>
-            {Object.entries(levels).map(([key, item]) => (
+            {visibleLevels.map((key) => (
               <option key={key} value={key}>
-                {item.label}
+                {levels[key].label}
               </option>
             ))}
           </select>
@@ -185,6 +191,9 @@ export function SupportMatrix({
           <p id="support-detail-reason">
             {selected.row[selected.format + "__reason"] || levels[level].note}
           </p>
+          {selected.row[selected.format + "__scope"] && (
+            <p className="preview-note">{selected.row[selected.format + "__scope"]}</p>
+          )}
           {selected.format === "GGUF" && (
             <p className="preview-note">
               GGUF groups multiple precisions. Use format selects {selected.row.GGUF__format || "Q4_K_M"}; this
@@ -200,7 +209,7 @@ export function SupportMatrix({
           )}
           <button
             className="primary"
-            disabled={busy || level === "bad" || level === "pending" || selected.row[selected.format + "__selectable"] === "false"}
+            disabled={busy || level === "bad" || level === "pending" || level === "oversize" || selected.row[selected.format + "__selectable"] === "false"}
             onClick={() =>
               choose(
                 kind,
@@ -218,12 +227,15 @@ export function SupportMatrix({
         </div>
       )}
       <div className="support-legend">
-        {Object.entries(levels).map(([key, item]) => (
-          <span className={"support-level " + key} key={key}>
-            <item.icon size={15} />
-            {item.label}
-          </span>
-        ))}
+        {visibleLevels.map((key) => {
+          const item = levels[key];
+          return (
+            <span className={"support-level " + key} key={key}>
+              <item.icon size={15} aria-hidden="true" />
+              {item.label}
+            </span>
+          );
+        })}
       </div>
       {error && (
         <p className="picker-error" role="alert">
@@ -290,20 +302,10 @@ export function SupportMatrix({
                               selected?.row === row &&
                               selected.format === format
                             }
-                            aria-describedby={
-                              row[format + "__scope"]
-                                ? `${row.id}-${format}-scope`
-                                : undefined
-                            }
+                            title={cellLabel(row, format)}
                             onClick={() => setSelected({ row, format })}
                           >
-                            <info.icon size={18} />
-                            <span>{cellLabel(row, format)}</span>
-                            {row[format + "__scope"] && (
-                              <small id={`${row.id}-${format}-scope`}>
-                                {row[format + "__scope"]}
-                              </small>
-                            )}
+                            {"icon" in info && <info.icon size={18} aria-hidden="true" />}
                           </button>
                         </td>
                       );
@@ -347,6 +349,12 @@ export function SupportMatrix({
         <p className="preview-note">
           INT8 + ConvRot is already implemented and appears in the INT8
           columns/options above. ConvRot is a rotation method, not a bit width.
+        </p>
+        <h3>Q4 · Quality / size reference</h3>
+        <p>
+          We use Q4 as our reference sweet spot for GGUF. Below 4 bits, quality
+          tends to degrade more noticeably across language and diffusion models.
+          The exact trade-off depends on the model and quantization method.
         </p>
       </div>
     </section>
