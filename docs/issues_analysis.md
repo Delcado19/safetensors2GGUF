@@ -193,6 +193,7 @@ raw `.shape[-1]` (or `.shape[1]` for a 2D weight) is read to infer hyperparamete
 |---|---|---|
 | `ModelFlux` | `img_in.weight` | `in_channels` from `.shape[1]` |
 | `ModelQwenImage` | `img_in.weight` | same convention as Flux |
+| `ModelQwenImage21` | `img_in.weight` | ComfyUI reads the stored input width before dequantization. The NVFP4-only guard preserves width 64 for NoctQ V4 instead of exposing packed width 32. |
 | `ModelSD3` | `context_embedder.weight` | `in_features` from `.shape[1]` |
 | `ModelSD3` | `y_embedder.mlp.0.weight` | `adm_in_channels` from `.shape[1]`; missing entry caused a live NVFP4/NVFP4_MIXED crash on load (`mat1 and mat2 shapes cannot be multiplied`), fixed 2026-08-16 |
 | `ModelAura` | `cond_seq_linear.weight` | `cond_seq_dim` from `.shape[1]` |

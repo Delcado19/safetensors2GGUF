@@ -1,0 +1,148 @@
+{
+  "diffusion": {
+    "file": "zImageBase.safetensors",
+    "bytes": 12309866400,
+    "sha256": "996a67d3ff666946b1c25cbc16d1b1918b6cc0ac166309e23fe3b3d830263dee"
+  },
+  "models": {
+    "Original": {
+      "file": "Vanilla-Qwen3-4b.safetensors",
+      "bytes": 8044982048,
+      "sha256": "6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a"
+    },
+    "Q4_K_M": {
+      "file": "Vanilla-Qwen3-4b-Q4_K_M.gguf",
+      "bytes": 2497280224,
+      "sha256": "eec4febdc12624e5105c249d161932619b949f6ae1da2fbbe815024c9b8b0e32"
+    },
+    "INT4_CONVROT_MIXED": {
+      "file": "Vanilla-Qwen3-4b-INT4_CONVROT_MIXED.safetensors",
+      "bytes": 2599497488,
+      "sha256": "5009828bf9421cb3bc07735d6b41c36b74d11d97f0855e53e52b53b34c8472c2"
+    }
+  },
+  "batches": {
+    "qwen3-4b-vanilla-zimage-base": {
+      "sampler_inputs": {
+        "seed": 193635119084157,
+        "steps": 32,
+        "cfg": 3.5,
+        "sampler_name": "res_multistep",
+        "scheduler": "simple",
+        "denoise": 1,
+        "model": [
+          "6",
+          0
+        ],
+        "positive": [
+          "4",
+          0
+        ],
+        "negative": [
+          "5",
+          0
+        ],
+        "latent_image": [
+          "9",
+          2
+        ]
+      },
+      "api_reference_sha256": "02fe93466bdd2efc27da5cd43180094c9948e8947e87d704af2f510be4cf85a2",
+      "renders": {
+        "Original": {
+          "prompt_id": "881cd443-9995-450c-8f4d-c6ecdd128c24",
+          "image": {
+            "file": "Qwen3-4B-Original.png",
+            "bytes": 1836549,
+            "sha256": "98da6f759ae46693d480e5b172eb6548d7bc9f005b8da86eb536f421563c6fa7"
+          },
+          "api_sha256": "02fe93466bdd2efc27da5cd43180094c9948e8947e87d704af2f510be4cf85a2"
+        },
+        "Q4_K_M": {
+          "prompt_id": "4d88a22b-77bd-4691-b8d9-768ebd4b2638",
+          "image": {
+            "file": "Qwen3-4B-Q4_K_M.png",
+            "bytes": 1828569,
+            "sha256": "1b229fd6351cb71eaaa2e41a9512356e67fdedce49af5313dfb5eb629399a004"
+          },
+          "api_sha256": "fd88033e5fb7c08354c572a1bd06a433b287011235434b57fcc841b0afe592c4"
+        },
+        "INT4_CONVROT_MIXED": {
+          "prompt_id": "f786371b-8459-4bfa-9dc5-7ce3da2603f6",
+          "image": {
+            "file": "Qwen3-4B-INT4_CONVROT_MIXED.png",
+            "bytes": 1903837,
+            "sha256": "f0d4e5dcbc74329e5f248962c81a6e5d3e58a0b04faade4e29793e77b9a2252f"
+          },
+          "api_sha256": "c3ddc9ea784dba6771384aaf032fd36e6c64795f9487a5fa8a5949cf488a3ddb"
+        }
+      }
+    },
+    "qwen3-4b-vanilla-zimage-base-pid": {
+      "sampler_inputs": {
+        "seed": 693757180346688,
+        "steps": 25,
+        "cfg": 5,
+        "sampler_name": "dpmpp_sde",
+        "scheduler": "beta",
+        "denoise": 1,
+        "model": [
+          "76",
+          0
+        ],
+        "positive": [
+          "4",
+          0
+        ],
+        "negative": [
+          "142",
+          0
+        ],
+        "latent_image": [
+          "122",
+          2
+        ]
+      },
+      "api_reference_sha256": "03bd2142342190b5d9c0e387ea7a340bee56e8d062e8732fb1b3efa7268c794d",
+      "renders": {
+        "Original": {
+          "prompt_id": "a1981785-876a-4a91-882c-791c1eccad4e",
+          "image": {
+            "file": "Qwen3-4B-Original.png",
+            "bytes": 1264876,
+            "sha256": "4af6c7a9e3486d237810825abd8d170b15993385f77a7a17d5fbd3aa2de7082e"
+          },
+          "api_sha256": "03bd2142342190b5d9c0e387ea7a340bee56e8d062e8732fb1b3efa7268c794d"
+        },
+        "Q4_K_M": {
+          "prompt_id": "2f689aa7-366f-4ca8-9db3-49ed35288d0b",
+          "image": {
+            "file": "Qwen3-4B-Q4_K_M.png",
+            "bytes": 1155874,
+            "sha256": "c01e1f83aa44cc3f7d754a504716ad4334fd249d803d323b247a831f2841d4f4"
+          },
+          "api_sha256": "8bf5e112fab63ef25a685cdddb76391f1c661001c34e8e3e0cf485a14e82079b"
+        },
+        "INT4_CONVROT_MIXED": {
+          "prompt_id": "4d23d548-007f-4ea8-8b09-c4bff6d2edcb",
+          "image": {
+            "file": "Qwen3-4B-INT4_CONVROT_MIXED.png",
+            "bytes": 1290254,
+            "sha256": "030287775e846fc1ff526ed28baec087b4bbc56d1a4c19312f0fd2acfbc52865"
+          },
+          "api_sha256": "0ea8452ba680f9a81ffd1574aa407669c99014d1958d6d9cab09e70e21e0bb11"
+        }
+      }
+    }
+  },
+  "approved_formats": [
+    "Q4_K_M",
+    "INT4_CONVROT_MIXED"
+  ],
+  "approval_batch": "qwen3-4b-vanilla-zimage-base-pid",
+  "workbench_int4_output": {
+    "file": "Vanilla-Qwen3-4b-INT4_CONVROT_MIXED.safetensors",
+    "bytes": 2599497488,
+    "sha256": "5009828bf9421cb3bc07735d6b41c36b74d11d97f0855e53e52b53b34c8472c2"
+  }
+}

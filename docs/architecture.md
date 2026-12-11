@@ -361,6 +361,16 @@ recolor the rest of the UI.
 
 ## Text-Encoder Conversion Pipeline
 
+Full Qwen3-VL Safetensors exports retain the original language, vision and
+DeepStack keys in one file. Compression uses the same matrix eligibility rule
+as original-key text GGUF. Dense lookup tables, norms, biases and patch
+convolutions outside that rule retain their source dtype and values. Eligible
+linear matrices, including DeepStack projections, use the requested native
+Safetensors format and its alignment rules. The native CLIPLoader uses
+`krea2` for Krea 2 and `qwen_image` for Qwen Image 2.1. Plain F16 remains a
+precision cast.
+The Workbench size estimate uses the same tensor selection as the writer.
+
 `text_encoder_convert.py` converts a bare single-file HF/Transformers-style
 text-encoder checkpoint (Qwen3, T5/UMT5, Mistral, …) to GGUF (direct outtypes
 or K-quants) or to a quantized safetensors file (FP8/NVFP4). `convert_text_encoder_any()`

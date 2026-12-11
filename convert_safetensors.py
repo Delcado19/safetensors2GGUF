@@ -53,10 +53,11 @@ def _iter_output_keys(state_dict, model_arch, quant_skip_keys):
     passes MUST see the exact same keys in the exact same order, or Pass 2's
     tensors won't line up with Pass 1's planned header (see convert_
     to_safetensors()'s Pass 2 assert)."""
+    preserve = getattr(model_arch, "keys_preserve", ())
     for key in state_dict.keys():
         if key in quant_skip_keys:
             continue
-        if key.endswith(_PASSTHROUGH_TENSOR_SUFFIXES):
+        if key.endswith(_PASSTHROUGH_TENSOR_SUFFIXES) or key in preserve:
             yield key, True
             continue
         if any(x in key for x in model_arch.keys_ignore):

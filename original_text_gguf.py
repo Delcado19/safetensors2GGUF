@@ -22,6 +22,13 @@ LOADER_NOTE = ('Requires Original Text / Vision Encoder (S2GGUF), not the stock 
                'All vision tensors are retained. Loading dequantizes weights to CPU RAM; inference is unqualified.')
 
 
+def is_original_text_linear_weight(name, shape):
+    """Select matrix weights, excluding lookup tables and shape-sensitive tensors."""
+    return (len(shape) == 2 and min(shape) > 1 and np.prod(shape) > 1024
+            and name.endswith('weight') and not any(part in name for part in
+            ('embed', 'embedding', 'lm_head', 'norm', 'conv', 'position', 'patch_embed')))
+
+
 class OriginalTextKWriter(CompiledFluxWriter):
     """Reuse bounded compiled K encoding while protecting lookup and vision buffers."""
     supported_arches = tuple(ORIGINAL_ARCHES)
@@ -33,9 +40,7 @@ class OriginalTextKWriter(CompiledFluxWriter):
             from models.architectures import ModelErnieImage
             if any(part in name for part in ModelErnieImage.keys_hiprec):
                 return False
-        return (len(shape) == 2 and min(shape) > 1 and np.prod(shape) > 1024
-                and name.endswith('weight') and not any(part in name for part in
-                ('embed', 'embedding', 'lm_head', 'norm', 'conv', 'position', 'patch_embed')))
+        return is_original_text_linear_weight(name, shape)
 
     def tensor_type(self, name, shape, source_type):
         """Map original attention/FFN roles into the shared mixed-preset policy."""

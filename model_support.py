@@ -1147,6 +1147,10 @@ def build_workbench_support_tables() -> dict:
             key = row.get('arch', row.get('family'))
             row['id'] = key
             row['display_name'] = row['display_name'].rsplit(' (', 1)[0].replace(' Family', '').replace('Lumina-Image 2.0', 'Lumina 2.0')
+            if key == 'cosmos':
+                # The shared tensor architecture has render evidence for Anima only.
+                row['display_name'] = 'Anima'
+                rows.append(dict(id='cosmos_video', arch=key, display_name='Cosmos-Predict2'))
             if key == 'qwen3-4b':
                 # The two approvals apply to the vanilla checkpoint and this diffusion model.
                 tested = dict(id='qwen3-4b-zimage-base', family=key,
@@ -1162,6 +1166,40 @@ def build_workbench_support_tables() -> dict:
                     )
                 tested['GGUF__format'] = 'Q4_K_M'
                 rows.append(tested)
+            if key in {'qwen_image21', 'qwen3-vl'}:
+                # The 2.1 results come from one matched NoctQ V4 and Heretic 8B setup.
+                is_diffusion = key == 'qwen_image21'
+                tested = row if is_diffusion else dict(
+                    id='qwen3-vl-8b-qwen-image21', family=key, display_name='Qwen3-VL-8B / Qwen Image 2.1',
+                )
+                scope = 'NoctQ V4 / Wildcards T2I' if is_diffusion else 'Heretic 8B / NoctQ V4 BF16'
+                loader = 'Molbal UnetLoaderGGUF' if is_diffusion else 'S2GGUFTextEncoderLoader'
+                evidence = ' See docs/qwen-image21-render-validation-2026-12-11.md.'
+                for _, fmt in formats:
+                    tested[fmt] = SUPPORT_VERIFIED
+                    tested[fmt + '__scope'] = scope
+                    tested[fmt + '__reason'] = 'User approved the fixed-seed Wildcards T2I comparison.' + evidence
+                tested['GGUF__format'] = 'Q4_K_M'
+                tested['GGUF__reason'] = f'User approved Q4_K_M through {loader}.' + evidence
+                tested['F16_MIXED'] = SUPPORT_BAD
+                tested['F16_MIXED__oversize'] = 'true'
+                tested['F16_MIXED__label'] = 'Larger than source'
+                excess_bytes = 1920 if is_diffusion else 6072
+                tested['F16_MIXED__reason'] = (
+                    f'The size guard blocked the export, which would exceed the BF16 source by {excess_bytes:,} bytes.'
+                    + evidence
+                )
+                if is_diffusion:
+                    tested['NVFP4__reason'] = (
+                        'User approved the render after preserving the stored width of img_in.weight.' + evidence
+                    )
+                else:
+                    tested['INT4_CONVROT_MIXED'] = SUPPORT_CAUTION
+                    tested['INT4_CONVROT_MIXED__reason'] = (
+                        'The render completed. Outfit and framing drift kept this encoder variant from visual approval.'
+                        + evidence
+                    )
+                    rows.append(tested)
             if key == 'lumina2':
                 row.update(id='lumina2_base', display_name='Z-Image Base / Lumina 2.0', precision_profile='auto')
                 # The Base row reflects the latest reviewed setup. Earlier drift remains documented.
@@ -1275,13 +1313,18 @@ def build_workbench_support_tables() -> dict:
             # Native mixed INT4 is selectable; runtime evidence remains model-specific.
             fmt = 'INT4_CONVROT_MIXED'
             for row in rows:
-                if row['id'] == 'lumina2_base':
-                    # Preserve the reviewed Base INT4 render classification.
-                    row[fmt + '__selectable'] = 'true'
+                row[fmt + '__selectable'] = 'true'
+                if row['id'] in {'cosmos_video', 'hyvid', 'ltxv', 'ltxv_upscaler', 'minimax_h3', 'minimax_h3_vae', 'wan'}:
+                    # Converter support and archived runs do not establish current video fidelity.
+                    for video_format in format_keys:
+                        row[video_format] = SUPPORT_UNKNOWN
+                        row[video_format + '__reason'] = 'Current video render comparison pending.'
+                    continue
+                if row['id'] in {'cosmos', 'lumina2_base', 'qwen_image21'}:
+                    # Preserve checkpoint-specific INT4 render evidence above.
                     continue
                 zit = row['id'] == 'lumina2_turbo'
                 row[fmt] = SUPPORT_VERIFIED if zit else SUPPORT_CAUTION if row['arch'] == 'sdxl' else SUPPORT_UNKNOWN
-                row[fmt + '__selectable'] = 'true'
                 row[fmt + '__scope'] = ('ZIT / 2 LoRAs' if zit else
                                        'SDXL checkpoint test' if row['arch'] == 'sdxl' else 'Native W4A4')
                 row[fmt + '__reason'] = (

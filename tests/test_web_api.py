@@ -101,12 +101,27 @@ def test_support_matrix_uses_shared_classifications_and_reasons():
     assert len({row['id'] for row in data['text_encoder']['rows']}) == len(data['text_encoder']['rows'])
     assert data['diffusion']['formats'] == [key for _, key in model_support.TABLE_FORMATS]
     assert data['text_encoder']['formats'] == [key for _, key in model_support.TEXT_ENCODER_TABLE_FORMATS]
+    diffusion = {row['id']: row for row in data['diffusion']['rows']}
+    video_ids = ('cosmos_video', 'hyvid', 'ltxv', 'ltxv_upscaler', 'minimax_h3', 'minimax_h3_vae', 'wan')
+    assert all(diffusion[key][fmt] == 'unknown' for key in video_ids for fmt in data['diffusion']['formats'])
+    assert diffusion['cosmos']['display_name'] == 'Anima' and diffusion['cosmos']['F16'] == 'verified'
     clip = next(row for row in data['text_encoder']['rows'] if row['family'] == 'clip-l')
     assert clip['GGUF'] == 'unknown' and 'S2GGUFTextEncoderLoader' in clip['GGUF__reason']
     assert clip['F16'] == 'verified'
     qwen = next(row for row in data['diffusion']['rows'] if row['arch'] == 'qwen_image')
     assert qwen['GGUF'] == 'verified' and qwen['GGUF__scope'] == 'Q4_K_M smoke test'
     assert '3962' in qwen['GGUF__reason'] and 'quality parity' in qwen['GGUF__reason']
+    qwen21 = diffusion['qwen_image21']
+    qwen21_encoder = next(row for row in data['text_encoder']['rows'] if row['id'] == 'qwen3-vl-8b-qwen-image21')
+    assert qwen21['display_name'] == 'Qwen Image 2.1'
+    assert qwen21_encoder['display_name'] == 'Qwen3-VL-8B / Qwen Image 2.1'
+    for kind, row in (('diffusion', qwen21), ('text_encoder', qwen21_encoder)):
+        expected = dict.fromkeys(data[kind]['formats'], 'verified')
+        expected['F16_MIXED'] = 'bad'
+        if kind == 'text_encoder':
+            expected['INT4_CONVROT_MIXED'] = 'caution'
+        assert {fmt: row[fmt] for fmt in expected} == expected
+        assert row['F16_MIXED__oversize'] == 'true' and row['GGUF__format'] == 'Q4_K_M'
     krea = next(row for row in data['diffusion']['rows'] if row['arch'] == 'krea2')
     assert krea['GGUF'] == 'caution'
     assert krea['GGUF__scope'] == 'Q4_0 / molbal loader'
@@ -145,8 +160,12 @@ def test_support_matrix_uses_shared_classifications_and_reasons():
     prototype = 'INT4_CONVROT_MIXED'
     assert prototype in data['diffusion']['formats']
     assert prototype in data['text_encoder']['formats']
+    anima_encoder = next(row for row in data['text_encoder']['rows'] if row['id'] == 'qwen3-0.6b')
+    assert anima_encoder[prototype] == 'verified'
     for row in data['diffusion']['rows']:
-        assert row[prototype] == ('verified' if row['id'] == 'lumina2_turbo' else 'caution' if row['id'] in {'sdxl', 'lumina2_base'} else 'unknown')
+        expected = {'lumina2_turbo': 'verified', 'lumina2_base': 'caution',
+                    'qwen_image21': 'verified', 'sdxl': 'caution', 'cosmos': 'bad'}
+        assert row[prototype] == expected.get(row['id'], 'unknown')
         assert row[prototype + '__selectable'] == 'true'
         assert row[prototype + '__reason']
     sdxl = next(row for row in data['diffusion']['rows'] if row['arch'] == 'sdxl')

@@ -159,3 +159,7 @@ changed the mirror placement, upholstery and lighting. The user approved both
 exports after reviewing this comparison. The INT4 render used an export from
 the native Safetensors writer. The Workbench text-encoder format selector
 and the table's **Use format** action now route to the same writer.
+
+The [encoder run record](../data/zimage-base-vanilla-qwen3-4b-validation-2026-12-11.json)
+keeps both batches, model and image checksums, and the matching Workbench
+INT4 output checksum.

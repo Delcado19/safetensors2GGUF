@@ -1,0 +1,362 @@
+{
+  "workflow": {
+    "file": "Qwen Image 21 - T2I-Wildcards-Qwen3.5.json",
+    "sha256": "53bb6f8c1662ac155a8a5fb5a592a19cdc6b70db9f29fecb42422dd99f4cc6e6",
+    "width": 768,
+    "height": 1152,
+    "seed": 842487764612493,
+    "wildcard_seed": 611451060149304,
+    "steps": 25,
+    "cfg": 1,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "denoise": 1,
+    "prompt_enhancer_passthrough": true
+  },
+  "runtime": {
+    "comfyui_version": "0.45.0",
+    "gguf_diffusion_loader": "Molbal UnetLoaderGGUF",
+    "molbal_snapshot": "b77b9d8124656aa1a548d95c617da4d16cab1a2e",
+    "gguf_encoder_loader": "S2GGUFTextEncoderLoader"
+  },
+  "sources": {
+    "diffusion": {
+      "file": "NoctQ_V4_bf16.safetensors",
+      "bytes": 14230280896,
+      "sha256": "0e4b9285fe54571660d0b5d2559ade4bec9a350ce633ad2d31192f88f9d5e0d3"
+    },
+    "text_encoder": {
+      "file": "Qwen-Image-2.1-Text-Encoder-Heretic[pottokao].safetensors",
+      "bytes": 17534334584,
+      "sha256": "b1f17ffe6e043c0e1da49ba75fd537d3ea3074fee83b4c9de377bb54689774b1"
+    },
+    "vae": {
+      "file": "texture_fix_vae_for_qwen_image_2.1_bf16.safetensors",
+      "bytes": 675509688,
+      "sha256": "36f56608b02077a50a08ea3dbcdb88351298ceba49948f41f9f87186378e6908"
+    }
+  },
+  "shared_reference": true,
+  "vision_tensors": 351,
+  "deepstack_tensors": 18,
+  "renders": {
+    "diffusion": {
+      "F16_MIXED": {
+        "status": "oversize",
+        "planned_bytes": 14230282816,
+        "source_bytes": 14230280896
+      },
+      "BF16": {
+        "status": "reference",
+        "model": {
+          "file": "NoctQ_V4_bf16.safetensors",
+          "bytes": 14230280896,
+          "sha256": "0e4b9285fe54571660d0b5d2559ade4bec9a350ce633ad2d31192f88f9d5e0d3"
+        },
+        "image": {
+          "file": "NoctQ-V4-BF16.png",
+          "bytes": 1961891,
+          "sha256": "5029ed7510acbacca8a17991906ad48741b2843e5c6bffe85e52f2b81914102d"
+        },
+        "prompt_id": "a72e0f40-07c3-4d30-8cd6-2575eb687fb4"
+      },
+      "FP8_MIXED": {
+        "status": "verified",
+        "model": {
+          "file": "NoctQ-V4-FP8_MIXED.safetensors",
+          "bytes": 7251007152,
+          "sha256": "ab20568ef7fef11a31cbe3f28fb75e2f9b2195c0d76c7b5ab3a6a453536c4586"
+        },
+        "image": {
+          "file": "NoctQ-V4-FP8_MIXED.png",
+          "bytes": 1956715,
+          "sha256": "417f2782605eab6dc2317b6a2baabe6155248babfbf829ffab1b977e0c806743"
+        },
+        "prompt_id": "ce626341-9483-4ec9-87fc-37a0fdf6a289"
+      },
+      "F16": {
+        "status": "verified",
+        "model": {
+          "file": "NoctQ-V4-F16.safetensors",
+          "bytes": 14230282744,
+          "sha256": "edba5e1c85493f12fe343e5e076e3e6862aa420ffa52e484d960c21bc45faf86"
+        },
+        "image": {
+          "file": "NoctQ-V4-F16.png",
+          "bytes": 1962319,
+          "sha256": "20a8acb849b4416ea7de3ff4c57e210ab1263eb85359f3e918f1f1ea033f569c"
+        },
+        "prompt_id": "2c5cc7ac-bff5-4394-92e4-52be42565ffd"
+      },
+      "FP8": {
+        "status": "verified",
+        "model": {
+          "file": "NoctQ-V4-FP8.safetensors",
+          "bytes": 7115242736,
+          "sha256": "1df29966ffd4df28eec0fffa6e936dba8dc68156331a297592c21e11dda1126d"
+        },
+        "image": {
+          "file": "NoctQ-V4-FP8.png",
+          "bytes": 1964257,
+          "sha256": "bc17b81c83a79e188c72948ead7bfa06766c31efe9b7a0fc83b1f92beecc1c8b"
+        },
+        "prompt_id": "e0715dac-c371-4fcf-b6b2-4746197969bc"
+      },
+      "INT8": {
+        "status": "verified",
+        "model": {
+          "file": "NoctQ-V4-INT8.safetensors",
+          "bytes": 7121159196,
+          "sha256": "2b4e9f50c6da97d32dd5bbbf3eaeb7229c059a923bd0fd50267b9733289ad54a"
+        },
+        "image": {
+          "file": "NoctQ-V4-INT8.png",
+          "bytes": 1965160,
+          "sha256": "44da66ee2d4719b6bf552a16071ceabeb25df159c3bf3582b6f8c9713baeca6c"
+        },
+        "prompt_id": "eb347224-e5c4-4dae-8726-d59abc5c9cc8"
+      },
+      "INT8_MIXED": {
+        "status": "verified",
+        "model": {
+          "file": "NoctQ-V4-INT8_MIXED.safetensors",
+          "bytes": 7256775888,
+          "sha256": "748ea7d54429b998583b477ed30249a3bcec16a3ecc60c0aca51fd0eff519b4c"
+        },
+        "image": {
+          "file": "NoctQ-V4-INT8_MIXED.png",
+          "bytes": 1962325,
+          "sha256": "c45319755be8b1991a57bd04805d6f0771e1fb090b1c81fd528d698f638c6182"
+        },
+        "prompt_id": "44952d52-70d7-45e8-b7f0-c10c52d99ab8"
+      },
+      "INT4_CONVROT_MIXED": {
+        "status": "verified",
+        "model": {
+          "file": "NoctQ-V4-INT4_CONVROT_MIXED.safetensors",
+          "bytes": 3767115392,
+          "sha256": "fc657e3ae1dc8ddcf370311afec1b50e0e301bb595988c2b13e8681351d399c7"
+        },
+        "image": {
+          "file": "NoctQ-V4-INT4_CONVROT_MIXED.png",
+          "bytes": 2078193,
+          "sha256": "9d13eb901a2ac28babb7aeecee8efdbe7e6ab5152068d4e258fe37e49f3e9047"
+        },
+        "prompt_id": "69b7eba6-1cff-428b-a080-0e8986b2f52a"
+      },
+      "NVFP4": {
+        "status": "verified",
+        "model": {
+          "file": "NoctQ-V4-NVFP4-ShapeFix.safetensors",
+          "bytes": 4002798564,
+          "sha256": "6feee92db90fdc51511690667388f0bed2b6fb4ffb75eb1538e374814bd059ca"
+        },
+        "image": {
+          "file": "NoctQ-V4-NVFP4.png",
+          "bytes": 2014849,
+          "sha256": "4450149d3e029f88a0ca3f52c0ab177414690ffc6fdc286283f21753532cf5ff"
+        },
+        "prompt_id": "43497a67-406e-4b0b-b461-a4c4db0d3678"
+      },
+      "NVFP4_MIXED": {
+        "status": "verified",
+        "model": {
+          "file": "NoctQ-V4-NVFP4_MIXED.safetensors",
+          "bytes": 4197577616,
+          "sha256": "b07dda7ea1ad0f51fc4c71e9dc7a4f57b95c20b9c3006402d3448242019514c9"
+        },
+        "image": {
+          "file": "NoctQ-V4-NVFP4_MIXED.png",
+          "bytes": 1949623,
+          "sha256": "2fb96ea1f3bcdbb14f50abb8905544b1c5f7b0030e7bf78bbf0838142142050c"
+        },
+        "prompt_id": "8d377f31-1bd2-46fc-967a-2cd79f82bdf5"
+      },
+      "Q4_K_M": {
+        "status": "verified",
+        "model": {
+          "file": "NoctQ-V4-Q4_K_M.gguf",
+          "bytes": 4474343584,
+          "sha256": "29ddac5a1747d21510603337b0114f2dbaf0b8573514ec63ce785977d1472577"
+        },
+        "image": {
+          "file": "NoctQ-V4-Q4_K_M.png",
+          "bytes": 1966157,
+          "sha256": "eb6ea499751f9389f08d6a36ffa670cf06d47740efa78edf125f053f7af06ccb"
+        },
+        "prompt_id": "c3824935-88b2-449d-a2c2-0a6df7f226aa",
+        "loader": "Molbal UnetLoaderGGUF"
+      }
+    },
+    "text_encoder": {
+      "F16_MIXED": {
+        "status": "oversize",
+        "planned_bytes": 17534340656,
+        "source_bytes": 17534334584
+      },
+      "BF16": {
+        "status": "reference",
+        "model": {
+          "file": "Qwen-Image-2.1-Text-Encoder-Heretic[pottokao].safetensors",
+          "bytes": 17534334584,
+          "sha256": "b1f17ffe6e043c0e1da49ba75fd537d3ea3074fee83b4c9de377bb54689774b1"
+        },
+        "image": {
+          "file": "Qwen21-Heretic-BF16.png",
+          "bytes": 1961891,
+          "sha256": "5029ed7510acbacca8a17991906ad48741b2843e5c6bffe85e52f2b81914102d"
+        },
+        "prompt_id": "a72e0f40-07c3-4d30-8cd6-2575eb687fb4"
+      },
+      "F16": {
+        "status": "verified",
+        "model": {
+          "file": "Qwen-Image-2.1-Heretic-F16.safetensors",
+          "bytes": 17534340280,
+          "sha256": "b0d842dd5e3d5fba3ca98778b8e0eb20e3e8f03da354ca4770fb60fee49b8887"
+        },
+        "image": {
+          "file": "Qwen21-Heretic-F16.png",
+          "bytes": 1967066,
+          "sha256": "11f233cc030dba4d6347b68803268d2504e5f92a934907ee81cb52b6fdcd2464"
+        },
+        "prompt_id": "97059d11-f362-4967-b1f6-40800f1c9856"
+      },
+      "FP8": {
+        "status": "verified",
+        "model": {
+          "file": "Qwen-Image-2.1-Heretic-FP8.safetensors",
+          "bytes": 10017157624,
+          "sha256": "b159035ea138292222cb08d79c7cbbf8de57a9f962cd2d7462b0d00496cc4a43"
+        },
+        "image": {
+          "file": "Qwen21-Heretic-FP8.png",
+          "bytes": 1955655,
+          "sha256": "6d695d2af4ec80576ff61285f57f7635d79c9eb02b429e6f669470504c2ff627"
+        },
+        "prompt_id": "0d87e7d2-6868-4035-9375-a7ed92580576"
+      },
+      "FP8_MIXED": {
+        "status": "verified",
+        "model": {
+          "file": "Qwen-Image-2.1-Heretic-FP8_MIXED.safetensors",
+          "bytes": 10017157624,
+          "sha256": "b159035ea138292222cb08d79c7cbbf8de57a9f962cd2d7462b0d00496cc4a43"
+        },
+        "image": {
+          "file": "Qwen21-Heretic-FP8_MIXED.png",
+          "bytes": 1955661,
+          "sha256": "b4f356a00a3d7df92c9e2b8ec32963d5901e2885bb55aa322eb8ea262fe2097d"
+        },
+        "prompt_id": "6138f768-1e7c-4325-a979-24bae491e002"
+      },
+      "INT8": {
+        "status": "verified",
+        "model": {
+          "file": "Qwen-Image-2.1-Heretic-INT8.safetensors",
+          "bytes": 10022897832,
+          "sha256": "38216ea21218613149d69b10fbe6e3162a8b1779e3e379ecb07307185c343276"
+        },
+        "image": {
+          "file": "Qwen21-Heretic-INT8.png",
+          "bytes": 1960478,
+          "sha256": "946744093836e9a41273adeb6f9a998ff8094c358db07be5915c4351e3bba267"
+        },
+        "prompt_id": "c7a9570d-6c62-4f1b-bca9-ddde248441a6"
+      },
+      "INT8_MIXED": {
+        "status": "verified",
+        "model": {
+          "file": "Qwen-Image-2.1-Heretic-INT8_MIXED.safetensors",
+          "bytes": 10022897832,
+          "sha256": "38216ea21218613149d69b10fbe6e3162a8b1779e3e379ecb07307185c343276"
+        },
+        "image": {
+          "file": "Qwen21-Heretic-INT8_MIXED.png",
+          "bytes": 1960484,
+          "sha256": "9e1ee46072952781723bd9659329ffadb7e87351cfeed656df47e65e7651e4b5"
+        },
+        "prompt_id": "aba1fa61-bb91-442c-9014-d9c78a014357"
+      },
+      "INT4_CONVROT_MIXED": {
+        "status": "visual_drift",
+        "model": {
+          "file": "Qwen-Image-2.1-Heretic-INT4_CONVROT_MIXED.safetensors",
+          "bytes": 6880847568,
+          "sha256": "3912ca897cfa38a7e866f5791dd0be5303ff52e8de633b5f27f48f0f1fc8e967"
+        },
+        "image": {
+          "file": "Qwen21-Heretic-INT4_CONVROT_MIXED.png",
+          "bytes": 1877868,
+          "sha256": "86f5f6258fa89dac9d2eb6c8ced226d44058417be8a589684887c6b5e377c4e2"
+        },
+        "prompt_id": "a0673826-b60d-462a-8257-99cb6b49fce0"
+      },
+      "NVFP4": {
+        "status": "verified",
+        "model": {
+          "file": "Qwen-Image-2.1-Heretic-NVFP4.safetensors",
+          "bytes": 6728583928,
+          "sha256": "ff681602773feb91a9f5e77eabb4040987ed34a168e2c2e8c2f789fa6f9e9b3a"
+        },
+        "image": {
+          "file": "Qwen21-Heretic-NVFP4.png",
+          "bytes": 1988672,
+          "sha256": "331dd7dbab5f730e92098ceba09f7e030665a4482bf63f7f8d9bba21ae1b726d"
+        },
+        "prompt_id": "5161dba0-8553-4e10-8683-1e429c0264d8"
+      },
+      "NVFP4_MIXED": {
+        "status": "verified",
+        "model": {
+          "file": "Qwen-Image-2.1-Heretic-NVFP4_MIXED.safetensors",
+          "bytes": 6728583928,
+          "sha256": "ff681602773feb91a9f5e77eabb4040987ed34a168e2c2e8c2f789fa6f9e9b3a"
+        },
+        "image": {
+          "file": "Qwen21-Heretic-NVFP4_MIXED.png",
+          "bytes": 1988678,
+          "sha256": "3cc89da8b888b0a84a9900f229d93a8e932c9db73e1a1d9649ac74ab0044f852"
+        },
+        "prompt_id": "acfceccc-b6c3-4571-b63e-4cfc631eba75"
+      },
+      "Q4_K_M": {
+        "status": "verified",
+        "model": {
+          "file": "Qwen-Image-2.1-Heretic-Q4_K_M.gguf",
+          "bytes": 10324986464,
+          "sha256": "e6af6ebb5b365a0ff5320770463ed5370ab4ef907bc4b5a81b8f70083c691f54"
+        },
+        "image": {
+          "file": "Qwen21-Heretic-Q4_K_M.png",
+          "bytes": 1959819,
+          "sha256": "80e61a36caf8c23041475a342b87b931ab9363b52f0e5f89b14502b0cb58a1cf"
+        },
+        "prompt_id": "99730a92-d9ce-477b-b4a8-c21eb236121b",
+        "loader": "S2GGUFTextEncoderLoader"
+      }
+    }
+  },
+  "failed_attempts": [
+    {
+      "format": "Q4_K_M",
+      "log": "molbal-comfyui.log",
+      "error": "Isolated ComfyUI exited with 1"
+    },
+    {
+      "format": "NVFP4",
+      "history": "NVFP4-history.json",
+      "error": "NVFP4: ['Expected size for first two dimensions of batch2 tensor to be: [1, 64] but got: [1, 32].\\n']"
+    }
+  ],
+  "initial_nvfp4": {
+    "prompt_id": "f8a1274f-ddb1-4c80-85f6-a666df25ec1b",
+    "packed_input_width": 32,
+    "required_width": 64,
+    "model": {
+      "file": "NoctQ-V4-NVFP4.safetensors",
+      "bytes": 4002422000,
+      "sha256": "6dc3b5eccf8847f0e0bd19e64a69c6fd8c3b55b762859c7f865278a94484d235"
+    }
+  }
+}

@@ -798,6 +798,33 @@ _TEXT_ENCODER_MODEL_ARCH.keys_shape_critical = [
 ]
 
 
+def text_encoder_safetensors_arch(weights_path: str, target_key: str):
+    """Preserve dense Qwen3-VL lookup tables, norms, biases and patch convolutions."""
+    if target_key in {"F16", "F32", "BF16"}:
+        return _TEXT_ENCODER_MODEL_ARCH
+    state = load_state_dict(weights_path, strip_prefixes=False)
+    if not any(key.startswith(("model.visual.", "visual.")) for key in state):
+        return _TEXT_ENCODER_MODEL_ARCH
+    if detect_text_encoder_family(state) != "qwen3-vl":
+        return _TEXT_ENCODER_MODEL_ARCH
+
+    from copy import copy
+    from dequantize import _scan_quantized_layers
+    from original_text_gguf import is_original_text_linear_weight
+
+    quantized, _ = _scan_quantized_layers(state)
+    arch = copy(_TEXT_ENCODER_MODEL_ARCH)
+    shape_of = getattr(state, "shape_of", None)
+    # Packed inputs still need reconstruction; copying their bytes would lose their scales.
+    arch.keys_preserve = frozenset(
+        key for key in state
+        if key not in quantized and not is_original_text_linear_weight(
+            key, shape_of(key) if shape_of else state[key].shape,
+        )
+    )
+    return arch
+
+
 def convert_text_encoder_to_safetensors(
     weights_path: str,
     dst_path: str | None = None,
@@ -831,7 +858,8 @@ def convert_text_encoder_to_safetensors(
     """
     dst, _ = convert_to_safetensors(
         weights_path, dst_path=dst_path, target_key=target_key, overwrite=overwrite,
-        on_log=on_log, cancel_event=cancel_event, model_arch=_TEXT_ENCODER_MODEL_ARCH,
+        on_log=on_log, cancel_event=cancel_event,
+        model_arch=text_encoder_safetensors_arch(weights_path, target_key),
         strip_prefixes=False,
     )
     return dst

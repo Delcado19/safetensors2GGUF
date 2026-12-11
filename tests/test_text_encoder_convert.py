@@ -688,6 +688,30 @@ class TestConvertTextEncoderKquant:
 
 
 class TestConvertTextEncoderToSafetensors:
+    def test_full_qwen3_vl_quantizes_merger_but_preserves_visual_lookup_and_patch(self, tmp_path):
+        import torch
+        from safetensors.torch import load_file, save_file
+        from text_encoder_convert import convert_text_encoder_to_safetensors
+
+        matrix = torch.ones(64, 64, dtype=torch.bfloat16)
+        merger = "model.visual.deepstack_merger_list.0.linear_fc1.weight"
+        protected = {
+            "model.language_model.embed_tokens.weight": matrix,
+            "model.visual.pos_embed.weight": matrix,
+            "model.visual.patch_embed.proj.weight": torch.ones(8, 3, 2, 4, 4, dtype=torch.bfloat16),
+            "model.visual.deepstack_merger_list.0.norm.weight": matrix[0].clone(),
+        }
+        source = tmp_path / "source.safetensors"
+        save_file({**{key: tensor.clone() for key, tensor in protected.items()}, merger: matrix}, str(source))
+        output = convert_text_encoder_to_safetensors(str(source), target_key="NVFP4")
+        result = load_file(output)
+
+        assert result[merger].dtype == torch.uint8
+        assert result[merger].shape == (64, 32)
+        for key, tensor in protected.items():
+            assert result[key].dtype == torch.bfloat16
+            assert torch.equal(result[key], tensor)
+
     def test_quantizes_without_hf_download(self, tmp_path):
         import torch
         from safetensors.torch import save_file, load_file

@@ -219,6 +219,20 @@ class TestPlanTensorOutput:
         conf = self._check(data, "some.weight", ModelFlux(), "NVFP4")
         assert conf == {"format": "nvfp4", "full_precision_matrix_mult": True}
 
+    def test_qwen_image21_nvfp4_keeps_image_input_width(self):
+        import torch
+        from models.architectures import ModelQwenImage21
+        from safetensors_quant import plan_tensor_output, quantize_tensor_st
+
+        key = "img_in.weight"
+        data = torch.zeros(4096, 64, dtype=torch.bfloat16)
+        arch = ModelQwenImage21()
+        entries, config = plan_tensor_output(key, tuple(data.shape), data.dtype, arch, "NVFP4")
+        assert entries == [(key, "F16", (4096, 64))] and config is None
+        output = quantize_tensor_st(data, key, arch, "NVFP4")
+        assert list(output) == [key] and output[key].shape == data.shape
+        assert output[key].dtype == torch.float16
+
     def test_nvfp4_non_block_aligned_falls_back_to_f16(self):
         import torch
         from models.architectures import ModelFlux

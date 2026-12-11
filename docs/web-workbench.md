@@ -106,6 +106,11 @@ Centered headers split format and policy: `FP16` / `mixed precision`, `INT8` /
 `+ConvRot`, and `INT8 + ConvRot` / `mixed precision`. This is presentation only;
 API conversion keys, writer metadata and file naming are unchanged.
 
+Video diffusion formats show **Untested** until a current render comparison is
+qualified. Cosmos-Predict2 has its own video row because the shared architecture
+also covers the tested Anima image model. Archived Wan renders are documented in
+[the changelog](../CHANGELOG.md).
+
 Z-Image Base / Lumina 2.0 shows the user-approved classifications for the
 2026-12-11 Aesthetic Ultra portrait with PiD off. Earlier workflow findings
 remain in [the render report](zimage-base-render-validation.md). F16 Mixed

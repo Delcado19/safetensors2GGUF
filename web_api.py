@@ -51,8 +51,9 @@ from quantize import ALL_QUANT_CHOICES, LLAMA_QUANT_KEYS, estimate_output_size, 
 from safetensors_quant import SAFETENSORS_DTYPE_CHOICES, filename_suffix_for, safetensors_output_size_breakdown
 from text_encoder_convert import (
     TEXT_ENCODER_FORMAT_CHOICES, TEXT_ENCODER_SAFETENSORS_FORMATS,
-    _TEXT_ENCODER_MODEL_ARCH, _TEXT_ENCODER_SAFETENSORS_TARGET_KEY,
+    _TEXT_ENCODER_SAFETENSORS_TARGET_KEY,
     _VENDORED_REPOS, convert_text_encoder_any, detect_text_encoder_family,
+    text_encoder_safetensors_arch,
 )
 
 MODEL_SUFFIXES = {'.safetensors', '.ckpt', '.pt', '.pth', '.bin', '.gguf'}
@@ -516,9 +517,10 @@ def create_app() -> FastAPI:
             if params.model_kind == 'text_encoder':
                 family, support, reason = text_encoder_details(params)
                 # llama.cpp has a different writer: do not apply diffusion GGUF estimates.
+                target_key = _TEXT_ENCODER_SAFETENSORS_TARGET_KEY.get(params.format, params.format)
                 breakdown = (safetensors_output_size_breakdown(
-                    params.source, _TEXT_ENCODER_SAFETENSORS_TARGET_KEY.get(params.format, params.format),
-                    _TEXT_ENCODER_MODEL_ARCH, strip_prefixes=False)
+                    params.source, target_key, text_encoder_safetensors_arch(params.source, target_key),
+                    strip_prefixes=False)
                     if params.container == 'safetensors' else None)
                 return {'architecture': family, 'source_bytes': Path(params.source).stat().st_size,
                         'estimated_bytes': breakdown['total'] if breakdown else None,

@@ -479,6 +479,8 @@ class ModelQwenImage21(ModelTemplate):
     arch = 'qwen_image21'
     keys_detect = [('txt_in.text_norm.weight', 'modulation.1.weight', 'transformer_blocks.0.attn.norm_q.weight', 'img_in.weight', 'proj_out.weight')]
     keys_noquant = ['^txt_in.', '^modulation.', '^time_text_embed.', '^norm_out.', '^img_in.', '^proj_out.', '.attn.norm_q.', '.attn.norm_k.']
+    # ComfyUI infers the latent input width before unpacking NVFP4 weights.
+    keys_no_nvfp4 = ('img_in.weight',)
     keys_q8_cr = ['transformer_blocks.*.attn.to_q.*', 'transformer_blocks.*.attn.to_k.*', 'transformer_blocks.*.attn.to_v.*', 'transformer_blocks.*.attn.to_out.*']
 
 

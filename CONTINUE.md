@@ -6,6 +6,12 @@ There is no active shutdown instruction or automatic publication step.
 
 ## Current acceptance and evidence
 
+- Qwen Image 2.1 and Qwen3-VL-8B have a reviewed Wildcards T2I comparison
+  for NoctQ V4 BF16 and the Heretic BF16 encoder. The user approved the tested
+  diffusion variants and gave the encoder INT4 ConvRot Mixed visible drift.
+  The remaining rendered encoder variants passed. Both F16 Mixed exports
+  were blocked by size. See [the render report](docs/qwen-image21-render-validation-2026-12-11.md).
+
 - Z-Image Base: the 2026-12-11 Aesthetic Ultra portrait (PiD off) sets the
   Workbench Base row. See `docs/zimage-base-render-validation.md` for current
   and historical results and the linked run record. The original Vanilla
@@ -89,7 +95,7 @@ is the separate path with measured encoder memory savings.
 
 ## Remaining work (planning, not automatic execution)
 
-- **Current focused checkpoint — Krea 2 and Qwen Image 2.1 (2026-12-08):**
+- **Historical checkpoint preparation — Krea 2 and Qwen Image 2.1 (2026-12-08):**
   - Installed user ComfyUI has `ComfyUI-GGUF` (city96), but no directory named
     molbal/Marduk/Krea GGUF loader was found under `custom_nodes`. This is a
     filesystem presence check, not a loaded-node/process check. Do not tell the
