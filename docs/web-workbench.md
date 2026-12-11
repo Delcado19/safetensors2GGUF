@@ -82,9 +82,7 @@ also distinguishes INT8 storage from the optional rotation procedure.
 Civitai was not directly accessible during this naming review; no exhaustive
 cross-site naming survey is claimed.
 
-The diffusion matrix includes selectable **INT4 + ConvRot / mixed precision**:
-SDXL has visible drift in the tested RealVisXL checkpoint; ZIT has a scoped
-successful still-life test. Other models remain untested.
+The diffusion matrix includes selectable **INT4 + ConvRot / mixed precision**.
 The guide uses the full desktop workspace width. Equal-width centered format
 columns fit at 1366px and wider with normal text sizing; compact displays and
 increased text sizing retain horizontal scrolling rather than shrinking labels.
@@ -115,12 +113,14 @@ Z-Image Base / Lumina 2.0 shows the user-approved classifications for the
 2026-12-11 Aesthetic Ultra portrait with PiD off. Earlier workflow findings
 remain in [the render report](zimage-base-render-validation.md). F16 Mixed
 shows the oversized-output indicator for the installed BF16 checkpoint.
-The separate Z-Image Turbo row scopes evidence to `z_image_turbo`: NVFP4_MIXED
-shows visible drift from the recorded two-prompt test; the other quantized
-formats/GGUF remain untested for that scoped policy, while FP16 precision casts
-use existing implementation reasoning. **Use format** transfers the Turbo profile
-for safetensors; selecting GGUF resets to auto because these safetensors profiles
-do not apply to the GGUF pipeline.
+The Z-Image Turbo row scopes evidence to the `z_image_turbo` profile.
+**Use format** transfers the profile for safetensors. GGUF selection resets
+the safetensors profile to auto.
+
+Qwen Image 2.1 and its Qwen3-VL-8B encoder use the
+[reviewed Wildcards T2I comparison](qwen-image21-render-validation-2026-12-11.md).
+All rendered diffusion formats were approved. The encoder's INT4 ConvRot Mixed
+result shows visual drift. Both F16 Mixed cells show the oversized-output indicator.
 
 The Mistral table distinguishes the full 40-layer base encoder from the FLUX.2
 30-layer pruned packaging. Only the pruned row carries the recorded quantized
@@ -130,14 +130,10 @@ pruned configuration/export handling are shown as pending, not as universal
 upstream format failures. This presentation split does not implement the missing
 model detection/configuration work.
 
-Krea GGUF displays **Visible drift** / **Q4_0 / molbal loader**, linked to
-[the real two-prompt test](krea2-render-validation.md); handoff selects Q4_0. Pending
-cells use a clock icon, visible explanations, unique accessible descriptions
-and a separate evidence filter. They are excluded from the unsupported filter;
-their format-handoff button stays disabled. Mistral keeps its existing blocked
-status. Krea has scoped Q4_0 render evidence; its pinned export adapter exposes
-only the inspected source-specific allowlist. The classical table/native-writer
-contracts remain unchanged.
+The guide uses a question mark for **Untested** and a separate symbol for
+**Larger than source**. Cell details identify the tested model and loader where
+applicable. For Krea 2 RAW, the representative GGUF test is Q4_0 with the
+Molbal loader. See the [render qualification](krea2-raw-compression-qualification-2026-12-09.md).
 
 The [unsupported-entry upstream audit](unsupported-matrix-audit.md) reviews all
 negative cells as of 2026-10-06. Some grouped claims are stale or overbroad;

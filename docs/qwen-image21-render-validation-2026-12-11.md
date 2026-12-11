@@ -30,7 +30,12 @@ and 20 verified PNGs, including the shared reference in each folder.
 | GGUF Q4_K_M | 4,474,343,584 | Verified with Molbal | 10,324,986,464 | Verified with S2GGUF |
 
 F16 was published as an explicit float cast. The size guard rejected both
-F16 Mixed outputs. The original plain diffusion NVFP4 export failed at
+F16 Mixed outputs. BF16 and F16 both store 16 bits per element. The planned
+F16 Mixed tensor payload matches the source byte count for each checkpoint.
+The safetensors headers account for the entire increase of 1,920 bytes for
+diffusion and 6,072 bytes for the encoder compared with BF16.
+
+The original plain diffusion NVFP4 export failed at
 sampling because ComfyUI inferred width 32 from the packed image-input weight.
 The approved NVFP4 export stores `img_in.weight` at width 64 through the
 [NVFP4-specific guard](issues_analysis.md).

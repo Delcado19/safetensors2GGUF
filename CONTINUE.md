@@ -1,6 +1,6 @@
 # Project handoff
 
-Updated 2026-12-08. Read `AGENTS.md` for working rules and artifact locations.
+Updated 2026-12-11. Read `AGENTS.md` for working rules and artifact locations.
 This handoff replaces the superseded chronological pause/resume/shutdown notes.
 There is no active shutdown instruction or automatic publication step.
 
@@ -95,51 +95,6 @@ is the separate path with measured encoder memory savings.
 
 ## Remaining work (planning, not automatic execution)
 
-- **Historical checkpoint preparation — Krea 2 and Qwen Image 2.1 (2026-12-08):**
-  - Installed user ComfyUI has `ComfyUI-GGUF` (city96), but no directory named
-    molbal/Marduk/Krea GGUF loader was found under `custom_nodes`. This is a
-    filesystem presence check, not a loaded-node/process check. Do not tell the
-    user the Molbal loader is currently installed.
-  - Krea conversion is implemented through the project-owned pinned Molbal
-    worker `5a0a3ffa0e3eae5c6af8b0b981b660a24d5fbc04`; the ordinary city96 native
-    writer intentionally rejects Krea. Stock city96 rejects Krea GGUF, so the
-    successful renders used the pinned Molbal loader in an isolated profile;
-    Molbal is not installed into the normal ComfyUI node tree. The scoped Krea 2
-    RAW compression and motif task is complete: Q4_0 is the user-approved GGUF
-    sweet spot, Q5_1 is an approved additional render, and native NVFP4 and
-    NVFP4_MIXED are approved. Q8_0 was exploratory and is not required. The
-    tracked result records all file sizes against BF16. The separate older
-    Lustify INT8 ConvRot test is not a source-precision comparison. See
-    `docs/krea2-raw-compression-qualification-2026-12-09.md`.
-  - Installed Krea-associated Qwen3-VL-4B text encoder has an existing separate
-    original-key GGUF route and accepted direct-conditioning/image-reference
-    tests. The ordinary text-only Qwen3 family path is not a substitute for this
-    full vision encoder; companion loading reconstructs float weights and does
-    not prove low-bit inference-memory savings. See
-    `docs/companion-loader-validation.md` and Qwen comparison reports above.
-  - Qwen Image 2.1 diffusion detection and a pinned extended Molbal export route
-    exist. The 2026-10-19 evidence covers 17 schematic formats with tensor
-    readback, not a complete installed-checkpoint export. Separately, a Qwen
-    Image Edit 2511 Q4_K_M file completed one real 512px edit on the installed
-    server, but that is a different architecture/version and no source-matched
-    quality comparison. Current city96 image allowlist does not include
-    `qwen_image21`; do not infer that a GGUF emitted for that tag loads there.
-    Evidence: `docs/extended-adapter-validation.md`,
-    `data/extended-adapter-validation-2026-10-19.json`,
-    `docs/conversion-safety-validation.md`.
-  - Installed Qwen Image 2.1 text encoder `qwen3vl_8b_w4a8.safetensors` is a
-    packed INT8/ConvRot-style source and is not one of the tested Qwen Image
-    diffusion export cases. No end-to-end supported encoder route was verified
-    for this exact file. The project already rejects some packed source paths
-    pending explicit dequantization/metadata handling; inspect before attempting
-    conversion. Header inventory: `data/installed-model-policy-headers.json`.
-  - Next bounded step after reset: verify the exact installed checkpoints,
-    text-encoder files, paired loader source and current ComfyUI runtime; then
-    select one small/representative format for each exact installed pair. Do not
-    start a full conversion or GPU render until the route is confirmed and the
-    user requests the actual comparison. Compare against original at identical
-    workflow/settings/seeds if quality is the question. Preserve originals.
-
 - **Krea 2 RAW compression checkpoint (2026-12-09):** source hash
   `f99bb0ff8e362b77342bc4994e0c50906fe7ef7074864b181b7d48d2fa6d03d7`,
   26,283,332,608 bytes. Q4_0 (8,316,720,160 bytes) is the user-approved GGUF
@@ -158,13 +113,6 @@ is the separate path with measured encoder memory savings.
   `docs/krea2-raw-test-workflow-bf16-q4_0-comparison-2026-12-08.md` and
   `docs/krea2-raw-bf16-q4_0-render-comparison-2026-12-08.md`. Their I: paths
   are historical; the tracked summaries preserve settings, IDs and findings.
-  The selected Krea 2 RAW storage/quality task completed on 2026-12-09: Q4_0
-  is the preferred GGUF sweet spot and was approved with the pinned Molbal
-  loader; Q5_1 is an additional approved GGUF render. NVFP4 and NVFP4_MIXED
-  were approved against the same saved workflow and seed. Q8_0 was exploratory
-  and is not a completion requirement. All selected files are smaller than the
-  26,283,332,608-byte BF16 source; VRAM is outside this qualification. See
-  `docs/krea2-raw-compression-qualification-2026-12-09.md` and its data record.
 - First close model-coverage gaps, not optional workflow expansion. The installed
   baseline is recorded in `docs/installed-model-coverage-2026-12-08.md` and the
   associated complete JSON/CSV audit snapshot: 225 files, originally 82 candidates after
@@ -237,8 +185,5 @@ chain. Consult the relevant topic before relying on old performance or quality:
 
 ## Working-tree boundary
 
-The current uncommitted work includes runtime reports, instruction cleanup and
-the output-size guard's product code, tests and docs. No commits or pushes were
-performed. Installed source models and ComfyUI files remain unchanged.
-Recheck Git state and live processes at the next session; do not interpret an
-old note about a running Workbench or a required restart as current machine state.
+Check Git status and live processes at session start. Dated render reports
+preserve evidence from their original runs. Scratch paths may have been cleaned.
