@@ -1147,6 +1147,23 @@ def build_workbench_support_tables() -> dict:
             key = row.get('arch', row.get('family'))
             row['id'] = key
             row['display_name'] = row['display_name'].rsplit(' (', 1)[0].replace(' Family', '').replace('Lumina-Image 2.0', 'Lumina 2.0')
+            if key == 'qwen3-4b':
+                # The two approvals apply to the vanilla checkpoint and this diffusion model.
+                tested = dict(id='qwen3-4b-zimage-base', family=key,
+                              display_name='Vanilla Qwen3 4B / Z-Image Base')
+                for _, fmt in formats:
+                    tested[fmt] = SUPPORT_UNKNOWN
+                for fmt in ('GGUF', 'INT4_CONVROT_MIXED'):
+                    tested[fmt] = SUPPORT_VERIFIED
+                    tested[fmt + '__scope'] = 'Vanilla encoder / Z-Image Base BF16'
+                    tested[fmt + '__reason'] = (
+                        'User approved the visible differences in the Aesthetic Ultra portrait with PiD off. '
+                        'See docs/zimage-base-render-validation.md.'
+                    )
+                tested['GGUF__format'] = 'Q4_K_M'
+                # The native writer can produce INT4, but the encoder format dispatcher cannot select it.
+                tested['INT4_CONVROT_MIXED__selectable'] = 'false'
+                rows.append(tested)
             if key == 'lumina2':
                 row.update(id='lumina2_base', display_name='Z-Image Base / Lumina 2.0', precision_profile='auto')
                 # The Base row reflects the latest reviewed setup. Earlier drift remains documented.

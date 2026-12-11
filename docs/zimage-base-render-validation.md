@@ -141,3 +141,20 @@ file sizes and PNG checksums are recorded in
 The December batches held the original text encoder fixed. The Qwen3-4B family
 has earlier quantized render evidence, but these batches do not qualify every
 offered format for the exact installed Vanilla Qwen3-4B file.
+
+
+## Vanilla Qwen3 4B encoder comparison
+
+The original Vanilla Qwen3 4B encoder (8,044,982,048 bytes) and two exports
+were rendered with the same unquantized zImageBase diffusion model. The first
+comparison used the motel prompt and seed 193635119084157. Q4_K_M changed arm
+pose and gaze. INT4 ConvRot Mixed changed pose, perspective and lighting more
+noticeably.
+
+The follow-up used the Aesthetic Ultra portrait, seed 693757180346688, at
+832 x 1248 with PiD off. All three PNGs passed file checks. Q4_K_M
+(2,497,280,224 bytes, CLIPLoaderGGUF) retained the scene with a changed leg pose.
+INT4 ConvRot Mixed (2,599,497,488 bytes, native CLIPLoader, 252 W4A4 layers)
+changed the mirror placement, upholstery and lighting. The user approved both
+exports after reviewing this comparison. The INT4 export used the native
+Safetensors writer directly. The encoder format dispatcher does not offer it.
