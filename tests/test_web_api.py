@@ -111,6 +111,16 @@ def test_support_matrix_uses_shared_classifications_and_reasons():
     qwen = next(row for row in data['diffusion']['rows'] if row['arch'] == 'qwen_image')
     assert qwen['GGUF'] == 'verified' and qwen['GGUF__scope'] == 'Q4_K_M smoke test'
     assert '3962' in qwen['GGUF__reason'] and 'quality parity' in qwen['GGUF__reason']
+    flux3_encoder = next(row for row in data['text_encoder']['rows'] if row['id'] == 'qwen3-vl-4b-flux3')
+    for kind, row, loader in (
+        ('diffusion', diffusion['flux3'], 'Molbal UnetLoaderGGUF'),
+        ('text_encoder', flux3_encoder, 'S2GGUFTextEncoderLoader'),
+    ):
+        expected_flux3 = dict.fromkeys(data[kind]['formats'], 'verified')
+        expected_flux3['F16_MIXED'] = 'bad'
+        assert {fmt: row[fmt] for fmt in expected_flux3} == expected_flux3
+        assert row['F16_MIXED__oversize'] == 'true' and row['GGUF__format'] == 'Q4_K_M'
+        assert loader in row['GGUF__reason']
     qwen21 = diffusion['qwen_image21']
     qwen21_encoder = next(row for row in data['text_encoder']['rows'] if row['id'] == 'qwen3-vl-8b-qwen-image21')
     assert qwen21['display_name'] == 'Qwen Image 2.1'
@@ -164,7 +174,7 @@ def test_support_matrix_uses_shared_classifications_and_reasons():
     assert anima_encoder[prototype] == 'verified'
     for row in data['diffusion']['rows']:
         expected = {'lumina2_turbo': 'verified', 'lumina2_base': 'caution',
-                    'qwen_image21': 'verified', 'sdxl': 'caution', 'cosmos': 'bad'}
+                    'flux3': 'verified', 'qwen_image21': 'verified', 'sdxl': 'caution', 'cosmos': 'bad'}
         assert row[prototype] == expected.get(row['id'], 'unknown')
         assert row[prototype + '__selectable'] == 'true'
         assert row[prototype + '__reason']

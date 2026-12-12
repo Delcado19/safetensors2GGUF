@@ -117,6 +117,11 @@ The Z-Image Turbo row scopes evidence to the `z_image_turbo` profile.
 **Use format** transfers the profile for safetensors. GGUF selection resets
 the safetensors profile to auto.
 
+FLUX.3 Klein and Qwen3-VL-4B / FLUX.3 Klein have scoped T2I approval for all
+rendered conversions. Both F16 Mixed cells show the oversized-output indicator.
+See the [diffusion report](flux3-klein-t2i-render-validation-2026-12-11.md) and
+[encoder report](flux3-qwen3-vl-4b-render-validation-2026-12-12.md) for the corresponding GGUF loaders.
+
 Qwen Image 2.1 and its Qwen3-VL-8B encoder use the
 [reviewed Wildcards T2I comparison](qwen-image21-render-validation-2026-12-11.md).
 All rendered diffusion formats were approved. The encoder's INT4 ConvRot Mixed

@@ -1,10 +1,16 @@
 # Project handoff
 
-Updated 2026-12-11. Read `AGENTS.md` for working rules and artifact locations.
+Updated 2026-12-12. Read `AGENTS.md` for working rules and artifact locations.
 This handoff replaces the superseded chronological pause/resume/shutdown notes.
 There is no active shutdown instruction or automatic publication step.
 
 ## Current acceptance and evidence
+
+- FLUX.3 Klein diffusion and its Qwen3-VL-4B encoder completed separate
+  fixed-seed T2I comparisons. The user approved every rendered variant.
+  F16 Mixed exceeded the source size in both sets. See the
+  [diffusion report](docs/flux3-klein-t2i-render-validation-2026-12-11.md)
+  and [encoder report](docs/flux3-qwen3-vl-4b-render-validation-2026-12-12.md).
 
 - Qwen Image 2.1 and Qwen3-VL-8B have a reviewed Wildcards T2I comparison
   for NoctQ V4 BF16 and the Heretic BF16 encoder. The user approved the tested

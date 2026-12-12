@@ -1,0 +1,133 @@
+{
+  "scope": "User-approved fixed-seed FLUX.3 Klein diffusion T2I comparison",
+  "workflow": "image_flux3_klein_t2i.json",
+  "workflow_sha256": "05bb7543de6a9b60079bbe895ed7d247ababba3f19a44d510ec89dc99346811b",
+  "model": "Flux.3 Klein\\flux3_image_klein_sd_bf16.safetensors",
+  "encoder": "Krea 2 - Flux.3 Klein\\qwen3vl-4b-abliterated.safetensors",
+  "vae": "Ernie - Flux.2\\flux2-vae.safetensors",
+  "seed": 639131779922381,
+  "steps": 50,
+  "cfg": 3.5,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "denoise": 1,
+  "gguf_loader": "Molbal UnetLoaderGGUF b07c7e0437eeb4b2dab6e96509cbb8efdabf1b01",
+  "source_bytes": 11097404512,
+  "conversion_results": {
+    "F16": 11097407328,
+    "F16_MIXED": "Quantized output is larger than the original source (11097407416 > 11097404512 bytes); output was not published: I:\\safetensors2GGUF\\conversions\\flux3-klein-comparison\\FLUX3-Klein-F16_MIXED.safetensors",
+    "FP8": 5549606708,
+    "FP8_MIXED": 5549977776,
+    "INT8": 5555728856,
+    "INT8_MIXED": 5556099400,
+    "INT4_CONVROT_MIXED": 2782354288,
+    "NVFP4": 3122438996,
+    "NVFP4_MIXED": 3122981984,
+    "Q4_K_M": 3123680032
+  },
+  "render_results": {
+    "BF16": {
+      "prompt_id": "483f63e5-285a-4ef0-b689-6e9a53dd8a96",
+      "status": "success",
+      "image": "I:\\safetensors2GGUF\\tests\\flux3-klein-comparison\\output\\FLUX3-Klein-T2I-Comparison\\FLUX3-Klein-T2I-BF16_00001_.png",
+      "sha256": "962290cf879b05ae1c645ec82453525852fc507fdc8f73bb00e10db8fca1e129",
+      "dimensions": [
+        1184,
+        1776
+      ]
+    },
+    "F16": {
+      "prompt_id": "4bd5d107-c251-4bc1-bd6f-cfb6522f2a52",
+      "status": "success",
+      "image": "I:\\safetensors2GGUF\\tests\\flux3-klein-comparison\\output\\FLUX3-Klein-T2I-Comparison\\FLUX3-Klein-T2I-F16_00001_.png",
+      "sha256": "c1d50c78ff38d4c7d5128dbd09d3ad9481be6d01f8e3925cbd8e7ea072b65c4c",
+      "dimensions": [
+        1184,
+        1776
+      ]
+    },
+    "F16_MIXED": {
+      "export_blocked": "Quantized output is larger than the original source (11097407416 > 11097404512 bytes); output was not published: I:\\safetensors2GGUF\\conversions\\flux3-klein-comparison\\FLUX3-Klein-F16_MIXED.safetensors"
+    },
+    "FP8": {
+      "prompt_id": "ba1591f5-6e42-4cd0-8fc0-05d2bc44b720",
+      "status": "success",
+      "image": "I:\\safetensors2GGUF\\tests\\flux3-klein-comparison\\output\\FLUX3-Klein-T2I-Comparison\\FLUX3-Klein-T2I-FP8_00001_.png",
+      "sha256": "b1db0b1096858b377b6049d6ef9c4526e06efb6763f1b0d39b6805629ec96046",
+      "dimensions": [
+        1184,
+        1776
+      ]
+    },
+    "FP8_MIXED": {
+      "prompt_id": "943c9ee2-eccd-4d5a-a3be-81a61f71148b",
+      "status": "success",
+      "image": "I:\\safetensors2GGUF\\tests\\flux3-klein-comparison\\output\\FLUX3-Klein-T2I-Comparison\\FLUX3-Klein-T2I-FP8_MIXED_00001_.png",
+      "sha256": "a25119cbb532e220c1cff0c95fe832ea0a3f4519ec0194dc165abeaa2a76022d",
+      "dimensions": [
+        1184,
+        1776
+      ]
+    },
+    "INT8": {
+      "prompt_id": "c7f178c1-1c0e-4402-bf4c-977499cfc33a",
+      "status": "success",
+      "image": "I:\\safetensors2GGUF\\tests\\flux3-klein-comparison\\output\\FLUX3-Klein-T2I-Comparison\\FLUX3-Klein-T2I-INT8_00001_.png",
+      "sha256": "27cd91da0d0843a4d66e27fbb39517a1173b3ecea48e21cd8c818fa80bde22f4",
+      "dimensions": [
+        1184,
+        1776
+      ]
+    },
+    "INT8_MIXED": {
+      "prompt_id": "90299dee-0aca-40ad-b9eb-b12a84f31377",
+      "status": "success",
+      "image": "I:\\safetensors2GGUF\\tests\\flux3-klein-comparison\\output\\FLUX3-Klein-T2I-Comparison\\FLUX3-Klein-T2I-INT8_MIXED_00001_.png",
+      "sha256": "bd5ef543a2d1aad778b5ff5d538caf1a09ac0c216829407faff703b457ee39a0",
+      "dimensions": [
+        1184,
+        1776
+      ]
+    },
+    "INT4_CONVROT_MIXED": {
+      "prompt_id": "adadf96d-69a8-41d2-9142-8cbc332bfb5c",
+      "status": "success",
+      "image": "I:\\safetensors2GGUF\\tests\\flux3-klein-comparison\\output\\FLUX3-Klein-T2I-Comparison\\FLUX3-Klein-T2I-INT4_CONVROT_MIXED_00001_.png",
+      "sha256": "8b4da6d4164db558a870cc201a01917b5660f77318d2777dee4d18b028b6b230",
+      "dimensions": [
+        1184,
+        1776
+      ]
+    },
+    "NVFP4": {
+      "prompt_id": "af2fa34e-bad5-4df6-917c-fcc8c9a769fc",
+      "status": "success",
+      "image": "I:\\safetensors2GGUF\\tests\\flux3-klein-comparison\\output\\FLUX3-Klein-T2I-Comparison\\FLUX3-Klein-T2I-NVFP4_00001_.png",
+      "sha256": "c98fbadd8b2e25a527c5dca9f4d808baba506c64d903060906e943a464ea8fd8",
+      "dimensions": [
+        1184,
+        1776
+      ]
+    },
+    "NVFP4_MIXED": {
+      "prompt_id": "5aaee199-0803-4fbc-a0fa-a23e26296bd2",
+      "status": "success",
+      "image": "I:\\safetensors2GGUF\\tests\\flux3-klein-comparison\\output\\FLUX3-Klein-T2I-Comparison\\FLUX3-Klein-T2I-NVFP4_MIXED_00001_.png",
+      "sha256": "0d30e16c4c3f90559ed35edda7e557fd88e849e472e32d97255be3405196892c",
+      "dimensions": [
+        1184,
+        1776
+      ]
+    },
+    "Q4_K_M": {
+      "prompt_id": "5194fb1c-99b5-4a4c-a4d7-3f8e97bd3c47",
+      "status": "success",
+      "image": "I:\\safetensors2GGUF\\tests\\flux3-klein-comparison\\output\\FLUX3-Klein-T2I-Comparison\\FLUX3-Klein-T2I-Q4_K_M_00001_.png",
+      "sha256": "bc3b32f4454ede6c4d06be2a8f579da938f46606ca12ca81f24fb0aa3b166ce1",
+      "dimensions": [
+        1184,
+        1776
+      ]
+    }
+  }
+}

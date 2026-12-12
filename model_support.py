@@ -1166,6 +1166,31 @@ def build_workbench_support_tables() -> dict:
                     )
                 tested['GGUF__format'] = 'Q4_K_M'
                 rows.append(tested)
+            if key in {'flux3', 'qwen3-vl'}:
+                # The T2I turns independently fixed the diffusion checkpoint and the encoder.
+                is_diffusion = key == 'flux3'
+                flux3 = row if is_diffusion else dict(
+                    id='qwen3-vl-4b-flux3', family=key, display_name='Qwen3-VL-4B / FLUX.3 Klein',
+                )
+                report = ('flux3-klein-t2i-render-validation-2026-12-11' if is_diffusion else
+                          'flux3-qwen3-vl-4b-render-validation-2026-12-12')
+                evidence = f' See docs/{report}.md.'
+                for _, fmt in formats:
+                    flux3[fmt] = SUPPORT_VERIFIED
+                    flux3[fmt + '__scope'] = 'FLUX.3 Klein BF16 / T2I'
+                    flux3[fmt + '__reason'] = 'User approved the fixed-seed T2I comparison.' + evidence
+                loader = 'Molbal UnetLoaderGGUF' if is_diffusion else 'S2GGUFTextEncoderLoader'
+                flux3['GGUF__format'] = 'Q4_K_M'
+                flux3['GGUF__reason'] = f'User approved Q4_K_M through {loader}.' + evidence
+                flux3['F16_MIXED'] = SUPPORT_BAD
+                flux3['F16_MIXED__oversize'] = 'true'
+                flux3['F16_MIXED__label'] = 'Larger than source'
+                excess_bytes = 2904 if is_diffusion else 5776
+                flux3['F16_MIXED__reason'] = (
+                    f'The size guard blocked an export {excess_bytes:,} bytes larger than BF16.' + evidence
+                )
+                if not is_diffusion:
+                    rows.append(flux3)
             if key in {'qwen_image21', 'qwen3-vl'}:
                 # The 2.1 results come from one matched NoctQ V4 and Heretic 8B setup.
                 is_diffusion = key == 'qwen_image21'
@@ -1320,7 +1345,7 @@ def build_workbench_support_tables() -> dict:
                         row[video_format] = SUPPORT_UNKNOWN
                         row[video_format + '__reason'] = 'Current video render comparison pending.'
                     continue
-                if row['id'] in {'cosmos', 'lumina2_base', 'qwen_image21'}:
+                if row['id'] in {'cosmos', 'flux3', 'lumina2_base', 'qwen_image21'}:
                     # Preserve checkpoint-specific INT4 render evidence above.
                     continue
                 zit = row['id'] == 'lumina2_turbo'

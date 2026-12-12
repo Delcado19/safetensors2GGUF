@@ -1,0 +1,135 @@
+{
+  "scope": "User-approved fixed-seed FLUX.3 T2I encoder comparison",
+  "workflow": "image_flux3_klein_t2i.json",
+  "workflow_sha256": "05bb7543de6a9b60079bbe895ed7d247ababba3f19a44d510ec89dc99346811b",
+  "encoder": "Krea 2 - Flux.3 Klein\\qwen3vl-4b-abliterated.safetensors",
+  "source_bytes": 8875713408,
+  "diffusion": "Flux.3 Klein\\flux3_image_klein_sd_bf16.safetensors",
+  "vae": "Ernie - Flux.2\\flux2-vae.safetensors",
+  "seed": 639131779922381,
+  "steps": 50,
+  "cfg": 3.5,
+  "sampler_name": "euler",
+  "scheduler": "simple",
+  "denoise": 1,
+  "gguf_loader": "S2GGUFTextEncoderLoader",
+  "vision_tensors": 315,
+  "deepstack_tensors": 18,
+  "conversion_results": {
+    "F16": 8875718832,
+    "F16_MIXED": "Quantized output is larger than the original source (8875719184 > 8875713408 bytes); output was not published: I:\\safetensors2GGUF\\conversions\\flux3-qwen3-vl-4b\\FLUX3-Qwen3-VL-4B-F16_MIXED.safetensors",
+    "FP8": 4831446608,
+    "FP8_MIXED": 4831446608,
+    "INT8": 4836864368,
+    "INT8_MIXED": 4836864368,
+    "INT4_CONVROT_MIXED": 2814686472,
+    "NVFP4": 3062083824,
+    "NVFP4_MIXED": 3062083824,
+    "Q4_K_M": 4113807072
+  },
+  "render_results": {
+    "BF16": {
+      "prompt_id": "76fbdc83-e4d1-4ca8-a011-2fd9e2433ba9",
+      "status": "success",
+      "image": "I:\\safetensors2GGUF\\tests\\flux3-qwen3-vl-4b\\output\\FLUX3-Qwen3-VL-4B-Comparison\\FLUX3-Qwen3-VL-4B-BF16_00001_.png",
+      "sha256": "c9dedce2e65605e7abb6b6333120ff795810cd461a3a46cff72a2f47d5eb98c9",
+      "dimensions": [
+        1184,
+        1776
+      ]
+    },
+    "F16": {
+      "prompt_id": "ff93b388-4b14-4327-b3d4-d168ab492dad",
+      "status": "success",
+      "image": "I:\\safetensors2GGUF\\tests\\flux3-qwen3-vl-4b\\output\\FLUX3-Qwen3-VL-4B-Comparison\\FLUX3-Qwen3-VL-4B-F16_00001_.png",
+      "sha256": "326dbb66db4fdb743f50945b5dac7a0b345e694eb0b570c16ebe2f06ff295313",
+      "dimensions": [
+        1184,
+        1776
+      ]
+    },
+    "F16_MIXED": {
+      "export_blocked": "Quantized output is larger than the original source (8875719184 > 8875713408 bytes); output was not published: I:\\safetensors2GGUF\\conversions\\flux3-qwen3-vl-4b\\FLUX3-Qwen3-VL-4B-F16_MIXED.safetensors"
+    },
+    "FP8": {
+      "prompt_id": "131b2b78-fb1d-401d-9c4b-a06d07b8a17e",
+      "status": "success",
+      "image": "I:\\safetensors2GGUF\\tests\\flux3-qwen3-vl-4b\\output\\FLUX3-Qwen3-VL-4B-Comparison\\FLUX3-Qwen3-VL-4B-FP8_00001_.png",
+      "sha256": "ff28ced12ddca98152e958d5d9429bbd0418c65bbac9009b4757dffb0e4d71d4",
+      "dimensions": [
+        1184,
+        1776
+      ]
+    },
+    "FP8_MIXED": {
+      "prompt_id": "b2e15b3d-538f-4e3d-bda1-4a77d9dafd02",
+      "status": "success",
+      "image": "I:\\safetensors2GGUF\\tests\\flux3-qwen3-vl-4b\\output\\FLUX3-Qwen3-VL-4B-Comparison\\FLUX3-Qwen3-VL-4B-FP8_MIXED_00001_.png",
+      "sha256": "a64007577cc81b4b7263278d526f7e0157b0c9a3d5e8784429428ae2f13af79b",
+      "dimensions": [
+        1184,
+        1776
+      ]
+    },
+    "INT8": {
+      "prompt_id": "809e7ed3-9a34-4398-82c4-52ed36f00db4",
+      "status": "success",
+      "image": "I:\\safetensors2GGUF\\tests\\flux3-qwen3-vl-4b\\output\\FLUX3-Qwen3-VL-4B-Comparison\\FLUX3-Qwen3-VL-4B-INT8_00001_.png",
+      "sha256": "f56c8e3aad6ca03e6008f5ef372de361f52f9765d0ba0e1637053143528add57",
+      "dimensions": [
+        1184,
+        1776
+      ]
+    },
+    "INT8_MIXED": {
+      "prompt_id": "6067fe8b-b41f-426a-80c4-2590afe9603d",
+      "status": "success",
+      "image": "I:\\safetensors2GGUF\\tests\\flux3-qwen3-vl-4b\\output\\FLUX3-Qwen3-VL-4B-Comparison\\FLUX3-Qwen3-VL-4B-INT8_MIXED_00001_.png",
+      "sha256": "8763e9f505595f5bd741b955e41b86cde7c0da038fbcdaeae02ec89aa3a1406c",
+      "dimensions": [
+        1184,
+        1776
+      ]
+    },
+    "INT4_CONVROT_MIXED": {
+      "prompt_id": "44cf07c8-dc08-4c4e-99eb-b5d798f3905c",
+      "status": "success",
+      "image": "I:\\safetensors2GGUF\\tests\\flux3-qwen3-vl-4b\\output\\FLUX3-Qwen3-VL-4B-Comparison\\FLUX3-Qwen3-VL-4B-INT4_CONVROT_MIXED_00001_.png",
+      "sha256": "843694408a90493d8344d8f9198100407624f6c6c1a39683d2e423acfc002f8c",
+      "dimensions": [
+        1184,
+        1776
+      ]
+    },
+    "NVFP4": {
+      "prompt_id": "a6e0c710-a5c6-46c7-bc02-12bd158d820b",
+      "status": "success",
+      "image": "I:\\safetensors2GGUF\\tests\\flux3-qwen3-vl-4b\\output\\FLUX3-Qwen3-VL-4B-Comparison\\FLUX3-Qwen3-VL-4B-NVFP4_00001_.png",
+      "sha256": "105140fea638d153220b05c2ec51d8513b4e015b01045931e6f65a61cb234340",
+      "dimensions": [
+        1184,
+        1776
+      ]
+    },
+    "NVFP4_MIXED": {
+      "prompt_id": "09c88860-341b-473d-ac9a-955c89c7e007",
+      "status": "success",
+      "image": "I:\\safetensors2GGUF\\tests\\flux3-qwen3-vl-4b\\output\\FLUX3-Qwen3-VL-4B-Comparison\\FLUX3-Qwen3-VL-4B-NVFP4_MIXED_00001_.png",
+      "sha256": "3083f4e44f53d4caae394ae619d135dd7c7798e11e84c8bccf232bc0348af58b",
+      "dimensions": [
+        1184,
+        1776
+      ]
+    },
+    "Q4_K_M": {
+      "prompt_id": "9d153456-cc53-48c3-bfdf-81ed5821e046",
+      "status": "success",
+      "image": "I:\\safetensors2GGUF\\tests\\flux3-qwen3-vl-4b\\output\\FLUX3-Qwen3-VL-4B-Comparison\\FLUX3-Qwen3-VL-4B-Q4_K_M_00001_.png",
+      "sha256": "70a838e1460b79c588cbfa3898d1cbe537e401ee5a620e6a0646b1581b007839",
+      "dimensions": [
+        1184,
+        1776
+      ]
+    }
+  }
+}
