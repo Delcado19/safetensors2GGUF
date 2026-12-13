@@ -108,9 +108,10 @@ def test_support_matrix_uses_shared_classifications_and_reasons():
     clip = next(row for row in data['text_encoder']['rows'] if row['family'] == 'clip-l')
     assert clip['GGUF'] == 'unknown' and 'S2GGUFTextEncoderLoader' in clip['GGUF__reason']
     assert clip['F16'] == 'verified'
-    qwen = next(row for row in data['diffusion']['rows'] if row['arch'] == 'qwen_image')
-    assert qwen['GGUF'] == 'verified' and qwen['GGUF__scope'] == 'Q4_K_M smoke test'
-    assert '3962' in qwen['GGUF__reason'] and 'quality parity' in qwen['GGUF__reason']
+    assert 'qwen_image' not in diffusion
+    legacy_qwen = next(row for row in model_support.build_support_table() if row['arch'] == 'qwen_image')
+    assert legacy_qwen['GGUF'] == 'verified' and legacy_qwen['GGUF__scope'] == 'Q4_K_M smoke test'
+    assert '3962' in legacy_qwen['GGUF__reason'] and 'quality parity' in legacy_qwen['GGUF__reason']
     flux3_encoder = next(row for row in data['text_encoder']['rows'] if row['id'] == 'qwen3-vl-4b-flux3')
     for kind, row, loader in (
         ('diffusion', diffusion['flux3'], 'Molbal UnetLoaderGGUF'),
@@ -133,14 +134,46 @@ def test_support_matrix_uses_shared_classifications_and_reasons():
         assert {fmt: row[fmt] for fmt in expected} == expected
         assert row['F16_MIXED__oversize'] == 'true' and row['GGUF__format'] == 'Q4_K_M'
     krea = next(row for row in data['diffusion']['rows'] if row['arch'] == 'krea2')
-    assert krea['GGUF'] == 'caution'
-    assert krea['GGUF__scope'] == 'Q4_0 / molbal loader'
+    assert krea['GGUF__scope'] == 'Krea 2 RAW / Molbal'
     assert krea['GGUF__format'] == 'Q4_0'
-    assert 'GGUF__pending' not in krea
-    assert 'Four successful renders' in krea['GGUF__reason']
-    assert 'not an unquantized-original' in krea['GGUF__reason']
-    assert qwen['NVFP4_MIXED'] == 'caution' and 'whiskers' in qwen['NVFP4_MIXED__reason']
-    assert qwen['INT8_MIXED'] == 'caution' and 'small visible detail' in qwen['INT8_MIXED__reason']
+    assert all(krea[fmt] == 'verified' for fmt in ('GGUF', 'FP8', 'FP8_MIXED', 'INT8_MIXED', 'NVFP4', 'NVFP4_MIXED'))
+    assert krea['INT8'] == 'caution' and krea['INT4_CONVROT_MIXED'] == 'unknown'
+    ernie = diffusion['ernie_image']
+    assert ernie['GGUF'] == 'caution' and ernie['GGUF__format'] == 'Q4_K_M'
+    encoders = {row['id']: row for row in data['text_encoder']['rows']}
+    assert {'qwen2.5-vl-7b', 'qwen3-vl'}.isdisjoint(encoders)
+    edit_2511 = diffusion['qwen-image-edit-2511']
+    edit_2511_encoder = encoders['qwen2.5-vl-7b-qwen-image-edit-2511']
+    assert edit_2511['display_name'] == edit_2511_encoder['diffusion_models'] == 'Qwen Image Edit 2511'
+    assert edit_2511_encoder['encoder_name'] == 'Qwen2.5-VL-7B'
+    for row, unavailable in ((edit_2511, set()), (edit_2511_encoder, {'F16_MIXED'})):
+        assert {fmt for fmt in data['diffusion']['formats'] if row[fmt] != 'verified'} == unavailable
+        assert row['GGUF__format'] == 'Q4_K_M'
+        assert '100% motif fidelity' in row['INT4_CONVROT_MIXED__reason']
+        assert all('FP16 upcast' in row[fmt + '__reason'] and not row.get(fmt + '__oversize')
+                   for fmt in ('FP8', 'FP8_MIXED', 'INT8', 'INT8_MIXED'))
+        assert 'Comfy-Org BF16 reference' in row['FP8__reason']
+    assert 'Pixel-identical' in edit_2511['F16_MIXED__reason']
+    assert edit_2511_encoder['F16_MIXED__selectable'] == 'false'
+    assert 'no F16 Mixed route' in edit_2511_encoder['F16_MIXED__reason']
+    assert encoders['qwen3-vl-4b-flux3']['diffusion_models'] == 'FLUX.3 Klein'
+    assert encoders['qwen3-vl-8b-qwen-image21']['diffusion_models'] == 'Qwen Image 2.1'
+    assert encoders['qwen3-vl-4b-krea2']['encoder_name'] == 'Qwen3-VL-4B'
+    assert {'SDXL', 'FLUX.1'} <= set(encoders['clip-l']['diffusion_models'].split(' | '))
+    vanilla = encoders['qwen3-4b-zimage-base']
+    assert {fmt for fmt in data['text_encoder']['formats'] if vanilla[fmt] != 'verified'} == {'F16_MIXED'}
+    assert vanilla['F16_MIXED'] == 'bad' and vanilla['F16_MIXED__selectable'] == 'false'
+    assert vanilla['diffusion_models'] == 'Z-Image Base/Turbo'
+    assert encoders['qwen3-4b']['diffusion_models'] == 'FLUX.2 Klein 4B'
+    assert encoders['ernie-image-pe']['INT8_MIXED'] == 'verified'
+    assert all(encoders['umt5-xxl'][fmt] == 'unknown'
+               for fmt in data['text_encoder']['formats'] if fmt != 'F16_MIXED')
+    assert all(row['F16_MIXED'] == 'bad' and row['F16_MIXED__selectable'] == 'false'
+               for row in encoders.values())
+    krea_encoder = encoders['qwen3-vl-4b-krea2']
+    assert krea_encoder['INT4_CONVROT_MIXED'] == 'bad' and krea_encoder['F16_MIXED__oversize'] == 'true'
+    assert legacy_qwen['NVFP4_MIXED'] == 'caution' and 'whiskers' in legacy_qwen['NVFP4_MIXED__reason']
+    assert legacy_qwen['INT8_MIXED'] == 'caution' and 'small visible detail' in legacy_qwen['INT8_MIXED__reason']
     lumina = next(row for row in data['diffusion']['rows'] if row['id'] == 'lumina2_base')
     verified = ('F16', 'FP8', 'FP8_MIXED', 'INT8_MIXED')
     drift = ('GGUF', 'INT8', 'INT4_CONVROT_MIXED', 'NVFP4_MIXED')
@@ -154,7 +187,7 @@ def test_support_matrix_uses_shared_classifications_and_reasons():
     turbo = next(row for row in data['diffusion']['rows'] if row['id'] == 'lumina2_turbo')
     assert turbo['NVFP4_MIXED'] == 'verified' and turbo['precision_profile'] == 'z_image_turbo'
     assert all(turbo[fmt] == 'verified' for fmt in ('FP8', 'FP8_MIXED', 'INT8', 'INT8_MIXED', 'NVFP4'))
-    assert turbo['GGUF'] == 'verified' and turbo['GGUF__scope'] == 'Q4_K_M / 2 LoRAs'
+    assert turbo['GGUF'] == 'verified' and turbo['GGUF__scope'] == 'Q4_K_M'
     assert 'Two prompts' in turbo['NVFP4_MIXED__reason']
     full = next(row for row in data['text_encoder']['rows'] if row['id'] == 'mistral-small-3.2-24b_full')
     pruned = next(row for row in data['text_encoder']['rows'] if row['id'] == 'mistral-small-3.2-24b_flux2_pruned')
@@ -166,7 +199,8 @@ def test_support_matrix_uses_shared_classifications_and_reasons():
     assert model_support.text_encoder_support_level('mistral-small-3.2-24b', 'GGUF') == 'bad'
     assert not any('Family' in row['display_name'] for row in data['diffusion']['rows'])
     qwen_encoder = next(row for row in data['text_encoder']['rows'] if row['family'] == 'qwen3-8b')
-    assert qwen_encoder['GGUF'] == 'caution' and 'Q5_K_M' in qwen_encoder['GGUF__reason']
+    assert qwen_encoder['GGUF'] == 'unknown' and qwen_encoder['GGUF__format'] == 'Q4_K_M'
+    assert 'Q5_K_M' in qwen_encoder['GGUF__reason']
     prototype = 'INT4_CONVROT_MIXED'
     assert prototype in data['diffusion']['formats']
     assert prototype in data['text_encoder']['formats']
@@ -174,14 +208,30 @@ def test_support_matrix_uses_shared_classifications_and_reasons():
     assert anima_encoder[prototype] == 'verified'
     for row in data['diffusion']['rows']:
         expected = {'lumina2_turbo': 'verified', 'lumina2_base': 'caution',
-                    'flux3': 'verified', 'qwen_image21': 'verified', 'sdxl': 'caution', 'cosmos': 'bad'}
+                    'flux3': 'verified', 'qwen_image21': 'verified', 'qwen-image-edit-2511': 'verified',
+                    'sdxl': 'caution', 'cosmos': 'bad'}
         assert row[prototype] == expected.get(row['id'], 'unknown')
         assert row[prototype + '__selectable'] == 'true'
         assert row[prototype + '__reason']
     sdxl = next(row for row in data['diffusion']['rows'] if row['arch'] == 'sdxl')
     assert 'nine successful' in sdxl[prototype + '__reason']
     assert 'ears, face' in sdxl[prototype + '__reason']
-    assert prototype in str(client.get('/api/config').json()['formats'])
+    config = client.get('/api/config').json()
+    for kind, choices in (
+        ('diffusion', config['formats']), ('text_encoder', config['text_encoder_formats']),
+    ):
+        for row in data[kind]['rows']:
+            for fmt in data[kind]['formats']:
+                if (row[fmt] == 'bad' or row.get(fmt + '__selectable') == 'false'
+                        or row.get(fmt + '__pending') == 'true' or row.get(fmt + '__oversize') == 'true'):
+                    continue
+                container = 'gguf' if fmt == 'GGUF' else 'safetensors'
+                default = 'Q4_K_M' if fmt == 'GGUF' else 'F16_ST' if kind == 'text_encoder' and fmt == 'F16' else fmt
+                target = row.get(fmt + '__format', default)
+                if (row['id'], fmt, target) == ('krea2', 'GGUF', 'Q4_0'):
+                    # The Krea inspection test checks the source-specific menu and export.
+                    continue
+                assert target in {key for _, key in choices[container]}, (row['id'], fmt, target)
     assert client.get('/api/support', headers={'X-Workbench-Token': ''}).status_code == 403
     assert client.get('/api/support', headers={'Origin': 'https://evil.example'}).status_code == 403
 

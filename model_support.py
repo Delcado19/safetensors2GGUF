@@ -1053,6 +1053,7 @@ def build_text_encoder_support_table() -> list[dict]:
             row['GGUF__scope'] = 'Q4_K_M / CLIPLoaderGGUF'
             row['GGUF__format'] = 'Q4_K_M'
             row['F16_MIXED__label'] = 'Rejected by size guard'
+            row['F16_MIXED__oversize'] = 'true'
         rows.append(row)
     rows.sort(key=lambda r: r["display_name"])
     return rows
@@ -1095,25 +1096,34 @@ def build_support_table() -> list[dict]:
             if instance.arch == 'qwen_image' and format_key == 'GGUF':
                 row[f'{format_key}__scope'] = 'Q4_K_M smoke test'
             if instance.arch == 'ernie_image' and format_key == 'GGUF':
-                row[f'{format_key}__scope'] = 'Q4_K_M / CPU BF16 construction'
-                row[f'{format_key}__format'] = 'Q4_K_M'
+                # The matched pairs changed diffusion and conditioning together.
+                row['GGUF'] = SUPPORT_CAUTION
+                row['GGUF__scope'] = 'Q4_K_M / combined render'
+                row['GGUF__format'] = 'Q4_K_M'
+                row['GGUF__reason'] = (
+                    'The user accepted three matched pairs with BigLoveEryn1 Q4_K_M through '
+                    'S2GGUFDiffusionLoader and a Ministral-3-3B INT8 Mixed encoder. Expression '
+                    'and gaze changed in two pairs. See docs/ernie-combined-image-comparison.md.')
             if instance.arch == 'ernie_image' and format_key == 'INT8_MIXED':
                 row[f'{format_key}__scope'] = 'BigLoveEryn1 / native CPU load'
             if instance.arch == 'krea2' and format_key == 'GGUF':
-                row[format_key] = SUPPORT_CAUTION
-                row[f'{format_key}__scope'] = 'Q4_0 / molbal loader'
+                row[format_key] = SUPPORT_VERIFIED
+                row[f'{format_key}__scope'] = 'Krea 2 RAW / Molbal'
                 row[f'{format_key}__format'] = 'Q4_0'
                 row[f'{format_key}__reason'] = (
-                    'Krea 2 RAW BF16: Q4_0 GGUF is the user-selected storage/quality '
-                    'sweet spot (8,316,720,160 bytes versus 26,283,332,608 bytes BF16); '
-                    'the motif remained stable and the user approved it. Q5_1 was also '
-                    'rendered and approved (10,660,189,216 bytes). Q8_0 was an exploratory '
-                    'render only and is not required for the selected route. GGUF requires '
-                    'the pinned Molbal loader; stock city96 rejects Krea2. Older separate '
-                    'Lustify Q4_0 runs used a reconstructed F16 from an INT8 ConvRot source, '
-                    'not an unquantized-original comparison. Four successful renders had '
-                    'shared mosaic texture. Source: docs/krea2-raw-compression-qualification-2026-12-09.md '
-                    'and docs/krea2-render-validation.md.')
+                    'The user approved Q4_0 as the RAW BF16 storage and quality reference '
+                    '(8,316,720,160 bytes). Q5_1 was also approved. Use the pinned Molbal loader. '
+                    'See docs/krea2-raw-compression-qualification-2026-12-09.md.')
+            if instance.arch == 'krea2' and format_key in ('FP8', 'FP8_MIXED', 'INT8', 'INT8_MIXED'):
+                # Keep the RAW comparison separate from earlier Lustify GGUF evidence.
+                row[format_key] = SUPPORT_CAUTION if format_key == 'INT8' else SUPPORT_VERIFIED
+                row[f'{format_key}__scope'] = 'Krea 2 RAW / Testing WF'
+                row[f'{format_key}__reason'] = (
+                    'Plain INT8 keeps the motif with a visibly changed pose and framing. '
+                    'See docs/krea2-fixed-fp8-int8-render-comparison-2026-12-08.md.'
+                    if format_key == 'INT8' else
+                    'User accepted motif stability in the RAW Testing WF comparison. '
+                    'See docs/krea2-raw-compression-qualification-2026-12-09.md.')
             if instance.arch == 'krea2' and format_key in ('NVFP4', 'NVFP4_MIXED'):
                 size = '7,217,122,456' if format_key == 'NVFP4' else '8,810,461,264'
                 row[format_key] = SUPPORT_VERIFIED
@@ -1127,6 +1137,26 @@ def build_support_table() -> list[dict]:
         rows.append(row)
     rows.sort(key=lambda r: r["display_name"])
     return rows
+
+
+_ENCODER_DIFFUSION_MODELS = {
+    'qwen3-0.6b': 'Anima',
+    'qwen3-4b': 'FLUX.2 Klein 4B',
+    'qwen3-4b-zimage-base': 'Z-Image Base/Turbo',
+    'qwen3-8b': 'FLUX.2 Klein 9B',
+    'qwen2.5-vl-7b-qwen-image-edit-2511': 'Qwen Image Edit 2511',
+    'qwen3-vl-4b-krea2': 'Krea 2',
+    'qwen3-vl-4b-flux3': 'FLUX.3 Klein',
+    'qwen3-vl-8b-qwen-image21': 'Qwen Image 2.1',
+    'mistral-small-3.2-24b_flux2_pruned': 'FLUX.2 Dev',
+    'ernie-image-pe': 'ERNIE-Image',
+    't5-xxl': 'FLUX.1 | FLUX.1 Kontext | HiDream-I1 | Stable Diffusion 3 / 3.5',
+    'clip-l': 'Stable Diffusion 1.5 | SDXL | Stable Diffusion 3 / 3.5 | FLUX.1 | HiDream-I1',
+    'clip-bigg': 'SDXL | Stable Diffusion 3 / 3.5 | HiDream-I1',
+    'pile-t5xl': 'AuraFlow',
+    'llama-3.1-8b': 'HiDream-I1',
+    'umt5-xxl': 'Wan 2.1 | Wan 2.2',
+}
 
 
 def build_workbench_support_tables() -> dict:
@@ -1147,24 +1177,132 @@ def build_workbench_support_tables() -> dict:
             key = row.get('arch', row.get('family'))
             row['id'] = key
             row['display_name'] = row['display_name'].rsplit(' (', 1)[0].replace(' Family', '').replace('Lumina-Image 2.0', 'Lumina 2.0')
+            if key in {'qwen_image', 'qwen2.5-vl-7b'}:
+                # The FP8 AIO split test qualifies these 2511 rows without replacing older family evidence.
+                is_diffusion = kind == 'diffusion'
+                tested = (
+                    dict(id='qwen-image-edit-2511', arch=key, display_name='Qwen Image Edit 2511')
+                    if is_diffusion else
+                    dict(id='qwen2.5-vl-7b-qwen-image-edit-2511', family=key,
+                         display_name='Qwen2.5-VL-7B / Qwen Image Edit 2511')
+                )
+                scope = 'Rapid AIO v23 FP8 / T2I'
+                evidence = ' See docs/web-workbench.md.'
+                # Comfy-Org BF16 distribution sizes are a separate baseline from the FP8 render source.
+                bf16_bytes = 40_861_031_560 if is_diffusion else 16_584_415_576
+                approved = {
+                    'F16': (40_861_046_056, 15_494_426_184, ' Pixel-identical to the FP8 render reference.'),
+                    'INT4_CONVROT_MIXED': (10_391_761_432, 5_331_389_608, ''),
+                    'NVFP4': (11_512_140_708, 5_348_054_248, ''),
+                    'NVFP4_MIXED': (11_640_295_412, 5_346_356_456,
+                                    '' if is_diffusion else ' Pixel-identical to plain NVFP4.'),
+                    'GGUF': (13_054_582_240, 6_963_820_416,
+                             ' Q4_K_M via UnetLoaderGGUF after restoring the 2511 marker.'
+                             if is_diffusion else ' Q4_K_M via S2GGUFTextEncoderLoader.'),
+                }
+                for fmt, (diffusion_bytes, encoder_bytes, detail) in approved.items():
+                    size = diffusion_bytes if is_diffusion else encoder_bytes
+                    tested[fmt] = SUPPORT_VERIFIED
+                    tested[fmt + '__scope'] = scope
+                    tested[fmt + '__reason'] = (
+                        f'User approved the render with 100% motif fidelity.{detail} '
+                        f'File size is {size / bf16_bytes:.1%} of the Comfy-Org BF16 reference.{evidence}'
+                    )
+                tested['GGUF__format'] = 'Q4_K_M'
+                # The remaining cells were rendered after explicitly upcasting the local FP8 weights.
+                upcast_exports = (
+                    {'F16_MIXED': 40_861_046_056, 'FP8': 20_447_795_764, 'FP8_MIXED': 20_533_557_460,
+                     'INT8': 20_469_982_856, 'INT8_MIXED': 20_555_609_088}
+                    if is_diffusion else
+                    {'FP8': 8_296_389_000, 'FP8_MIXED': 8_294_691_208,
+                     'INT8': 8_303_518_328, 'INT8_MIXED': 8_301_820_536}
+                )
+                for fmt, size in upcast_exports.items():
+                    tested[fmt] = SUPPORT_VERIFIED
+                    tested[fmt + '__scope'] = 'Rapid AIO v23 FP16 upcast / T2I'
+                    detail = ('Pixel-identical to the FP8 AIO reference.' if fmt == 'F16_MIXED' else
+                              'The noir motif and strapless dress were preserved, with detail changes.')
+                    tested[fmt + '__reason'] = (
+                        f'Converted and rendered from the local FP16 upcast. {detail} '
+                        f'File size is {size / bf16_bytes:.1%} of the Comfy-Org BF16 reference.{evidence}'
+                    )
+                if not is_diffusion:
+                    tested['F16_MIXED'] = SUPPORT_BAD
+                    tested['F16_MIXED__reason'] = 'The encoder conversion form has no F16 Mixed route.'
+                rows.append(tested)
+                # The older family cells mix 2511 evidence with architecture defaults.
+                continue
             if key == 'cosmos':
                 # The shared tensor architecture has render evidence for Anima only.
                 row['display_name'] = 'Anima'
                 rows.append(dict(id='cosmos_video', arch=key, display_name='Cosmos-Predict2'))
             if key == 'qwen3-4b':
-                # The two approvals apply to the vanilla checkpoint and this diffusion model.
+                # Scope the rendered encoder formats to the Vanilla checkpoint and Z-Image Base.
+                row['display_name'] = 'Qwen3 4B · General family'
                 tested = dict(id='qwen3-4b-zimage-base', family=key,
-                              display_name='Vanilla Qwen3 4B / Z-Image Base')
+                              display_name='Vanilla Qwen3 4B / Z-Image Base/Turbo')
                 for _, fmt in formats:
                     tested[fmt] = SUPPORT_UNKNOWN
-                for fmt in ('GGUF', 'INT4_CONVROT_MIXED'):
+                for fmt in (
+                    'GGUF', 'F16', 'FP8', 'FP8_MIXED', 'INT8', 'INT8_MIXED',
+                    'INT4_CONVROT_MIXED', 'NVFP4', 'NVFP4_MIXED',
+                ):
                     tested[fmt] = SUPPORT_VERIFIED
                     tested[fmt + '__scope'] = 'Vanilla encoder / Z-Image Base BF16'
                     tested[fmt + '__reason'] = (
-                        'User approved the visible differences in the Aesthetic Ultra portrait with PiD off. '
+                        'User approved the fixed-workflow Z-Image Base encoder comparison. '
                         'See docs/zimage-base-render-validation.md.'
                     )
                 tested['GGUF__format'] = 'Q4_K_M'
+                tested['F16_MIXED__reason'] = (
+                    'The encoder converter offers plain F16. F16 Mixed has no Workbench '
+                    'encoder export route; the planned file does not use low-bit quantization.'
+                )
+                rows.append(tested)
+            if key == 'ernie-image-pe':
+                row['display_name'] = 'Ministral-3-3B'
+                row['INT8_MIXED'] = SUPPORT_VERIFIED
+                row['INT8_MIXED__scope'] = 'Ministral-3-3B / ERNIE-Image'
+                row['INT8_MIXED__reason'] = (
+                    'Native CLIPLoader (flux2) completed a render with fixed ERNIE diffusion. '
+                    'The later combined diffusion and encoder comparison showed expression drift. '
+                    'See docs/ministral-int8-resource-validation.md and docs/ernie-combined-image-comparison.md.'
+                )
+            if key == 'qwen3-8b':
+                row['GGUF'] = SUPPORT_UNKNOWN
+                row['GGUF__format'] = 'Q4_K_M'
+                row['GGUF__reason'] = (
+                    'The reference Q4_K_M has no recorded comparison. '
+                    + _TE_DRIFT_NOTES[(key, 'GGUF')]
+                )
+            if key == 'umt5-xxl':
+                # The current matrix defers video qualification, including its paired encoder.
+                for _, fmt in formats:
+                    row[fmt] = SUPPORT_UNKNOWN
+                    row[fmt + '__reason'] = 'Current Wan video render comparison pending. Historical runs are in CHANGELOG.md.'
+            if key == 'qwen3-vl':
+                # Checkpoint-specific visual results must not change family-wide export guards.
+                tested = dict(row, id='qwen3-vl-4b-krea2', display_name='Qwen3-VL-4B / Krea 2')
+                for fmt in ('F16', 'FP8', 'FP8_MIXED', 'INT8', 'INT8_MIXED', 'NVFP4', 'NVFP4_MIXED'):
+                    tested[fmt] = SUPPORT_VERIFIED
+                    tested[fmt + '__scope'] = 'Krea 2 RAW / Testing WF'
+                    tested[fmt + '__reason'] = 'High motif stability in user review. Source: docs/architecture.md.'
+                tested['INT4_CONVROT_MIXED'] = SUPPORT_BAD
+                tested['INT4_CONVROT_MIXED__scope'] = 'Krea 2 RAW / Testing WF'
+                tested['INT4_CONVROT_MIXED__reason'] = (
+                    'Rendered successfully, but the user rejected major material and identity changes. '
+                    'Source: docs/architecture.md.'
+                )
+                tested['F16_MIXED'] = SUPPORT_BAD
+                tested['F16_MIXED__label'] = 'Larger than source'
+                tested['F16_MIXED__oversize'] = 'true'
+                tested['F16_MIXED__reason'] = 'The planned file exceeded the source by 5,776 bytes.'
+                tested['GGUF'] = SUPPORT_VERIFIED
+                tested['GGUF__scope'] = 'Q4_K_M / direct image reference'
+                tested['GGUF__reason'] = (
+                    'User accepted three matched pairs through S2GGUFTextEncoderLoader. '
+                    'Source: docs/qwen-vl-direct-conditioning-comparison.md.'
+                )
                 rows.append(tested)
             if key in {'flux3', 'qwen3-vl'}:
                 # The T2I turns independently fixed the diffusion checkpoint and the encoder.
@@ -1279,7 +1417,7 @@ def build_workbench_support_tables() -> dict:
                     turbo[fmt] = SUPPORT_VERIFIED
                     if fmt == 'GGUF':
                         turbo['GGUF__format'] = 'Q4_K_M'
-                    turbo[fmt + '__scope'] = 'Q4_K_M / 2 LoRAs' if fmt == 'GGUF' else 'Single-pass / 2 LoRAs'
+                    turbo[fmt + '__scope'] = 'Q4_K_M' if fmt == 'GGUF' else 'Single-pass'
                     turbo[fmt + '__reason'] = (
                         'Z-Image Turbo BF16 source, stored Seed Variance Enhancer single-pass '
                         'workflow: successful usable still-life render with two active LoRAs; '
@@ -1331,9 +1469,23 @@ def build_workbench_support_tables() -> dict:
                     'need separate full/pruned handling. This is a local integration '
                     'status, not an upstream format ban. Source: docs/unsupported-matrix-audit.md.')
                 rows.append(full)
-            rows.append(row)
+            # The Qwen3-VL rows above carry evidence for explicit encoder/model pairs.
+            if key != 'qwen3-vl':
+                rows.append(row)
         rows.sort(key=lambda row: row['display_name'])
         format_keys = [key for _, key in formats]
+        if kind == 'text_encoder':
+            # The encoder dispatcher exposes plain F16 only.
+            for row in rows:
+                row['F16_MIXED__selectable'] = 'false'
+                row['F16_MIXED'] = SUPPORT_BAD
+                if row.get('F16_MIXED__oversize') != 'true':
+                    row['F16_MIXED__label'] = 'Unavailable for text encoders'
+                    if row['id'] not in {'qwen3-4b-zimage-base', 'qwen2.5-vl-7b-qwen-image-edit-2511'}:
+                        row['F16_MIXED__reason'] = 'The Workbench encoder converter offers plain F16 only.'
+                # Model associations describe usage, independent of render status.
+                row['diffusion_models'] = _ENCODER_DIFFUSION_MODELS.get(row['id'], '')
+                row['encoder_name'] = row['display_name'].split(' — ', 1)[0].split(' / ', 1)[0]
         if kind == 'diffusion':
             # Native mixed INT4 is selectable; runtime evidence remains model-specific.
             fmt = 'INT4_CONVROT_MIXED'
@@ -1345,12 +1497,12 @@ def build_workbench_support_tables() -> dict:
                         row[video_format] = SUPPORT_UNKNOWN
                         row[video_format + '__reason'] = 'Current video render comparison pending.'
                     continue
-                if row['id'] in {'cosmos', 'flux3', 'lumina2_base', 'qwen_image21'}:
+                if row['id'] in {'cosmos', 'flux3', 'lumina2_base', 'qwen_image21', 'qwen-image-edit-2511'}:
                     # Preserve checkpoint-specific INT4 render evidence above.
                     continue
                 zit = row['id'] == 'lumina2_turbo'
                 row[fmt] = SUPPORT_VERIFIED if zit else SUPPORT_CAUTION if row['arch'] == 'sdxl' else SUPPORT_UNKNOWN
-                row[fmt + '__scope'] = ('ZIT / 2 LoRAs' if zit else
+                row[fmt + '__scope'] = ('ZIT / Single-pass' if zit else
                                        'SDXL checkpoint test' if row['arch'] == 'sdxl' else 'Native W4A4')
                 row[fmt + '__reason'] = (
                     'Z-Image Turbo BF16, z_image_turbo protection, 180 native INT4 ConvRot '

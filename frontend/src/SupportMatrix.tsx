@@ -47,7 +47,7 @@ const levels = {
   oversize: {
     label: "Larger than source",
     icon: CircleArrowUp,
-    note: "The size guard rejected the export because it would be larger than its source.",
+    note: "The planned or actual export exceeds its source size.",
   },
 };
 const visibleLevels = ["verified", "caution", "bad", "unknown", "oversize"] as const;
@@ -85,6 +85,7 @@ export function SupportMatrix({
   const [error, setError] = useState("");
   const [kind, setKind] = useState<Kind>("diffusion");
   const [query, setQuery] = useState("");
+  const [diffusionModel, setDiffusionModel] = useState("");
   const [filter, setFilter] = useState<Level | "all">("all");
   const [selected, setSelected] = useState<{ row: Row; format: string }>();
   const detailRef = useRef<HTMLDivElement>(null);
@@ -105,12 +106,16 @@ export function SupportMatrix({
     // Fetch once per mounted guide. Polling job updates must not refetch the matrix.
   }, []);
   const data = matrix?.[kind];
+  const diffusionModels = [...new Set(
+    matrix?.text_encoder.rows.flatMap((row) => row.diffusion_models?.split(" | ") || []).filter(Boolean),
+  )].sort((a, b) => a.localeCompare(b));
   const rows =
     data?.rows.filter(
       (row) =>
-        `${row.display_name} ${row.arch || row.family}`
+        `${row.display_name} ${row.arch || row.family} ${row.diffusion_models || ""}`
           .toLowerCase()
           .includes(query.trim().toLowerCase()) &&
+        (kind !== "text_encoder" || !diffusionModel || row.diffusion_models?.split(" | ").includes(diffusionModel)) &&
         (filter === "all" ||
           data.formats.some((format) => cellLevel(row, format) === filter)),
     ) || [];
@@ -126,7 +131,7 @@ export function SupportMatrix({
         includes render tests and implementation reasoning; it is not a
         guarantee for every release. Select a cell for details.
       </p>
-      <div className="support-filters">
+      <div className={kind === "text_encoder" ? "support-filters encoder-filters" : "support-filters"}>
         <div>
           <label className="field-label" htmlFor="support-kind">
             Model category
@@ -143,6 +148,22 @@ export function SupportMatrix({
             <option value="text_encoder">Text encoders</option>
           </select>
         </div>
+        {kind === "text_encoder" && (
+          <div>
+            <label className="field-label" htmlFor="support-diffusion-model">Diffusion model</label>
+            <select
+              id="support-diffusion-model"
+              value={diffusionModel}
+              onChange={(event) => {
+                setDiffusionModel(event.target.value);
+                setSelected(undefined);
+              }}
+            >
+              <option value="">All diffusion models</option>
+              {diffusionModels.map((name) => <option key={name}>{name}</option>)}
+            </select>
+          </div>
+        )}
         <div>
           <label className="field-label" htmlFor="support-search">
             Find a model
@@ -204,8 +225,8 @@ export function SupportMatrix({
             Choose a source matching this model and variant. Selection changes
             form settings; it does not inspect or convert a model.
           </p>
-          {selected.row[selected.format + "__selectable"] === "false" && (
-            <p className="preview-note">Prototype evidence only. Conversion is not yet available in the application.</p>
+          {level !== "oversize" && selected.row[selected.format + "__selectable"] === "false" && (
+            <p className="preview-note">This format is unavailable in the conversion form.</p>
           )}
           <button
             className="primary"
@@ -266,7 +287,7 @@ export function SupportMatrix({
               </colgroup>
               <thead>
                 <tr>
-                  <th scope="col">Model</th>
+                  <th scope="col">{kind === "text_encoder" ? "Text encoder / Used with" : "Model"}</th>
                   {data!.formats.map((format) => (
                     <th scope="col" key={format} aria-label={label(format)}>
                       {headerLines(format).map((line, index) => (
@@ -285,10 +306,12 @@ export function SupportMatrix({
                 {rows.map((row) => (
                   <tr key={row.id} data-model-id={row.id}>
                     <th scope="row">
-                      <span className="model-name">{row.display_name}</span>
-                      <small className="model-code">
-                        ({row.arch || row.family})
-                      </small>
+                      <span className="model-name">{row.encoder_name || row.display_name}</span>
+                      {kind === "text_encoder" ? (
+                        <small className="model-usage">
+                          {row.diffusion_models?.replaceAll(" | ", " · ") || "No specific diffusion model listed"}
+                        </small>
+                      ) : <small className="model-code">({row.arch})</small>}
                     </th>
                     {data!.formats.map((format) => {
                       const status = cellLevel(row, format);
@@ -339,12 +362,9 @@ export function SupportMatrix({
         <span className="tiny-label">NATIVE W4A4 · MIXED PRECISION</span>
         <h3>INT4 + ConvRot</h3>
         <p>
-          Native 4-bit ConvRot has passed SDXL rendering, LoRA and offload tests
-          on one checkpoint, plus Z-Image Turbo single-pass rendering with two LoRAs.
-          Conversion is available with native ComfyUI convrot_w4a4 support and
+          See the INT4 + ConvRot column for results by diffusion model and text encoder.
+          Conversion requires native ComfyUI convrot_w4a4 support and
           Kitchen TensorCoreConvRotW4A4Layout (tested 0.2.36), NVIDIA SM 7.5+ for native compute.
-          The diffusion matrix records the tested mixed-precision policy and
-          leaves other models untested.
         </p>
         <p className="preview-note">
           INT8 + ConvRot is already implemented and appears in the INT8

@@ -1,0 +1,351 @@
+{
+  "source": {
+    "name": "Qwen-Rapid-AIO-NSFW-v23.safetensors",
+    "sha256": "fdb919fc81bea63f13759967fc92c9118142e5c70d4e6795199233a35eefa233",
+    "bytes": 28431840023,
+    "precision": "FP8",
+    "text_encoder": "Qwen2.5-VL-7B"
+  },
+  "workflow": {
+    "source_name": "Qwen-2511-Testing.json",
+    "sha256": "854db73d5eabcb79f2aa542d715da3b293156036a3c3921fa0fc4d5ff26d8611",
+    "width": 832,
+    "height": 1248,
+    "type": "text-to-image",
+    "noise_seed": 166545718750904,
+    "steps": 20,
+    "cfg": 4,
+    "sampler_name": "euler",
+    "scheduler": "simple"
+  },
+  "runtime": {
+    "comfyui": "0.45.0",
+    "gpu": "RTX 5080",
+    "diffusion_gguf_loader": "UnetLoaderGGUF with 2511 timestep marker restored",
+    "encoder_gguf_loader": "S2GGUFTextEncoderLoader"
+  },
+  "reference": {
+    "initial_aio_differs_from_isolated_aio": true,
+    "isolated_split_matches_isolated_aio": true,
+    "upcast_diffusion_reference_matches_isolated_aio": true
+  },
+  "components": {
+    "diffusion": {
+      "bf16_reference": {
+        "url": "https://huggingface.co/Comfy-Org/Qwen-Image-Edit/blob/7880a91affc171a1173af2d8e9db4b993b6f35e0/split_files/diffusion_models/qwen_image_edit_2511_bf16.safetensors",
+        "bytes": 40861031560
+      },
+      "fp16_upcast": {
+        "bytes": 40861046056,
+        "sha256": "735fa938e31738cd6120ff97f4b802ae6ee76fa9adcffe22f695cb3b6ef46b02"
+      },
+      "initial": {
+        "F16": {
+          "conversion": "success",
+          "source_bytes": 20430635216,
+          "output_bytes": 40861046056,
+          "sha256": "735fa938e31738cd6120ff97f4b802ae6ee76fa9adcffe22f695cb3b6ef46b02",
+          "prompt_id": "5229c02b-df3e-49da-bd96-f9aa5fac1106",
+          "render": "success",
+          "image_sha256": "0e2169c194f8e58823d902b3bc309c3e070af615ec73182fdd74a055398a3a90",
+          "pixel_identical_to_isolated_aio": true,
+          "visual_observation": "Pixel-identical to FP8 AIO reference.",
+          "user_visual_review": "approved",
+          "user_motif_fidelity_percent": 100
+        },
+        "F16_MIXED": {
+          "conversion": "blocked by writer size guard",
+          "source_bytes": 20430635216,
+          "planned_bytes": 40861046056
+        },
+        "FP8": {
+          "conversion": "oversized by exact writer plan",
+          "source_bytes": 20430635216,
+          "planned_bytes": 20447795764
+        },
+        "FP8_MIXED": {
+          "conversion": "oversized by exact writer plan",
+          "source_bytes": 20430635216,
+          "planned_bytes": 20533557460
+        },
+        "INT8": {
+          "conversion": "oversized by exact writer plan",
+          "source_bytes": 20430635216,
+          "planned_bytes": 20469982856
+        },
+        "INT8_MIXED": {
+          "conversion": "oversized by exact writer plan",
+          "source_bytes": 20430635216,
+          "planned_bytes": 20555609088
+        },
+        "INT4_CONVROT_MIXED": {
+          "conversion": "success",
+          "source_bytes": 20430635216,
+          "output_bytes": 10391761432,
+          "sha256": "95290f413270c02ce9ab6182a5e84fdb6a2e4be1ac53c5b39fa58bc6c3c8c5a5",
+          "prompt_id": "3d2bbd24-980a-4dfe-9e3b-f9d06778d47b",
+          "render": "success",
+          "image_sha256": "f0a6b953cef7221778833a82cb10ee1ed5c0bf0fb4c8b16d0fd10c00469f65fa",
+          "pixel_identical_to_isolated_aio": false,
+          "visual_observation": "Changed neckline and expression. Noir subject, cigarette and lighting remain.",
+          "user_visual_review": "approved",
+          "user_motif_fidelity_percent": 100
+        },
+        "NVFP4": {
+          "conversion": "success",
+          "source_bytes": 20430635216,
+          "output_bytes": 11512140708,
+          "sha256": "a3f6dfa9ffbb69eee98b6a8d6c9f3fa4fe38bab788d25c8268de1c36468f520c",
+          "prompt_id": "5c097980-56a2-4ca1-b734-33cff0f78996",
+          "render": "success",
+          "image_sha256": "199abdb0fb945b37a6103e63986023121a4e215d0f464a68f59908c246c18cb1",
+          "pixel_identical_to_isolated_aio": false,
+          "visual_observation": "Changed neckline and face. No mosaic or noise failure in this render.",
+          "user_visual_review": "approved",
+          "user_motif_fidelity_percent": 100
+        },
+        "NVFP4_MIXED": {
+          "conversion": "success",
+          "source_bytes": 20430635216,
+          "output_bytes": 11640295412,
+          "sha256": "3e1d2aa3d997222deec06386173ed971b25ab0eccd8a9c18b37d1bf1ebec408b",
+          "prompt_id": "7c58bbea-989e-49ef-89c4-bd4ce1668423",
+          "render": "success",
+          "image_sha256": "8457982a59b8fe0774053bcc16f2a237a984f793e7c3b025753a01832a5c1c44",
+          "pixel_identical_to_isolated_aio": false,
+          "visual_observation": "Strapless silhouette retained. More shoulder tilt, closer crop and changed face.",
+          "user_visual_review": "approved",
+          "user_motif_fidelity_percent": 100
+        },
+        "Q4_K_M": {
+          "conversion": "success",
+          "source_bytes": 20430635216,
+          "output_bytes": 13054582240,
+          "sha256": "3f30b19c50d226a875514b4c4086fec1c74cb08a875eaaa4f0ad589b1dbbc18f",
+          "prompt_id": "0c149834-78db-4f86-bd3c-c3ed92e382ff",
+          "render": "success",
+          "image_sha256": "75bc4b364d0e8106ed767e7e546336686e61095e8e3a662d990fbc4b8508579f",
+          "pixel_identical_to_isolated_aio": false,
+          "visual_observation": "Changed neckline, crop and jewelry. Main subject and noir treatment remain.",
+          "user_visual_review": "approved",
+          "user_motif_fidelity_percent": 100
+        }
+      },
+      "follow_up": {
+        "F16_MIXED": {
+          "planned_bytes": 40861046056,
+          "conversion": "success",
+          "output_bytes": 40861046056,
+          "sha256": "735fa938e31738cd6120ff97f4b802ae6ee76fa9adcffe22f695cb3b6ef46b02",
+          "prompt_id": "55f9109a-e8a8-47de-8c99-cf8babb38a2c",
+          "render": "success",
+          "image_sha256": "b4fe39fb1a66bece107830a9c040ab18e4c8541c4a9e4390fd0f8a794b5ef216",
+          "pixel_identical_to_aio": true,
+          "mean_absolute_rgb_error_0_to_255": 0.0
+        },
+        "FP8": {
+          "planned_bytes": 20447795764,
+          "conversion": "success",
+          "output_bytes": 20447795764,
+          "sha256": "cc481994bdedde5c7bfb4f221915ee4274169ccd5f382876691b3a5d5789d568",
+          "prompt_id": "a6816512-fc75-4bb3-acd4-c90111e16ba7",
+          "render": "success",
+          "image_sha256": "e367b8846c192c123b85a0e868d9259a4394a1ba7c2f533c268c8fc06f39a287",
+          "pixel_identical_to_aio": false,
+          "mean_absolute_rgb_error_0_to_255": 38.033587
+        },
+        "FP8_MIXED": {
+          "planned_bytes": 20533557460,
+          "conversion": "success",
+          "output_bytes": 20533557460,
+          "sha256": "8e93f001b9971c6a2b3965f0bb277faad224f7b73f44ea1c62db75cb0e7f9748",
+          "prompt_id": "f4069c91-fa21-482c-9cac-fce4215544c9",
+          "render": "success",
+          "image_sha256": "202ec0260dadaef8f81dbb957f3ebd4d48663fa60a4383d256f5ac0a91757479",
+          "pixel_identical_to_aio": false,
+          "mean_absolute_rgb_error_0_to_255": 34.370772
+        },
+        "INT8": {
+          "planned_bytes": 20469982856,
+          "conversion": "success",
+          "output_bytes": 20469982856,
+          "sha256": "b42133f4fa1e0a4cc03938a9288a3d2d0bbe0a885bc7339a7dbbffb62d00a991",
+          "prompt_id": "8a7c759a-b806-416b-a5ea-8dc5f2e42e88",
+          "render": "success",
+          "image_sha256": "29def2609ca1d1de12e0604eace72ab8d3a7dbda68d54eb8161e2f289a3c328d",
+          "pixel_identical_to_aio": false,
+          "mean_absolute_rgb_error_0_to_255": 22.895765
+        },
+        "INT8_MIXED": {
+          "planned_bytes": 20555609088,
+          "conversion": "success",
+          "output_bytes": 20555609088,
+          "sha256": "dca17609762e5c3fd1e8ed875ae09114f035cffa44ddc002b1e9def1e5f51d77",
+          "prompt_id": "257fbb1a-c54d-4123-9deb-a4bedce2d3a7",
+          "render": "success",
+          "image_sha256": "ee04312802a563f994ae922d00839e10d0a8ab9988d29d61e73f07b8e847a7e2",
+          "pixel_identical_to_aio": false,
+          "mean_absolute_rgb_error_0_to_255": 33.937331
+        },
+        "AIO-reference": {
+          "prompt_id": "7f532ae6-417e-4f42-abc7-7a89e8dd408f",
+          "render": "success",
+          "image_sha256": "114a87be456d68a1c31b05f3539c2209219b044cf2ed9ad9b21fee3ebc4ad15c"
+        }
+      }
+    },
+    "encoder": {
+      "bf16_reference": {
+        "url": "https://huggingface.co/Comfy-Org/Qwen-Image/blob/71c480091d788be4ae5c66bdba747af9401b6999/split_files/text_encoders/qwen_2.5_vl_7b.safetensors",
+        "bytes": 16584415576
+      },
+      "fp16_upcast": {
+        "bytes": 15494426184,
+        "sha256": "6fbe5e5e512c1b89f2893a89956425eff6c1397da1f15bdaa6e7905a471e849f"
+      },
+      "initial": {
+        "F16": {
+          "conversion": "success",
+          "source_bytes": 7747252528,
+          "output_bytes": 15494426184,
+          "sha256": "6fbe5e5e512c1b89f2893a89956425eff6c1397da1f15bdaa6e7905a471e849f",
+          "prompt_id": "ebc976d4-0e1d-470c-8760-7af3c171d7f4",
+          "render": "success",
+          "image_sha256": "002f2607bcf946e67e2f4091cd0739ac408e207842ce84cdf2d13b1226e7bd5a",
+          "pixel_identical_to_isolated_aio": true,
+          "visual_observation": "Pixel-identical to FP8 AIO reference.",
+          "user_visual_review": "approved",
+          "user_motif_fidelity_percent": 100
+        },
+        "F16_MIXED": {
+          "conversion": "unavailable in encoder dispatcher",
+          "source_bytes": 7747252528,
+          "planned_bytes": 15494426184
+        },
+        "FP8": {
+          "conversion": "oversized by exact writer plan",
+          "source_bytes": 7747252528,
+          "planned_bytes": 8296389000
+        },
+        "FP8_MIXED": {
+          "conversion": "oversized by exact writer plan",
+          "source_bytes": 7747252528,
+          "planned_bytes": 8294691208
+        },
+        "INT8": {
+          "conversion": "oversized by exact writer plan",
+          "source_bytes": 7747252528,
+          "planned_bytes": 8303518328
+        },
+        "INT8_MIXED": {
+          "conversion": "oversized by exact writer plan",
+          "source_bytes": 7747252528,
+          "planned_bytes": 8301820536
+        },
+        "INT4_CONVROT_MIXED": {
+          "conversion": "success",
+          "source_bytes": 7747252528,
+          "output_bytes": 5331389608,
+          "sha256": "5566ebb16d1238b6fe38a672fc2577a39187dac093d3dc71b62626782d89bc53",
+          "prompt_id": "2b00a85f-12fe-4cd3-9440-c874e1710762",
+          "render": "success",
+          "image_sha256": "a20118d305454f26b1656a9c00f00051a7fb2cbd8f143e1aa5eb840389c2e763",
+          "pixel_identical_to_isolated_aio": false,
+          "visual_observation": "Changed neckline, expression and crop. Main subject and noir treatment remain.",
+          "user_visual_review": "approved",
+          "user_motif_fidelity_percent": 100
+        },
+        "NVFP4": {
+          "conversion": "success",
+          "source_bytes": 7747252528,
+          "output_bytes": 5348054248,
+          "sha256": "67cc6044cca8b12a120286194cc8cc19a158a81f33a65e415dd210c85c23ffc1",
+          "prompt_id": "03e1d017-fe6e-40f0-a198-f8b7989db807",
+          "render": "success",
+          "image_sha256": "38ad502b52e805846fe1f08c80b2a58ba3afc6d5e2e99782279681f06e27ca65",
+          "pixel_identical_to_isolated_aio": false,
+          "visual_observation": "Changed neckline and crop. Main subject and noir treatment remain.",
+          "user_visual_review": "approved",
+          "user_motif_fidelity_percent": 100
+        },
+        "NVFP4_MIXED": {
+          "conversion": "success",
+          "source_bytes": 7747252528,
+          "output_bytes": 5346356456,
+          "sha256": "801a85c0bddfc047e7d2a60c8a6c1d3cec1e8728b46b80081a65cab891b02695",
+          "prompt_id": "8ac63fcc-39a1-422a-b616-793fb493d6aa",
+          "render": "success",
+          "image_sha256": "c3626b9a8bcc915428de3986d3b9236a423d3d604de94e9e0f63c6b3f7729dd5",
+          "pixel_identical_to_isolated_aio": false,
+          "visual_observation": "Pixel-identical to plain encoder NVFP4 for this seed.",
+          "user_visual_review": "approved",
+          "user_motif_fidelity_percent": 100
+        },
+        "Q4_K_M": {
+          "conversion": "success",
+          "source_bytes": 7747252528,
+          "output_bytes": 6963820416,
+          "sha256": "dab689179da196afbed60e66f60d10ebfda6816c6d9a7709cf45aed8b86b0e31",
+          "prompt_id": "40eed2bc-45b9-44ab-a407-f65ac54a21fa",
+          "render": "success",
+          "image_sha256": "e736d33bee3f23388497829100e545f9d9ca04353d67ae2a321366e12be3d39b",
+          "pixel_identical_to_isolated_aio": false,
+          "visual_observation": "Strapless silhouette retained. Expression, highlights and lower crop changed.",
+          "user_visual_review": "approved",
+          "user_motif_fidelity_percent": 100
+        }
+      },
+      "follow_up": {
+        "FP8": {
+          "planned_bytes": 8296389000,
+          "conversion": "success",
+          "output_bytes": 8296389000,
+          "sha256": "681a6b4bf22dc380e524406023ec30561b21920ac7216f0a3726b29c56eb239c",
+          "prompt_id": "b1460902-c3b0-476c-a433-88a8b18387e1",
+          "render": "success",
+          "image_sha256": "d3541a90c6ec3e9eba742a43f61ce3338c7985ce1da9700527ed994968f07ba4",
+          "pixel_identical_to_aio": false,
+          "mean_absolute_rgb_error_0_to_255": 30.030763
+        },
+        "FP8_MIXED": {
+          "planned_bytes": 8294691208,
+          "conversion": "success",
+          "output_bytes": 8294691208,
+          "sha256": "0d898b92c4af96ed8b28b05253d4f902435cbd6f675e99e43de84715dc539ab7",
+          "prompt_id": "ba31909f-eb90-4453-b673-6f305b724f5e",
+          "render": "success",
+          "image_sha256": "c9a7df683efef8a605b90f1412f698c27c7a3b9e1261e453747b7edf92d6a59a",
+          "pixel_identical_to_aio": false,
+          "mean_absolute_rgb_error_0_to_255": 30.030763
+        },
+        "INT8": {
+          "planned_bytes": 8303518328,
+          "conversion": "success",
+          "output_bytes": 8303518328,
+          "sha256": "b5d297c48e670969284eef01a1b746900a1b16b05633842102fe94b151a689ca",
+          "prompt_id": "4855ae95-a557-482b-a258-92c471a759b6",
+          "render": "success",
+          "image_sha256": "a914f0008806a08168bbdf37cdadd6ec688b1adc8f0fcb884160966654829ff3",
+          "pixel_identical_to_aio": false,
+          "mean_absolute_rgb_error_0_to_255": 31.354729
+        },
+        "INT8_MIXED": {
+          "planned_bytes": 8301820536,
+          "conversion": "success",
+          "output_bytes": 8301820536,
+          "sha256": "b7a403bde75ceefa297921b97e8a124e7f4ed9d3eb04e345e15df4bae5116fe8",
+          "prompt_id": "1f152c41-e9fa-4ae2-88e7-9e8994564412",
+          "render": "success",
+          "image_sha256": "e848e69e15d35248383292fe5597a581bb3205f80dec5dbf098920d498fc840e",
+          "pixel_identical_to_aio": false,
+          "mean_absolute_rgb_error_0_to_255": 31.354729
+        },
+        "AIO-reference": {
+          "prompt_id": "f8f1b954-0694-467e-86ac-8e056ad7c398",
+          "render": "success",
+          "image_sha256": "2aededba41f405a4ae3a708bd04e6f3936271421dc043cc47a7d9ffd8fa00775"
+        }
+      }
+    }
+  }
+}

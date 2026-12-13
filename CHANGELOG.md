@@ -6,6 +6,12 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+- Add: Checkpoint-scoped Qwen Image Edit 2511 and Qwen2.5-VL-7B Workbench
+  results, with the local FP8 AIO render reference, FP16-upcast follow-up,
+  and measured export sizes against published BF16 distribution files.
+- Fix: Show the concrete Qwen diffusion and VL encoder pairings in the
+  Workbench instead of duplicating them with legacy family rows.
+
 - Fix: Keep Krea 2's raw `last.modulation.lin` and Cosmos/Anima's optional
   learnable extra position embeddings out of scaled/packed Safetensors formats,
   where ComfyUI's direct-parameter loading path cannot consume quantization scales.

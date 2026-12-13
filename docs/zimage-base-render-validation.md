@@ -163,3 +163,11 @@ and the table's **Use format** action now route to the same writer.
 The [encoder run record](../data/zimage-base-vanilla-qwen3-4b-validation-2026-12-11.json)
 keeps both batches, model and image checksums, and the matching Workbench
 INT4 output checksum.
+
+The subsequent encoder-format batch used the same Aesthetic Ultra PiD
+workflow with the vanilla diffusion checkpoint. The user accepted the tested
+Safetensors variants alongside Q4_K_M and INT4 ConvRot Mixed. The Workbench
+variant records this approval for all nine offered formats (including the
+representative GGUF Q4_K_M). F16 Mixed has no Workbench encoder export route.
+The low-level planner estimates 8,044,936,192 bytes for F16 Mixed versus
+8,044,982,048 bytes for the source, with zero quantized bytes.

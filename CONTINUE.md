@@ -1,10 +1,17 @@
 # Project handoff
 
-Updated 2026-12-12. Read `AGENTS.md` for working rules and artifact locations.
+Updated 2026-12-13. Read `AGENTS.md` for working rules and artifact locations.
 This handoff replaces the superseded chronological pause/resume/shutdown notes.
 There is no active shutdown instruction or automatic publication step.
 
 ## Current acceptance and evidence
+
+- Qwen Image Edit 2511 and Qwen2.5-VL-7B: the local Rapid AIO v23 supplied the
+  FP8 render reference. The user approved all ten initial renders for motif
+  fidelity. Nine follow-up renders from explicit FP16 upcasts complete the
+  available formats. Encoder F16 Mixed has no export route. The size ratios
+  use the corresponding Comfy-Org BF16 files. See the [Workbench scope](docs/web-workbench.md)
+  and [validation record](data/qwen-image-edit-2511-aio-validation-2026-12-13.json).
 
 - FLUX.3 Klein diffusion and its Qwen3-VL-4B encoder completed separate
   fixed-seed T2I comparisons. The user approved every rendered variant.
@@ -36,15 +43,16 @@ applies to the displayed pairs, not all models, prompts or precisions.
 | FLUX.3 Q4_K_M, independent CLIP checks, ERNIE diffusion and full-VL forward | Direct installed-ComfyUI GPU inference/finite-output evidence; conclusions limited to the recorded setup. | `docs/gpu-inference-validation-2026-12-07.md` |
 | Ministral-3-3B native INT8_MIXED Safetensors | File 6,863,603,973 -> 3,840,652,869 bytes; encoder peak allocated VRAM 6.508 -> 3.769 GiB. Whole workflow peak stayed 13.401 GiB because diffusion was unchanged. Compact INT8 storage with transient dequantization, no native INT8 compute speed claim. | `docs/ministral-int8-resource-validation.md` |
 
-Dated JSON reports in `data/` retain settings, hashes and assertions. Repeat
-scripts/logs/images are under `I:\safetensors2GGUF\tests` in the matching
+Dated JSON reports in `data/` retain settings, hashes and assertions. The
+original paths for repeat scripts, logs and images were under
+`I:\safetensors2GGUF\tests` in the matching
 `render-validation-2026-12-07`, `ministral-shrink-2026-12-07`,
 `ernie-combined-2026-12-07`, `sdxl-combined-2026-12-07` and
-`qwen-vl-reference-2026-12-07` folders. Outputs are under
+`qwen-vl-reference-2026-12-07` folders. Outputs were staged under
 `I:\safetensors2GGUF\conversions`; they were not installed into normal model
 selectors by these December checks. Installed source models remain untouched.
 
-The additional direct-conditioning comparison is in
+The additional direct-conditioning comparison originally ran in
 `I:\safetensors2GGUF\tests\qwen-vl-direct-2026-12-08`. It uses the installed
 Krea 2 reference encode with `vlm_reference=True`, not generated captions.
 Its diffusion file is unchanged between pairs, not an unquantized diffusion
@@ -98,6 +106,12 @@ is the separate path with measured encoder memory savings.
   native 5D size-accounting extension. The final focused gate passes 193 tests;
   see `data/output-size-guard-validation-2026-12-08.json` for the precise scope.
   Frontend code did not change and its build was not rerun for the size guard.
+- The 2026-12-13 Workbench update passed the 74 registry and Web API tests,
+  Ruff and the frontend build. The full suite returned 1139 passed and three
+  historical provenance hash failures. The records still pin earlier
+  `text_encoder_convert.py` and `web_api.py` versions. Both files already
+  differed from those record hashes at the parent revision. Fresh native
+  parity qualification remains open.
 
 ## Remaining work (planning, not automatic execution)
 

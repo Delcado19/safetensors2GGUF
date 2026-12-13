@@ -17,10 +17,11 @@ conversion is smaller than that source.
 | NVFP4_MIXED | Safetensors | 8,810,461,264 | Stable motif; approved |
 | Q8_0 | GGUF | 14,565,970,976 | Exploratory only; not needed for the selected route |
 
-Q5_0, FP8_FIXED, FP8_MIXED, INT8_FIXED and INT8_MIXED were also present in the
-conversion inventory. They are not required to complete the selected Krea 2
-route. The user considers Q8_0 unnecessary because its rendered result is close
-to FP16; it is retained here only as an exploratory size record.
+The Workbench RAW row also records the reviewed Testing WF renders in FP8,
+FP8 Mixed and INT8 Mixed as Verified. The plain INT8 comparison showed visible
+pose and framing drift. See the [plain FP8/INT8 comparison](krea2-fixed-fp8-int8-render-comparison-2026-12-08.md)
+and [FP8 Mixed comparison](krea2-fp8-mixed-safetensors-render-2026-12-08.md)
+for the initial batch. Q5_0 and Q8_0 are outside the representative GGUF result.
 
 ## Render evidence
 
@@ -42,8 +43,7 @@ to FP16; it is retained here only as an exploratory size record.
 
 The saved comparison record includes the BF16 reference and image hashes for
 the three 2026-12-09 renders. Per the user's instruction, model outputs, PNGs,
-isolated profiles and run logs on I: are scheduled for deletion after this
-record is pushed. The source checkpoint and user workflow on G: are preserved.
+isolated profiles and run logs on I: were cleaned after the comparison. The source checkpoint and user workflow on G: are preserved.
 
 The approved results are scoped to this RAW checkpoint, workflow and seed.
 They do not qualify other Krea checkpoints or seeds. Stock city96 cannot load

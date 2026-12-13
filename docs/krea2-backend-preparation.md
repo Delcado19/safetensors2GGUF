@@ -112,7 +112,7 @@ Other checkpoints/precisions, Linux and LoRA/forced-offload behavior remain open
   small synthetic sources through the actual pinned subprocess. Classic native
   `convert.py` retains its city96 Krea guard; the shared GUI pipeline dispatches
   allowlisted Krea requests to molbal.
-- Matrix GGUF cell: **Visible drift** / **Q4_0 / molbal loader**. The completed
+- Matrix GGUF cell: **Verified** / **Krea 2 RAW / Molbal**. The completed
   Krea 2 RAW BF16 comparison identifies Q4_0 as the user-approved GGUF sweet
   spot; Q5_1 is an additional approved render. Native NVFP4 and NVFP4_MIXED
   also passed the same-workflow motif review. See the [2026-12-09 qualification](krea2-raw-compression-qualification-2026-12-09.md).

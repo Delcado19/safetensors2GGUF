@@ -83,6 +83,19 @@ the I: requirement applies to this workstation.
 
 For requested visual comparisons, follow `docs/comfyui-render-comparison-runbook.md`.
 
+### Complete model and encoder matrix
+
+- Every diffusion-model validation run must cover the complete format matrix
+  for the diffusion model and all of its associated text encoders. Run each
+  executable format through conversion and the matching ComfyUI loader.
+- Compare file sizes against the corresponding BF16 or FP32 original whenever
+  one is available. Record the exact reference file and byte size. If neither
+  is available, identify the available reference and its precision explicitly.
+- Close every cell for the tested setup before calling the run complete. Record
+  a render result, a concrete conversion or runtime failure, or a verified
+  technical reason why the format cannot execute, such as a size-guard
+  rejection or a missing export route. A completed run has no `Untested` cells.
+
 Native `INT4_CONVROT_MIXED` is a production diffusion safetensors target.
 Keep eligibility/planning/writing consistent and preserve source precision on
 fallback. Use `scripts/check_int4_native.py` with the installed ComfyUI Python

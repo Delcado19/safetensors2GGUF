@@ -102,9 +102,10 @@ On Linux, run `sh ./start_gui.sh` from the repository, or use the script's absol
 path from another directory. It checks for `uv` and prints installation guidance
 if missing; it does not install `uv` automatically. A missing frontend build also
 requires Node.js/npm and is built with `npm ci` and `npm run build`. With an
-existing build, Node/npm is not required. The server runs in the terminal at
-http://127.0.0.1:8765; open that URL in your browser and press Ctrl+C to stop it.
-Stop any existing Workbench on this port before starting another instance.
+existing build, Node/npm is not required. On Windows, `start_gui.bat` opens
+http://127.0.0.1:8765 and keeps a newly started server in the terminal. Press
+Ctrl+C in that terminal to stop it. When a Workbench is already listening on
+that port, the launcher opens the browser and exits.
 The Linux launcher uses the frozen dependency lock. A successful launcher does
 not imply all conversion backends have been runtime-tested on Linux.
 
@@ -229,8 +230,7 @@ combinations cannot be applied from the matrix. See
 [Workbench scope and validation](docs/web-workbench.md).
 
 The diffusion matrix includes selectable **INT4 + ConvRot / mixed precision**:
-SDXL has visible drift in the tested RealVisXL checkpoint; ZIT has a scoped
-successful still-life test. Other models remain untested.
+Select a model's cell for its render evidence and loader requirements.
 Equal-width centered format columns scroll horizontally on compact displays.
 INT4 cells can prepare a conversion without promoting untested model evidence.
 
@@ -646,103 +646,19 @@ there's no way to reconstruct the original magnitude without a scale.
 
 ## Format Guide
 
-The **Format guide** shows, for every architecture this tool detects, a
-color-coded support level for each output format (GGUF, F16/F16_MIXED,
-FP8/FP8_MIXED, INT8/INT8_MIXED, NVFP4/NVFP4_MIXED), using four states:
-**✓ Verified** (actually converted, loaded, and rendered correctly in
-ComfyUI with this tool's own output, no visible deviation from the
-uncompressed baseline — e.g. `flux` + NVFP4/NVFP4_MIXED, after fixing the
-two bugs that caused its earlier composition drift, see above), **⚠ Caution**
-(actually render-tested and showing some visible-but-tolerable deviation
-from the uncompressed baseline — not broken but not clean either; e.g. plain
-`NVFP4` on `aura`, see above), **✗ Known issue**
-(actually render-tested and confirmed to produce wrong output on at least
-one real prompt — full composition/identity swap, not a minor detail — e.g.
-plain INT8, plain FP8, or NVFP4/NVFP4_MIXED on `lumina2`; see
-`docs/issues_analysis.md` #15/#16), or **? Unknown** (never actually
-rendered, no evidence either way — most (architecture, format) cells are
-here). Caution used to mean "supported but untested", the same thing
-Unknown means today — split apart 2026-08-13 because "never tried" and
-"tried, and it does something different" call for different reactions from
-a user picking a format: the former is a request for a test report, the
-latter a request to judge whether the tradeoff is acceptable for a given
-use case. Select a format cell to review its compatibility details, then choose
-**Use format** to prepare the conversion. Known unsupported combinations cannot
-be applied. The grouped GGUF cell defaults to `Q4_K_M`.
-The underlying support data (which model
-names map to which internal architecture key, and the four-state logic
-itself) lives in `model_support.py` and is documented there as an explicit
-editorial judgment call, open to correction.
+The Workbench matrix covers diffusion models and text encoders. Select a symbol
+to see the tested checkpoint, loader, format and evidence where available.
+**Verified** covers successful comparisons and established compatibility
+routes. **Visual drift** records observed differences. **Failed / Not supported**
+covers failed fidelity or blocked routes, described in the cell details.
+**Untested** marks gaps in qualification. **Larger than source** marks
+planned or actual exports that exceed the input file size. Published BF16
+or FP32 reference sizes may appear separately in the model's evidence.
 
-**Wan** (Wan 2.2 I2V 14B) shows **✓ Verified** for `FP8`/`FP8_MIXED`/`INT8`/
-`INT8_MIXED`/`NVFP4`/`NVFP4_MIXED`/GGUF `Q4_K_M` — full diffusion-model
-format coverage as of 2026-08-20, all quantized from the same community
-`fp8_mixed` checkpoint (no bf16 source available) at a fixed seed/image/
-prompt. `NVFP4_MIXED` was this architecture's first-ever render evidence
-(2026-08-19, 8 same-seed I2V generations); `ModelWan.keys_hiprec`/
-`keys_shape_critical` were already populated from a published community
-blacklist but had never actually been exercised by a real render before
-then.
-
-Below the per-architecture table is a second **Text Encoder Support** table,
-one row per vendored base-model family (Qwen3-4B/8B, Qwen2.5-VL-7B,
-Mistral-Small-3.2-24B, ERNIE-Image's Ministral3 prompt-enhancer, T5-XXL,
-CLIP-L, CLIP-bigG, Pile-T5-XL, Llama-3.1-8B, UMT5-XXL — the same families
-`detect_text_encoder_family()` matches, see [Text-Encoder
-Conversion](#text-encoder-conversion) below), covering the
-formats that tab offers (GGUF — collapsing every direct outtype and K-quant —
-plus FP8/FP8_MIXED/INT8/INT8_MIXED/NVFP4/NVFP4_MIXED). As of 2026-08-12,
-**Qwen3-4B** shows **✓ Verified** across every column — GGUF plus all six
-safetensors formats (convert+load+render-tested in ComfyUI, no
-format-specific defect found). INT8/INT8_MIXED come with one sharp
-gotcha, not a quality caveat: this format only loads correctly through
-ComfyUI's native **`CLIPLoader`** node. Loading it through ComfyUI-GGUF's
-**`CLIPLoaderGGUF`** node instead — an easy mistake, since that's the node
-most Z-Image workflows already use for the GGUF text-encoder slot —
-produces full-image structured-noise garbage (that node expects an actual
-`.gguf` file and has no ConvRot/INT8-safetensors decode path). This was
-briefly misdiagnosed as a broken conversion after a same-day batch of
-renders all used the wrong loader node; loading the identical file through
-`CLIPLoader` renders cleanly. **Qwen3-8B** (FLUX.2 Klein 9B's own text
-encoder) shows **✓ Verified** across every column — GGUF plus all six
-safetensors formats. FP8/FP8_MIXED/NVFP4/NVFP4_MIXED got 3 same-seed
-comparisons, INT8/INT8_MIXED got 2, GGUF (Q5_K_M) got 2: zero visible
-deviation for the safetensors formats, minor conditioning drift (a
-face-tattoo detail, a small ornament gap) but identical subject and
-composition for GGUF — comparable to the conditioning noise Qwen3-4B's own
-GGUF K-quants already showed, not a format-specific defect. Notably
-NVFP4/NVFP4_MIXED stayed clean here even though quantizing the FLUX.2 Klein
-DiT itself with those same formats *did* show visible composition drift in
-the same testing session — text-encoder quantization only perturbs the
-conditioning vector fed to an otherwise full-precision DiT, not the
-sampling trajectory's own numerics.
-**Llama-3.1-8B** and **T5-XXL** (HiDream-I1's Llama-3.1-8B-Instruct and T5-XXL
-text encoders) show **✓ Verified** for FP8/FP8_MIXED/INT8/INT8_MIXED/
-NVFP4/NVFP4_MIXED, render-tested clean at a fixed seed against the
-unquantized baseline. **Pile-T5-XL** (AuraFlow's `aura_t5`) shows **✓
-Verified** for GGUF only — its FP8/INT8/NVFP4 safetensors formats show **✗
-Known-issue**: ComfyUI's `AuraT5Model` loader never got the
-`*_quantization_metadata` wiring other families' loaders have, so those
-formats render broken output structurally, not from a conversion defect.
-**CLIP-L**/**CLIP-bigG** show **✗ Known-issue** on every quantized format for
-the same class of reason (see `model_support.py`'s docstring for the
-per-family evidence behind every cell) — this applies to HiDream-I1 too,
-which uses CLIP-L/CLIP-G as 2 of its 4 text encoders: F16 safetensors is
-therefore the only safe format for those two, even though the other two
-(Llama-3.1-8B/T5-XXL, above) are fully Verified. HiDream-I1 is not
-end-to-end quantizable across all four of its text encoders. **UMT5-XXL**
-(Wan 2.2's text encoder) shows **✓ Verified** for GGUF Q4_K_M/FP8/FP8_MIXED/
-INT8_MIXED/NVFP4/NVFP4_MIXED — 9 same-seed I2V renders against Wan 2.2's own
-NVFP4_MIXED diffusion model (also newly **✓ Verified** on the main table
-above, its first render evidence ever), varying only this encoder's format.
-Plain **INT8** shows **⚠ Caution** instead: character/pose/outfit/background
-matched every other format's baseline, but the generated motion's blink
-timing landed a few frames off — not a composition/identity failure, most
-likely ordinary seed-level sensitivity rather than INT8's usual
-`keys_hiprec`-protection gap (`INT8_MIXED`, same batch, matched exactly).
-Every other family still shows **? Unknown** across every column (never actually
-rendered). The tables share one compatibility legend. Select a cell to review
-its details, then choose **Use format** to prepare a text-encoder conversion.
+**Use format** prepares the conversion when the Workbench has an applicable
+route. GGUF uses one representative format, normally Q4_K_M. Krea 2 RAW uses
+Q4_0 through Molbal. Video diffusion rows are currently Untested. See the
+[Workbench guide](docs/web-workbench.md) for the current model comparisons.
 
 ## Text-Encoder Conversion
 

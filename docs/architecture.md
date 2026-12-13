@@ -371,6 +371,21 @@ Safetensors format and its alignment rules. The native CLIPLoader uses
 precision cast.
 The Workbench size estimate uses the same tensor selection as the writer.
 
+On the Huihui Qwen3-VL-4B checkpoint, the FP8 Mixed file retained all 315
+vision tensors and quantized 104 of their matrices, including all six
+DeepStack projections. A native Krea 2 image-conditioned forward executed the
+vision tower and all three DeepStack mergers. The fixed-reference workflow
+rendered the original and F16, FP8, FP8 Mixed, INT8, INT8 Mixed, NVFP4,
+NVFP4 Mixed and INT4 ConvRot Mixed. F16 Mixed exceeded the source by 5,776
+bytes and the size guard rejected it.
+
+The user reviewed a second set in the saved Krea 2 Testing WF with Krea 2
+RAW BF16, 768×1344, seed 5708343898117045, 25 er_sde/beta steps and CFG 3.5.
+F16, both FP8 variants, both INT8 variants and both NVFP4 variants retained
+high motif stability. INT4 ConvRot Mixed rendered successfully but was
+rejected for major material changes and a different-looking person. This
+visual verdict applies to the saved text-only workflow and tested checkpoint.
+
 `text_encoder_convert.py` converts a bare single-file HF/Transformers-style
 text-encoder checkpoint (Qwen3, T5/UMT5, Mistral, …) to GGUF (direct outtypes
 or K-quants) or to a quantized safetensors file (FP8/NVFP4). `convert_text_encoder_any()`

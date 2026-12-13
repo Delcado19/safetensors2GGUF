@@ -77,23 +77,22 @@ class TestSupportLevel:
             assert support_level(arch_key, True, "GGUF") == expected
             assert support_reason(arch_key, "GGUF") is not None
             row = next(r for r in build_support_table() if r["arch"] == arch_key)
-            assert row["GGUF"] == (SUPPORT_CAUTION if arch_key == "krea2" else expected)
+            assert row["GGUF"] == (SUPPORT_VERIFIED if arch_key == "krea2" else SUPPORT_CAUTION)
             if arch_key == "krea2":
                 assert row["GGUF__format"] == "Q4_0"
                 assert "pinned Molbal loader" in row["GGUF__reason"]
             else:
-                assert row["GGUF__reason"] == support_reason(arch_key, "GGUF")
+                assert row["GGUF__scope"] == "Q4_K_M / combined render"
 
     def test_gguf_reason_none_when_not_structurally_impossible(self):
         assert support_reason("qwen_image", "NVFP4") is None
         assert support_reason("lumina2", "GGUF") is None
 
-    def test_ernie_construction_evidence_does_not_qualify_inference(self):
+    def test_ernie_safetensors_construction_does_not_qualify_inference(self):
         row = next(row for row in build_support_table() if row['arch'] == 'ernie_image')
-        assert row['GGUF'] == SUPPORT_UNKNOWN
-        assert row['GGUF__scope'] == 'Q4_K_M / CPU BF16 construction'
-        assert '409 tensors' in row['GGUF__reason']
-        assert 'inference remains untested' in row['GGUF__reason']
+        assert row['GGUF'] == SUPPORT_CAUTION
+        assert row['GGUF__scope'] == 'Q4_K_M / combined render'
+        assert 'Ministral-3-3B INT8 Mixed' in row['GGUF__reason']
         assert row['INT8_MIXED'] == SUPPORT_UNKNOWN
         assert row['INT8_MIXED__scope'] == 'BigLoveEryn1 / native CPU load'
         assert '157 protected tensors byte-exact' in row['INT8_MIXED__reason']
@@ -353,14 +352,17 @@ class TestBuildSupportTable:
 
     def test_new_safetensors_only_rows_are_unknown_until_render_tested(self):
         rows = build_support_table()
+        krea_render_results = {
+            "FP8": SUPPORT_VERIFIED, "FP8_MIXED": SUPPORT_VERIFIED,
+            "INT8": SUPPORT_CAUTION, "INT8_MIXED": SUPPORT_VERIFIED,
+            "NVFP4": SUPPORT_VERIFIED, "NVFP4_MIXED": SUPPORT_VERIFIED,
+        }
         for arch_key in ("ernie_image", "krea2"):
             row = next(r for r in rows if r["arch"] == arch_key)
             for _, format_key in TABLE_FORMATS:
                 if format_key == "GGUF":
                     continue
-                expected = SUPPORT_VERIFIED if arch_key == "krea2" and format_key in {
-                    "NVFP4", "NVFP4_MIXED",
-                } else SUPPORT_UNKNOWN
+                expected = krea_render_results.get(format_key, SUPPORT_UNKNOWN) if arch_key == "krea2" else SUPPORT_UNKNOWN
                 assert row[format_key] == expected
 
 class TestTextEncoderSupport:

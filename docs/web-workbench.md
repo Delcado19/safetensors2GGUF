@@ -97,6 +97,11 @@ Both INT8 and INT4 ConvRot are selectable. ConvRot itself is not a bit width.
 
 ## Interactive compatibility matrix
 
+The Text encoders view lists associated diffusion models beneath each encoder
+name. The **Diffusion model** filter shows the encoders associated with a
+selected model, including encoders shared across families. Cell details still
+give the checkpoint and workflow scope for individual results.
+
 The Workbench now uses `build_workbench_support_tables()` to project shared
 records onto explicit model/profile variants. Model titles omit Family; the
 internal architecture/family identifier appears on a separate muted line.
@@ -122,6 +127,33 @@ rendered conversions. Both F16 Mixed cells show the oversized-output indicator.
 See the [diffusion report](flux3-klein-t2i-render-validation-2026-12-11.md) and
 [encoder report](flux3-qwen3-vl-4b-render-validation-2026-12-12.md) for the corresponding GGUF loaders.
 
+The **Qwen Image Edit 2511** and **Qwen2.5-VL-7B / Qwen Image Edit 2511**
+rows use the Rapid AIO v23 FP8 comparison from 2026-12-13. The user approved
+all ten renders at 100% motif fidelity. Each run replaced one component and
+kept the AIO counterpart and VAE fixed. F16 was pixel-identical to the FP8
+render reference. The diffusion matrix displays the specific 2511 row
+because the legacy `qwen_image` family row combined older 2511 evidence
+with architecture defaults. The converter registry still uses `qwen_image`.
+The encoder matrix displays model-specific rows for Qwen2.5-VL-7B and
+Qwen3-VL. The family identifiers remain available to the converter.
+The displayed file-size ratios compare the measured
+AIO exports against the Comfy-Org BF16 distribution files
+([diffusion, 40,861,031,560 bytes](https://huggingface.co/Comfy-Org/Qwen-Image-Edit/blob/main/split_files/diffusion_models/qwen_image_edit_2511_bf16.safetensors)
+and [encoder, 16,584,415,576 bytes](https://huggingface.co/Comfy-Org/Qwen-Image/blob/main/split_files/text_encoders/qwen_2.5_vl_7b.safetensors)).
+The follow-up converted the explicit local FP16 upcasts to FP8, INT8 and
+their Mixed variants for both components. The diffusion F16 Mixed export
+was byte-identical to its FP16 input and rendered pixel-identically to
+the FP8 AIO reference. All nine follow-up exports rendered. The 8-bit
+variants preserved the noir motif, strapless dress and overall pose, with
+detail differences. The encoder FP8 and INT8 pairs each rendered
+pixel-identically to their Mixed variant. The encoder form has no F16
+Mixed route.
+The supplied graph exercised text-to-image at one seed, with no image
+conditioning or simultaneous replacement of both components. The
+[validation record](../data/qwen-image-edit-2511-aio-validation-2026-12-13.json)
+preserves settings, sizes, hashes, render IDs and the scope of the user
+approval. The local images and model outputs were scratch artifacts.
+
 Qwen Image 2.1 and its Qwen3-VL-8B encoder use the
 [reviewed Wildcards T2I comparison](qwen-image21-render-validation-2026-12-11.md).
 All rendered diffusion formats were approved. The encoder's INT4 ConvRot Mixed
@@ -135,10 +167,20 @@ pruned configuration/export handling are shown as pending, not as universal
 upstream format failures. This presentation split does not implement the missing
 model detection/configuration work.
 
-The guide uses a question mark for **Untested** and a separate symbol for
+The guide uses a question mark for **Untested** and a blue symbol for
 **Larger than source**. Cell details identify the tested model and loader where
-applicable. For Krea 2 RAW, the representative GGUF test is Q4_0 with the
-Molbal loader. See the [render qualification](krea2-raw-compression-qualification-2026-12-09.md).
+applicable. **Krea 2 RAW** uses the approved Q4_0 with the Molbal loader.
+Inspect the Krea source to expose its source-specific Q4_0 menu option.
+Its separate Qwen3-VL-4B row includes the reviewed encoder results, with
+INT4 ConvRot Mixed rejected for material and subject changes. The Vanilla
+Qwen3 4B / Z-Image Base/Turbo row shows the pairing for both models. Its format
+approvals come from the Aesthetic Ultra Z-Image Base comparison. The ERNIE
+Q4_K_M cell records drift observed in the combined diffusion and encoder
+comparison. The separate Ministral-3-3B INT8 Mixed cell records the successful
+render with fixed diffusion.
+See [Krea 2 RAW](krea2-raw-compression-qualification-2026-12-09.md),
+[full-VL encoder exports](architecture.md), [Z-Image Base](zimage-base-render-validation.md)
+and [ERNIE](ernie-combined-image-comparison.md).
 
 The [unsupported-entry upstream audit](unsupported-matrix-audit.md) reviews all
 negative cells as of 2026-10-06. Some grouped claims are stale or overbroad;
@@ -161,10 +203,14 @@ does not imply every release, quantization level or runtime configuration was
 tested. The matrix omits legacy theoretical savings percentages; estimates
 belong to source inspection. NVFP4 hardware requirements still apply.
 
-Usable images with observed visible drift are **caution**, even if older samples
-looked clean. The shared registry now surfaces the documented Qwen-Image-Edit-2511
-NVFP4_MIXED/INT8_MIXED detail drift and Qwen3-8B GGUF Q5_K_M conditioning drift.
-Reasons state checkpoint, precision policy, baseline and limited test scope.
+Earlier Qwen Image Edit 2511 comparisons recorded NVFP4 Mixed and INT8 Mixed
+detail drift on separate checkpoints and workflows. For FLUX.2 Klein 9B's
+Qwen3-8B encoder, the GGUF cell represents Q4_K_M and is
+Untested. Its details retain the observed Q5_K_M conditioning drift.
+Wan's UMT5-XXL row follows the current video qualification policy. The
+historical comparisons remain in the [changelog](../CHANGELOG.md).
+The text-encoder matrix disables F16 Mixed because the conversion form
+offers plain F16. Cells with measured oversized plans retain that indicator.
 Z-Image Turbo NVFP4_MIXED under `z_image_turbo` has a **Profile-dependent drift**
 marker: its usable two-prompt result does not clear older default-policy family
 failures or unlock the generic bad cell. AuraFlow facial detail and UMT5 blink

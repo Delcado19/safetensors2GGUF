@@ -43,7 +43,7 @@ export function FormatSelect({
             F16_ST: "Half-precision float; casts text-encoder tensors to FP16.",
             FP8: "Scaled FP8 E4M3 (float8_e4m3fn).",
             INT8: "Native INT8 tensorwise storage, with ConvRot rotation on eligible linear layers.",
-            INT4_CONVROT: "Native ConvRot W4A4: packed INT4 weights with FP32 row scales. Requires ComfyUI convrot_w4a4 support and Kitchen TensorCoreConvRotW4A4Layout (tested 0.2.36), NVIDIA SM 7.5+ for native compute. Render evidence is scoped to SDXL and Z-Image Turbo.",
+            INT4_CONVROT: "Native ConvRot W4A4: packed INT4 weights with FP32 row scales. Requires ComfyUI convrot_w4a4 support and Kitchen TensorCoreConvRotW4A4Layout (tested 0.2.36), NVIDIA SM 7.5+ for native compute. See the compatibility matrix for checkpoint-specific results.",
             NVFP4:
               "NVIDIA FP4 with block scaling. Native accelerated compute requires compatible Blackwell hardware.",
           } as Record<string, string>
@@ -87,7 +87,7 @@ export function FormatSelect({
         aria-describedby={id + "-description"}
       >
         {!choices.some(([, key]) => key === value) && (
-          <option value={value} disabled>{formatName(value)} — unavailable; choose a format</option>
+          <option value={value} disabled>{formatName(value)} — inspect the source or choose another format</option>
         )}
         {groups.map((group) => {
           const entries = choices.filter(([, key]) => group.match(key));
