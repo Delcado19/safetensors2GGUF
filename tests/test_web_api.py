@@ -137,7 +137,12 @@ def test_support_matrix_uses_shared_classifications_and_reasons():
     assert krea['GGUF__scope'] == 'Krea 2 RAW / Molbal'
     assert krea['GGUF__format'] == 'Q4_0'
     assert all(krea[fmt] == 'verified' for fmt in ('GGUF', 'FP8', 'FP8_MIXED', 'INT8_MIXED', 'NVFP4', 'NVFP4_MIXED'))
-    assert krea['INT8'] == 'caution' and krea['INT4_CONVROT_MIXED'] == 'unknown'
+    assert krea['INT8'] == 'caution'
+    for fmt in ('F16', 'INT4_CONVROT_MIXED'):
+        assert krea[fmt] == 'verified' and krea[fmt + '__scope'] == 'Krea 2 RAW / Testing WF'
+        assert 'User approved' in krea[fmt + '__reason']
+    assert krea['F16_MIXED'] == 'bad' and krea['F16_MIXED__oversize'] == 'true'
+    assert krea['F16_MIXED__label'] == 'Larger than source'
     ernie = diffusion['ernie_image']
     assert ernie['GGUF'] == 'caution' and ernie['GGUF__format'] == 'Q4_K_M'
     encoders = {row['id']: row for row in data['text_encoder']['rows']}
@@ -210,6 +215,7 @@ def test_support_matrix_uses_shared_classifications_and_reasons():
         expected = {'lumina2_turbo': 'verified', 'lumina2_base': 'caution',
                     'flux3': 'verified', 'qwen_image21': 'verified', 'qwen-image-edit-2511': 'verified',
                     'sdxl': 'caution', 'cosmos': 'bad'}
+        expected['krea2'] = 'verified'
         assert row[prototype] == expected.get(row['id'], 'unknown')
         assert row[prototype + '__selectable'] == 'true'
         assert row[prototype + '__reason']

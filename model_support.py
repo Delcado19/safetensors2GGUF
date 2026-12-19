@@ -1124,6 +1124,24 @@ def build_support_table() -> list[dict]:
                     if format_key == 'INT8' else
                     'User accepted motif stability in the RAW Testing WF comparison. '
                     'See docs/krea2-raw-compression-qualification-2026-12-09.md.')
+            if instance.arch == 'krea2' and format_key in ('F16', 'F16_MIXED', 'INT4_CONVROT_MIXED'):
+                # This follow-up holds the encoder and Testing WF fixed against RAW BF16.
+                row[f'{format_key}__scope'] = 'Krea 2 RAW / Testing WF'
+                if format_key == 'F16_MIXED':
+                    row[format_key] = SUPPORT_BAD
+                    row[f'{format_key}__label'] = 'Larger than source'
+                    row[f'{format_key}__oversize'] = 'true'
+                    row[f'{format_key}__reason'] = (
+                        'The size guard rejected 26,283,336,192 bytes versus the '
+                        '26,283,332,608-byte BF16 source (+3,584 bytes). No render. '
+                        'See docs/krea2-raw-safetensors-followup-2026-12-19.md.')
+                else:
+                    size = '25,640,193,208' if format_key == 'F16' else '8,057,512,560'
+                    row[format_key] = SUPPORT_VERIFIED
+                    row[f'{format_key}__reason'] = (
+                        f'User approved the {format_key} render in the matched RAW BF16 comparison. '
+                        f'File: {size} bytes versus 26,283,332,608 bytes for BF16. '
+                        'See docs/krea2-raw-safetensors-followup-2026-12-19.md.')
             if instance.arch == 'krea2' and format_key in ('NVFP4', 'NVFP4_MIXED'):
                 size = '7,217,122,456' if format_key == 'NVFP4' else '8,810,461,264'
                 row[format_key] = SUPPORT_VERIFIED
@@ -1497,7 +1515,7 @@ def build_workbench_support_tables() -> dict:
                         row[video_format] = SUPPORT_UNKNOWN
                         row[video_format + '__reason'] = 'Current video render comparison pending.'
                     continue
-                if row['id'] in {'cosmos', 'flux3', 'lumina2_base', 'qwen_image21', 'qwen-image-edit-2511'}:
+                if row['id'] in {'cosmos', 'flux3', 'krea2', 'lumina2_base', 'qwen_image21', 'qwen-image-edit-2511'}:
                     # Preserve checkpoint-specific INT4 render evidence above.
                     continue
                 zit = row['id'] == 'lumina2_turbo'

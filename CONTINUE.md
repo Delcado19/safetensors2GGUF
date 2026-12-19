@@ -6,6 +6,11 @@ There is no active shutdown instruction or automatic publication step.
 
 ## Current acceptance and evidence
 
+- **Krea 2 RAW safetensors (2026-12-19):** The user approved F16 and INT4
+  ConvRot Mixed against a new BF16 reference in the saved Testing WF.
+  F16 Mixed exceeded the original by 3,584 bytes and the size guard blocked
+  publication. See [the follow-up](docs/krea2-raw-safetensors-followup-2026-12-19.md).
+
 - Qwen Image Edit 2511 and Qwen2.5-VL-7B: the local Rapid AIO v23 supplied the
   FP8 render reference. The user approved all ten initial renders for motif
   fidelity. Nine follow-up renders from explicit FP16 upcasts complete the

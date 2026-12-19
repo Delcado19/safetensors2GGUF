@@ -171,6 +171,9 @@ The guide uses a question mark for **Untested** and a blue symbol for
 **Larger than source**. Cell details identify the tested model and loader where
 applicable. **Krea 2 RAW** uses the approved Q4_0 with the Molbal loader.
 Inspect the Krea source to expose its source-specific Q4_0 menu option.
+The [RAW safetensors follow-up](krea2-raw-safetensors-followup-2026-12-19.md)
+records user approval for F16 and INT4 ConvRot Mixed. The size guard rejected
+F16 Mixed at 3,584 bytes larger than the RAW BF16 source.
 Its separate Qwen3-VL-4B row includes the reviewed encoder results, with
 INT4 ConvRot Mixed rejected for material and subject changes. The Vanilla
 Qwen3 4B / Z-Image Base/Turbo row shows the pairing for both models. Its format

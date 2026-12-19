@@ -1,0 +1,81 @@
+{
+  "workflow_sha256": "9dfa6781c51d77c6359eb3dfcd0459275cd4e52bf6c58905a47c2eaa629ddb72",
+  "seed": 5708343898117045,
+  "source": "G:\\ComfyUI-Easy-Install\\ComfyUI\\models\\diffusion_models\\Krea 2 - Base\\krea2_raw_bf16.safetensors",
+  "source_bytes": 26283332608,
+  "variants": {
+    "INT4_CONVROT_MIXED": {
+      "target": "I:\\safetensors2GGUF\\conversions\\krea2_raw_bf16_int4_convrot_mixed_2026-12-19.safetensors",
+      "model_bytes": 8057512560,
+      "prompt_id": "37a0bbae-4dcd-46ab-8246-0092b78afa0d",
+      "images": [
+        "I:\\safetensors2GGUF\\tests\\krea2-raw-missing-formats-2026-12-19\\output\\INT4_CONVROT_MIXED_00001_.png"
+      ],
+      "image_sha256": [
+        "1fda90e54f8c29f8e724b6dc960495e0700e2e832d25502b7f2f36ad37373a70"
+      ],
+      "render_seconds": 54.18,
+      "comfyui_seconds": 52.59,
+      "user_approved": true
+    },
+    "F16": {
+      "target": "I:\\safetensors2GGUF\\conversions\\krea2_raw_bf16_f16_2026-12-19.safetensors",
+      "model_bytes": 25640193208,
+      "prompt_id": "bde04fac-b828-401d-b06b-7576bda24c5c",
+      "images": [
+        "I:\\safetensors2GGUF\\tests\\krea2-raw-missing-formats-2026-12-19\\output\\F16_00001_.png"
+      ],
+      "image_sha256": [
+        "95afcf59711b22a86b5f32a0222e8631fa11dd19ce715dde408793d503031e4e"
+      ],
+      "render_seconds": 132.36,
+      "comfyui_seconds": 129.45,
+      "user_approved": true
+    },
+    "F16_MIXED": {
+      "target": "I:\\safetensors2GGUF\\conversions\\krea2_raw_bf16_f16_mixed_2026-12-19.safetensors",
+      "conversion_error": "ValueError: Quantized output is larger than the original source (26283336192 > 26283332608 bytes); output was not published: I:\\safetensors2GGUF\\conversions\\krea2_raw_bf16_f16_mixed_2026-12-19.safetensors",
+      "candidate_bytes": 26283336192,
+      "bytes_over_source": 3584,
+      "published": false
+    },
+    "BF16": {
+      "prompt_id": "8a580347-b559-4b57-9d17-d8277ce16672",
+      "images": [
+        "I:\\safetensors2GGUF\\tests\\krea2-raw-missing-formats-2026-12-19\\output\\BF16_00001_.png"
+      ],
+      "image_sha256": [
+        "1257be6aba467db60891f17511a40623e738b3cc735d57cf7420f75f2d1a689c"
+      ],
+      "render_seconds": 87.44,
+      "comfyui_seconds": 84.57
+    }
+  },
+  "date": "2026-12-19",
+  "model_sha256": {
+    "BF16": "f99bb0ff8e362b77342bc4994e0c50906fe7ef7074864b181b7d48d2fa6d03d7",
+    "F16": "6db22892b34b2768916e4624f0a93b54d51365785fb1654e3e183fa3e97aa6ec",
+    "INT4_CONVROT_MIXED": "08f29e2a6e55d32637827f845b825b3f2b8758b7d446a111ed3a26e299a31a7b"
+  },
+  "workflow_filename": "Krea 2 - Testing WF.json",
+  "environment": {
+    "gpu": "RTX 5080",
+    "comfyui": "0.45.0",
+    "kitchen": "0.2.41",
+    "torch": "2.9.1+cu130"
+  },
+  "workflow": {
+    "width": 768,
+    "height": 1344,
+    "steps": 25,
+    "cfg": 3.5,
+    "sampler": "er_sde",
+    "scheduler": "beta",
+    "shift": 4,
+    "sampling": "flow",
+    "denoise": 1,
+    "encoder": "Huihui-Qwen3-4b-VL.safetensors",
+    "vae": "krea2RealVae_v10.safetensors",
+    "execution": "Core latent, fixed sampler seed and SaveImage replace the saved custom helpers."
+  }
+}
