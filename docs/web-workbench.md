@@ -207,9 +207,19 @@ tested. The matrix omits legacy theoretical savings percentages; estimates
 belong to source inspection. NVFP4 hardware requirements still apply.
 
 Earlier Qwen Image Edit 2511 comparisons recorded NVFP4 Mixed and INT8 Mixed
-detail drift on separate checkpoints and workflows. For FLUX.2 Klein 9B's
-Qwen3-8B encoder, the GGUF cell represents Q4_K_M and is
-Untested. Its details retain the observed Q5_K_M conditioning drift.
+detail drift on separate checkpoints and workflows. The GGUF cell for
+FLUX.2 Klein 9B's Qwen3-8B Vanilla encoder represents the user-approved
+Q4_K_M render (job `c4c01b46-eb35-48f7-bb6f-4baf33b7cfd7`). The user also
+approved the INT4 ConvRot Mixed render (job
+`ac677cfb-221d-43ca-9021-fcfbd769887b`). An earlier Q5_K_M comparison
+recorded minor conditioning drift. The FLUX.2 Klein 4B encoder row leaves
+quantized formats untested for that pairing. The Vanilla Qwen3-4B
+render results are on the Z-Image Base/Turbo row.
+The FLUX diffusion row records user visual approval for INT4 ConvRot Mixed
+on FLUX.2 Klein Base 9B. Local ComfyUI recorded a successful render with
+`flux-2-klein-base-9b-INT4_CONVROT_MIXED.safetensors` (job
+`a8403860-8f8d-4967-9f3b-b1a23c26255c`). The approval is scoped to Klein
+Base 9B.
 Wan's UMT5-XXL row follows the current video qualification policy. The
 historical comparisons remain in the [changelog](../CHANGELOG.md).
 The text-encoder matrix disables F16 Mixed because the conversion form

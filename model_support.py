@@ -1256,7 +1256,11 @@ def build_workbench_support_tables() -> dict:
                 rows.append(dict(id='cosmos_video', arch=key, display_name='Cosmos-Predict2'))
             if key == 'qwen3-4b':
                 # Scope the rendered encoder formats to the Vanilla checkpoint and Z-Image Base.
-                row['display_name'] = 'Qwen3 4B · General family'
+                row['display_name'] = 'Qwen3 4B'
+                for _, fmt in formats:
+                    if fmt not in {'F16', 'F16_MIXED'}:
+                        row[fmt] = SUPPORT_UNKNOWN
+                        row[fmt + '__reason'] = 'No model-specific render evidence for FLUX.2 Klein 4B.'
                 tested = dict(id='qwen3-4b-zimage-base', family=key,
                               display_name='Vanilla Qwen3 4B / Z-Image Base/Turbo')
                 for _, fmt in formats:
@@ -1287,11 +1291,14 @@ def build_workbench_support_tables() -> dict:
                     'See docs/ministral-int8-resource-validation.md and docs/ernie-combined-image-comparison.md.'
                 )
             if key == 'qwen3-8b':
-                row['GGUF'] = SUPPORT_UNKNOWN
+                row['GGUF'] = SUPPORT_VERIFIED
                 row['GGUF__format'] = 'Q4_K_M'
-                row['GGUF__reason'] = (
-                    'The reference Q4_K_M has no recorded comparison. '
-                    + _TE_DRIFT_NOTES[(key, 'GGUF')]
+                row['GGUF__scope'] = 'FLUX.2 Klein 9B / Qwen3 8B Vanilla'
+                row['GGUF__reason'] = 'User approved the Q4_K_M render. See docs/web-workbench.md.'
+                row['INT4_CONVROT_MIXED'] = SUPPORT_VERIFIED
+                row['INT4_CONVROT_MIXED__scope'] = row['GGUF__scope']
+                row['INT4_CONVROT_MIXED__reason'] = (
+                    'User approved the INT4 ConvRot Mixed render. See docs/web-workbench.md.'
                 )
             if key == 'umt5-xxl':
                 # The current matrix defers video qualification, including its paired encoder.
@@ -1517,6 +1524,14 @@ def build_workbench_support_tables() -> dict:
                     continue
                 if row['id'] in {'cosmos', 'flux3', 'krea2', 'lumina2_base', 'qwen_image21', 'qwen-image-edit-2511'}:
                     # Preserve checkpoint-specific INT4 render evidence above.
+                    continue
+                if row['id'] == 'flux':
+                    row[fmt] = SUPPORT_VERIFIED
+                    row[fmt + '__scope'] = 'FLUX.2 Klein Base 9B'
+                    row[fmt + '__reason'] = (
+                        'User approved the FLUX.2 Klein Base 9B INT4 ConvRot Mixed render. '
+                        'See docs/web-workbench.md.'
+                    )
                     continue
                 zit = row['id'] == 'lumina2_turbo'
                 row[fmt] = SUPPORT_VERIFIED if zit else SUPPORT_CAUTION if row['arch'] == 'sdxl' else SUPPORT_UNKNOWN

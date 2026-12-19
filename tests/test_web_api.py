@@ -169,7 +169,11 @@ def test_support_matrix_uses_shared_classifications_and_reasons():
     assert {fmt for fmt in data['text_encoder']['formats'] if vanilla[fmt] != 'verified'} == {'F16_MIXED'}
     assert vanilla['F16_MIXED'] == 'bad' and vanilla['F16_MIXED__selectable'] == 'false'
     assert vanilla['diffusion_models'] == 'Z-Image Base/Turbo'
-    assert encoders['qwen3-4b']['diffusion_models'] == 'FLUX.2 Klein 4B'
+    klein_4b_encoder = encoders['qwen3-4b']
+    assert klein_4b_encoder['encoder_name'] == 'Qwen3 4B'
+    assert klein_4b_encoder['diffusion_models'] == 'FLUX.2 Klein 4B'
+    assert all(klein_4b_encoder[fmt] == 'unknown'
+               for fmt in data['text_encoder']['formats'] if fmt not in {'F16', 'F16_MIXED'})
     assert encoders['ernie-image-pe']['INT8_MIXED'] == 'verified'
     assert all(encoders['umt5-xxl'][fmt] == 'unknown'
                for fmt in data['text_encoder']['formats'] if fmt != 'F16_MIXED')
@@ -204,8 +208,9 @@ def test_support_matrix_uses_shared_classifications_and_reasons():
     assert model_support.text_encoder_support_level('mistral-small-3.2-24b', 'GGUF') == 'bad'
     assert not any('Family' in row['display_name'] for row in data['diffusion']['rows'])
     qwen_encoder = next(row for row in data['text_encoder']['rows'] if row['family'] == 'qwen3-8b')
-    assert qwen_encoder['GGUF'] == 'unknown' and qwen_encoder['GGUF__format'] == 'Q4_K_M'
-    assert 'Q5_K_M' in qwen_encoder['GGUF__reason']
+    assert qwen_encoder['GGUF'] == 'verified' and qwen_encoder['GGUF__format'] == 'Q4_K_M'
+    assert qwen_encoder['INT4_CONVROT_MIXED'] == 'verified'
+    assert all('User approved' in qwen_encoder[fmt + '__reason'] for fmt in ('GGUF', 'INT4_CONVROT_MIXED'))
     prototype = 'INT4_CONVROT_MIXED'
     assert prototype in data['diffusion']['formats']
     assert prototype in data['text_encoder']['formats']
@@ -214,11 +219,13 @@ def test_support_matrix_uses_shared_classifications_and_reasons():
     for row in data['diffusion']['rows']:
         expected = {'lumina2_turbo': 'verified', 'lumina2_base': 'caution',
                     'flux3': 'verified', 'qwen_image21': 'verified', 'qwen-image-edit-2511': 'verified',
-                    'sdxl': 'caution', 'cosmos': 'bad'}
+                    'flux': 'verified', 'sdxl': 'caution', 'cosmos': 'bad'}
         expected['krea2'] = 'verified'
         assert row[prototype] == expected.get(row['id'], 'unknown')
         assert row[prototype + '__selectable'] == 'true'
         assert row[prototype + '__reason']
+    assert diffusion['flux'][prototype + '__scope'] == 'FLUX.2 Klein Base 9B'
+    assert 'User approved' in diffusion['flux'][prototype + '__reason']
     sdxl = next(row for row in data['diffusion']['rows'] if row['arch'] == 'sdxl')
     assert 'nine successful' in sdxl[prototype + '__reason']
     assert 'ears, face' in sdxl[prototype + '__reason']
